@@ -1,0 +1,454 @@
+{
+  "schema": "drivergate.comparison/1",
+  "provenance": {
+    "tool_version": "0.1.0",
+    "analysis_config_hash": "18a36f1e999e03946484acb37ea4edd8e848c305428443183c628ce6b3a28a9f",
+    "scoring_config_hash": "ff415a9fd38d2261d454c2e343368b979803c97d0d56eeed9510ad7cced10d53",
+    "scoring": {
+      "weights": {
+        "structural": 0.35,
+        "capability": 0.2,
+        "interface": 0.15,
+        "provenance": 0.1,
+        "security": 0.2
+      },
+      "thresholds": {
+        "anomalous_composite": 0.1,
+        "anomalous_structural": 0.2,
+        "anomalous_interface": 0.05,
+        "security_concern": 0.25,
+        "insufficient_uncertainty": 0.6,
+        "min_match_similarity": 0.55,
+        "probable_match_similarity": 0.8
+      },
+      "sensitivity_weights": {
+        "low": 0.25,
+        "medium": 0.6,
+        "high": 1.0
+      },
+      "capability_normalizer": 2.0,
+      "security_normalizer": 1.0
+    },
+    "matching": "staged: role anchors -> unique exact fingerprints -> call-graph propagation -> global greedy feature similarity"
+  },
+  "reference": {
+    "sha256": "b163884fb390f2a8b22b340598c81b07b38d30293f9a403ad64e5e1aea0b5740",
+    "size": 5120,
+    "architecture": "x86-64",
+    "canonical_digest": "a0169d2fca28ddac55057844105efe9b06647cadacd53ac2dfaf9a96d68554c2",
+    "classification_path": "kernel/wdm/control_device/software_only",
+    "template": "kernel/wdm/control-device",
+    "functions": 4,
+    "imports": 8,
+    "signature_blob_present": false,
+    "checksum_valid": true,
+    "source_path": "fixtures/bin/dg_sample_x64_O2.sys",
+    "coverage": {
+      "disassembly_supported": true,
+      "functions": 4,
+      "decoded_permille": 930,
+      "truncated_functions": 0,
+      "unresolved_indirect_calls": 0,
+      "unresolved_indirect_jumps": 0,
+      "invalid_instructions": 0,
+      "uncovered_other_bytes": 59
+    },
+    "annotations": "none (unavailable): 0 accepted, 0 flagged, 0 rejected",
+    "trust": null
+  },
+  "sample": {
+    "sha256": "40894d64cf53690160b4044ffde625c88103562ce9e2f1867efe1ef6e9786105",
+    "size": 6144,
+    "architecture": "x86-64",
+    "canonical_digest": "eb72edb32fb1b069036bda2e46779793eea78a589336d8aa39c6ad453d9e518f",
+    "classification_path": "kernel/wdm/control_device/software_only",
+    "template": "kernel/wdm/control-device",
+    "functions": 5,
+    "imports": 10,
+    "signature_blob_present": false,
+    "checksum_valid": true,
+    "source_path": "fixtures/bin/dg_sample_procnotify_x64_O2.sys",
+    "coverage": {
+      "disassembly_supported": true,
+      "functions": 5,
+      "decoded_permille": 945,
+      "truncated_functions": 0,
+      "unresolved_indirect_calls": 0,
+      "unresolved_indirect_jumps": 0,
+      "invalid_instructions": 0,
+      "uncovered_other_bytes": 78
+    },
+    "annotations": "none (unavailable): 0 accepted, 0 flagged, 0 rejected",
+    "trust": null
+  },
+  "identical_binary": false,
+  "classification": {
+    "compatible": true,
+    "reference_path": "kernel/wdm/control_device/software_only",
+    "sample_path": "kernel/wdm/control_device/software_only",
+    "mismatches": [],
+    "template": "kernel/wdm/control-device",
+    "template_maturity": "implemented"
+  },
+  "metrics": {
+    "reference_functions": 4,
+    "sample_functions": 5,
+    "matched": 4,
+    "identical_fingerprint_matches": 1,
+    "identical_raw_byte_matches": 0,
+    "changed_matches": 3,
+    "uncertain_matches": 0,
+    "added_functions": 1,
+    "removed_functions": 0
+  },
+  "matches": [
+    {
+      "reference": "F-099b2fa1c59a",
+      "sample": "F-cf436b54c5c9",
+      "method": "role_anchor",
+      "similarity": 0.8279,
+      "certainty": "probable",
+      "identical": false,
+      "reference_rva": 4096,
+      "sample_rva": 4096,
+      "reference_evidence": "fn:0x00001000",
+      "sample_evidence": "fn:0x00001000",
+      "differences": [
+        "import calls added: ntoskrnl.exe!PsSetCreateProcessNotifyRoutine",
+        "roles added: callback_registration",
+        "instructions 18 -> 21"
+      ]
+    },
+    {
+      "reference": "F-3bc931605ff7",
+      "sample": "F-3b42c75608b8",
+      "method": "role_anchor",
+      "similarity": 0.8349,
+      "certainty": "confirmed",
+      "identical": false,
+      "reference_rva": 4608,
+      "sample_rva": 5120,
+      "reference_evidence": "fn:0x00001200",
+      "sample_evidence": "fn:0x00001400",
+      "differences": [
+        "import calls added: ntoskrnl.exe!IoDeleteSymbolicLink, ntoskrnl.exe!PsSetCreateProcessNotifyRoutine",
+        "roles added: callback_registration",
+        "instructions 68 -> 80",
+        "blocks 9 -> 12",
+        "cfg edges 10 -> 14"
+      ]
+    },
+    {
+      "reference": "F-94476bb269a6",
+      "sample": "F-58c6fee0a60e",
+      "method": "role_anchor",
+      "similarity": 0.5041,
+      "certainty": "probable",
+      "identical": false,
+      "reference_rva": 4176,
+      "sample_rva": 4288,
+      "reference_evidence": "fn:0x00001050",
+      "sample_evidence": "fn:0x000010c0",
+      "differences": [
+        "import calls added: ntoskrnl.exe!ExAllocatePoolWithTag, ntoskrnl.exe!ExFreePoolWithTag, ntoskrnl.exe!memcpy",
+        "constants added: 0x6b436744, 0x80078071, 0x8337200c, 0x83376010, 0xc000009a, 0xfff1, 0xffff",
+        "roles added: resource_allocation, resource_cleanup",
+        "instructions 90 -> 188",
+        "blocks 21 -> 37",
+        "cfg edges 30 -> 56"
+      ]
+    },
+    {
+      "reference": "F-c16a1b781c0e",
+      "sample": "F-c16a1b781c0e",
+      "method": "role_anchor",
+      "similarity": 1.0,
+      "certainty": "confirmed",
+      "identical": true,
+      "reference_rva": 4560,
+      "sample_rva": 4208,
+      "reference_evidence": "fn:0x000011d0",
+      "sample_evidence": "fn:0x00001070",
+      "differences": []
+    }
+  ],
+  "removed_functions": [],
+  "added_functions": [
+    {
+      "stable_id": "F-9b0bbb7ff470",
+      "evidence": "fn:0x000010a0",
+      "rva": 4256,
+      "roles": [
+        "registered_callback_candidate"
+      ],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 7,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.121
+    }
+  ],
+  "call_graph_changes": [
+    {
+      "change": "added",
+      "from": "F-cf436b54c5c9",
+      "to": "import:ntoskrnl.exe!PsSetCreateProcessNotifyRoutine",
+      "certainty": "probable",
+      "note": "matched to reference F-099b2fa1c59a"
+    },
+    {
+      "change": "added",
+      "from": "F-3b42c75608b8",
+      "to": "import:ntoskrnl.exe!IoDeleteSymbolicLink",
+      "certainty": "confirmed",
+      "note": "matched to reference F-3bc931605ff7"
+    },
+    {
+      "change": "added",
+      "from": "F-3b42c75608b8",
+      "to": "import:ntoskrnl.exe!PsSetCreateProcessNotifyRoutine",
+      "certainty": "confirmed",
+      "note": "matched to reference F-3bc931605ff7"
+    },
+    {
+      "change": "added",
+      "from": "F-58c6fee0a60e",
+      "to": "import:ntoskrnl.exe!ExAllocatePoolWithTag",
+      "certainty": "probable",
+      "note": "matched to reference F-94476bb269a6"
+    },
+    {
+      "change": "added",
+      "from": "F-58c6fee0a60e",
+      "to": "import:ntoskrnl.exe!ExFreePoolWithTag",
+      "certainty": "probable",
+      "note": "matched to reference F-94476bb269a6"
+    },
+    {
+      "change": "added",
+      "from": "F-58c6fee0a60e",
+      "to": "import:ntoskrnl.exe!memcpy",
+      "certainty": "probable",
+      "note": "matched to reference F-94476bb269a6"
+    }
+  ],
+  "imports": {
+    "added": [
+      "ntoskrnl.exe!PsSetCreateProcessNotifyRoutine",
+      "ntoskrnl.exe!memcpy"
+    ],
+    "removed": [],
+    "unchanged": 8
+  },
+  "exports": {
+    "added": [],
+    "removed": [],
+    "unchanged": 1
+  },
+  "capabilities": [
+    {
+      "id": "cap:process_monitor_callbacks",
+      "change": "added",
+      "sensitivity": "medium",
+      "unexpected_for_template": true,
+      "evidence": [
+        "imp:ntoskrnl.exe!PsSetCreateProcessNotifyRoutine"
+      ]
+    }
+  ],
+  "dispatch_changes": [
+    {
+      "major": "IOCTL 0x8337200c",
+      "change": "added",
+      "detail": "device 0x8337, function 0x803, METHOD_BUFFERED, FILE_ANY_ACCESS"
+    },
+    {
+      "major": "IOCTL 0x83376010",
+      "change": "added",
+      "detail": "device 0x8337, function 0x804, METHOD_BUFFERED, FILE_READ_ACCESS"
+    }
+  ],
+  "security_instruction_changes": {
+    "added": [],
+    "removed": [],
+    "unchanged": 0
+  },
+  "ioctl_codes": {
+    "added": [
+      "0x8337200c",
+      "0x83376010"
+    ],
+    "removed": [],
+    "unchanged": 3
+  },
+  "coverage_notes": [
+    "decoded coverage: reference 930‰, sample 945‰"
+  ],
+  "findings": [
+    {
+      "id": "FND-001",
+      "severity": "high",
+      "category": "known_threat",
+      "title": "SHA-256 matches a known_vulnerable record",
+      "observation": "Record 'SYNTHETIC: benign fixture registered as known-vulnerable to exercise the matching path' from DriverGate benchmark (SYNTHETIC test record)",
+      "why_it_matters": "Catalogued drivers should be handled per policy. This is a lookup, not an independent detection.",
+      "evidence": [
+        "sha256:40894d64cf53690160b4044ffde625c88103562ce9e2f1867efe1ef6e9786105"
+      ]
+    },
+    {
+      "id": "FND-002",
+      "severity": "medium",
+      "category": "capability",
+      "title": "New capability cap:process_monitor_callbacks",
+      "observation": "Registers system-wide process, thread, image-load, object or registry callbacks (medium); not expected for this driver category",
+      "why_it_matters": "New reachable kernel functionality widens what the driver can do and what an attacker could abuse.",
+      "evidence": [
+        "imp:ntoskrnl.exe!PsSetCreateProcessNotifyRoutine"
+      ]
+    },
+    {
+      "id": "FND-003",
+      "severity": "medium",
+      "category": "interface",
+      "title": "Dispatch/IOCTL change: IOCTL 0x8337200c added",
+      "observation": "device 0x8337, function 0x803, METHOD_BUFFERED, FILE_ANY_ACCESS",
+      "why_it_matters": "The IRP dispatch table and the IOCTL codes it accepts define the driver's attack surface reachable from user mode.",
+      "evidence": [
+        "ins:0x000010df"
+      ]
+    },
+    {
+      "id": "FND-004",
+      "severity": "medium",
+      "category": "interface",
+      "title": "Dispatch/IOCTL change: IOCTL 0x83376010 added",
+      "observation": "device 0x8337, function 0x804, METHOD_BUFFERED, FILE_READ_ACCESS",
+      "why_it_matters": "The IRP dispatch table and the IOCTL codes it accepts define the driver's attack surface reachable from user mode.",
+      "evidence": [
+        "ins:0x000010f9"
+      ]
+    },
+    {
+      "id": "FND-005",
+      "severity": "low",
+      "category": "interface",
+      "title": "Import set changed",
+      "observation": "added [ntoskrnl.exe!PsSetCreateProcessNotifyRoutine, ntoskrnl.exe!memcpy]; removed []",
+      "why_it_matters": "Imports define which kernel services the driver can call.",
+      "evidence": [
+        "imp:ntoskrnl.exe!PsSetCreateProcessNotifyRoutine",
+        "imp:ntoskrnl.exe!memcpy"
+      ]
+    },
+    {
+      "id": "FND-006",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-9b0bbb7ff470 has no counterpart in the reference",
+      "observation": "7 instructions at RVA 0x10a0; roles [registered_callback_candidate]; imports []; best candidate F-c16a1b781c0e (similarity 0.12)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x000010a0",
+        "F-9b0bbb7ff470"
+      ]
+    },
+    {
+      "id": "FND-007",
+      "severity": "info",
+      "category": "structure",
+      "title": "3 matched function(s) differ in normalised structure",
+      "observation": "F-099b2fa1c59a -> F-cf436b54c5c9 [role_anchor probable]: import calls added: ntoskrnl.exe!PsSetCreateProcessNotifyRoutine; roles added: callback_registration; instructions 18 -> 21 | F-3bc931605ff7 -> F-3b42c75608b8 [role_anchor confirmed]: import calls added: ntoskrnl.exe!IoDeleteSymbolicLink, ntoskrnl.exe!PsSetCreateProcessNotifyRoutine; roles added: callback_registration; instructions 68 -> 80; blocks 9 -> 12; cfg edges 10 -> 14 | F-94476bb269a6 -> F-58c6fee0a60e [role_anchor probable]: import calls added: ntoskrnl.exe!ExAllocatePoolWithTag, ntoskrnl.exe!ExFreePoolWithTag, ntoskrnl.exe!memcpy; constants added: 0x6b436744, 0x80078071, 0x8337200c, 0x83376010, 0xc000009a, 0xfff1, 0xffff; roles added: resource_allocation, resource_cleanup; instructions 90 -> 188; blocks 21 -> 37; cfg edges 30 -> 56",
+      "why_it_matters": "Changes inside corresponding functions may be compiler variation or modified logic; inspect the listed feature deltas.",
+      "evidence": [
+        "fn:0x00001000",
+        "fn:0x00001000",
+        "fn:0x00001200",
+        "fn:0x00001400",
+        "fn:0x00001050",
+        "fn:0x000010c0"
+      ]
+    }
+  ],
+  "threat_intel": {
+    "checked": true,
+    "database": "benchmark-synthetic-intel",
+    "records_in_database": 3,
+    "matches": [
+      {
+        "sha256": "40894d64cf53690160b4044ffde625c88103562ce9e2f1867efe1ef6e9786105",
+        "classification": "known_vulnerable",
+        "label": "SYNTHETIC: benign fixture registered as known-vulnerable to exercise the matching path",
+        "source": "DriverGate benchmark",
+        "reference": null,
+        "synthetic": true
+      }
+    ],
+    "note": "Hash matched a SYNTHETIC test record. This demonstrates the matching path only."
+  },
+  "scores": {
+    "structural": 0.5,
+    "capability": 0.3,
+    "interface": 0.2,
+    "provenance": 0.0,
+    "security": 0.6,
+    "uncertainty": 0.028,
+    "composite": 0.385,
+    "components": [
+      {
+        "name": "structural",
+        "value": 0.5,
+        "formula": "min(1, (removed + added + 0.5*changed + 0.25*uncertain + 0.1*edge_changes) / max(n_ref, n_sample))",
+        "inputs": "removed=0 added=1 changed=3 uncertain=0 edge_changes=0 n_ref=4 n_sample=5"
+      },
+      {
+        "name": "capability",
+        "value": 0.3,
+        "formula": "min(1, (sum w(added) + 0.5*sum w(removed)) / 2)",
+        "inputs": "added=[0.6] removed=[]"
+      },
+      {
+        "name": "interface",
+        "value": 0.2,
+        "formula": "0.4*(1-J(imports)) + 0.2*(1-J(dispatch majors)) + 0.1*(1-J(exports)) + 0.3*(1-J(IOCTL codes)); J(empty, empty) = 1",
+        "inputs": "J_imports=0.8000 J_dispatch=1.0000 J_exports=1.0000 J_ioctl=0.6000"
+      },
+      {
+        "name": "provenance",
+        "value": 0.0,
+        "formula": "0.5 [ref signed blob, sample none] + 0.25 [sample checksum invalid, ref valid] + 0.25 [sample W+X section, ref none]",
+        "inputs": "ref_signed=false sample_signed=false ref_checksum_ok=true sample_checksum_ok=true ref_wx=false sample_wx=false"
+      },
+      {
+        "name": "security",
+        "value": 0.6,
+        "formula": "min(1, sum over added sensitive capabilities of w * (1 if unexpected for template else 0.5) / 1)",
+        "inputs": "added_sensitive=[(0.6, true)]"
+      },
+      {
+        "name": "uncertainty",
+        "value": 0.028,
+        "formula": "min(1, max(side_ref, side_sample) + 0.3*uncertain_matches/matched); side = 1 if unsupported, else 0.4*(1-decoded) + 0.3*min(1, unresolved_indirect/functions) + 0.3*truncated/functions",
+        "inputs": "side_ref=0.0280 side_sample=0.0220 uncertain=0 matched=4"
+      }
+    ],
+    "notice": "Experimental, uncalibrated scores in [0, 1]. They rank review priority; they are not probabilities of maliciousness."
+  },
+  "verdict": {
+    "category": "known_vulnerable",
+    "structural_assessment": "potential_security_concern",
+    "qualifiers": [],
+    "rationale": [
+      "SHA-256 matches a known-vulnerable record (database lookup, not independent detection)",
+      "security component 0.600 >= 0.25: security-sensitive capabilities were added"
+    ],
+    "disposition": "Block unless an approved exception exists; the driver is catalogued as vulnerable."
+  },
+  "limitations": [
+    "Function correspondences are heuristic; 'uncertain' matches may pair unrelated functions.",
+    "Compiler inlining/outlining appears as added or removed functions even when behaviour is unchanged.",
+    "Capabilities reflect imported routines and decoded instructions; dynamically resolved routines are invisible except via MmGetSystemRoutineAddress usage.",
+    "Scores are uncalibrated heuristics derived from a handful of fixtures.",
+    "An exact structural match does not prove the absence of vulnerabilities in either binary."
+  ]
+}

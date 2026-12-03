@@ -1,0 +1,25 @@
+{
+  "weights": {
+    "structural": 0.35,
+    "capability": 0.2,
+    "interface": 0.15,
+    "provenance": 0.1,
+    "security": 0.2
+  },
+  "thresholds": {
+    "anomalous_composite": 0.1,
+    "anomalous_structural": 0.2,
+    "anomalous_interface": 0.05,
+    "security_concern": 0.25,
+    "insufficient_uncertainty": 0.6,
+    "min_match_similarity": 0.55,
+    "probable_match_similarity": 0.8
+  },
+  "sensitivity_weights": {
+    "low": 0.25,
+    "medium": 0.6,
+    "high": 1
+  },
+  "capability_normalizer": 2,
+  "security_normalizer": 1
+}

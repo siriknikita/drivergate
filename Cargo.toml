@@ -1,0 +1,13 @@
+[package]
+name = "drivergate"
+version = "0.1.0"
+edition = "2024"
+description = "Proof of concept: static structural comparison of Windows kernel drivers against trusted references"
+publish = false
+
+[dependencies]
+goblin = { version = "0.10.7", default-features = false, features = ["std", "pe32", "pe64"] }
+iced-x86 = { version = "1.22.0", default-features = false, features = ["std", "decoder", "intel", "instr_info"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.11.3"

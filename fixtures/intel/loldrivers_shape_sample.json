@@ -1,0 +1,42 @@
+[
+  {
+    "Id": "synthetic-0001",
+    "Category": "vulnerable driver",
+    "Tags": [
+      "synthetic_vulnerable_example.sys"
+    ],
+    "_note": "SYNTHETIC record in LOLDrivers export shape. Hashes are placeholders, not real drivers.",
+    "KnownVulnerableSamples": [
+      {
+        "Filename": "synthetic_vulnerable_example.sys",
+        "SHA256": "00000000000000000000000000000000000000000000000000000000000000a1"
+      }
+    ]
+  },
+  {
+    "Id": "synthetic-0002",
+    "Category": "malicious",
+    "Tags": [
+      "synthetic_malicious_example.sys"
+    ],
+    "_note": "SYNTHETIC record in LOLDrivers export shape. Hashes are placeholders, not real drivers.",
+    "KnownVulnerableSamples": [
+      {
+        "Filename": "synthetic_malicious_example.sys",
+        "SHA256": "00000000000000000000000000000000000000000000000000000000000000b2"
+      }
+    ]
+  },
+  {
+    "Id": "synthetic-0003",
+    "Category": "unrelated category",
+    "Tags": [
+      "ignored.sys"
+    ],
+    "KnownVulnerableSamples": [
+      {
+        "SHA256": "00000000000000000000000000000000000000000000000000000000000000c3"
+      }
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "schema": "drivergate.reference/1",
+  "name": "dg-sample-reference",
+  "sha256": "b163884fb390f2a8b22b340598c81b07b38d30293f9a403ad64e5e1aea0b5740",
+  "canonical_digest": "a0169d2fca28ddac55057844105efe9b06647cadacd53ac2dfaf9a96d68554c2",
+  "analysis_object": "b163884fb390f2a8b22b340598c81b07b38d30293f9a403ad64e5e1aea0b5740.18a36f1e999e0394.analysis.json",
+  "source_path": "fixtures/bin/dg_sample_x64_O2.sys",
+  "provenance": "Built from fixtures/src/dg_sample.c with mingw-w64 (-O2); see fixtures/PROVENANCE.md",
+  "trust_justification": "Benign educational source written for this POC; build is reproducible from committed source.",
+  "manufacturer": "DriverGate fixtures",
+  "product": "dg_sample",
+  "version": "1.2",
+  "build_configuration": "x86_64-w64-mingw32-gcc -O2",
+  "classification_path": "kernel/wdm/control_device/software_only",
+  "template": "kernel/wdm/control-device",
+  "expected_capabilities": [
+    "cap:device_interface",
+    "cap:irp_processing",
+    "cap:pool_memory",
+    "cap:runtime_support"
+  ],
+  "signature_blob_present": false,
+  "tool_version": "0.1.0",
+  "analysis_config_hash": "18a36f1e999e03946484acb37ea4edd8e848c305428443183c628ce6b3a28a9f",
+  "trust_caveat": "Trust is asserted by the operator. Signing, vendor origin or a reference role do not imply the driver is free of vulnerabilities."
+}

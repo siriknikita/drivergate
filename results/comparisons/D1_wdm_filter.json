@@ -1,0 +1,714 @@
+{
+  "schema": "drivergate.comparison/1",
+  "provenance": {
+    "tool_version": "0.1.0",
+    "analysis_config_hash": "18a36f1e999e03946484acb37ea4edd8e848c305428443183c628ce6b3a28a9f",
+    "scoring_config_hash": "ff415a9fd38d2261d454c2e343368b979803c97d0d56eeed9510ad7cced10d53",
+    "scoring": {
+      "weights": {
+        "structural": 0.35,
+        "capability": 0.2,
+        "interface": 0.15,
+        "provenance": 0.1,
+        "security": 0.2
+      },
+      "thresholds": {
+        "anomalous_composite": 0.1,
+        "anomalous_structural": 0.2,
+        "anomalous_interface": 0.05,
+        "security_concern": 0.25,
+        "insufficient_uncertainty": 0.6,
+        "min_match_similarity": 0.55,
+        "probable_match_similarity": 0.8
+      },
+      "sensitivity_weights": {
+        "low": 0.25,
+        "medium": 0.6,
+        "high": 1.0
+      },
+      "capability_normalizer": 2.0,
+      "security_normalizer": 1.0
+    },
+    "matching": "staged: role anchors -> unique exact fingerprints -> call-graph propagation -> global greedy feature similarity"
+  },
+  "reference": {
+    "sha256": "b163884fb390f2a8b22b340598c81b07b38d30293f9a403ad64e5e1aea0b5740",
+    "size": 5120,
+    "architecture": "x86-64",
+    "canonical_digest": "a0169d2fca28ddac55057844105efe9b06647cadacd53ac2dfaf9a96d68554c2",
+    "classification_path": "kernel/wdm/control_device/software_only",
+    "template": "kernel/wdm/control-device",
+    "functions": 4,
+    "imports": 8,
+    "signature_blob_present": false,
+    "checksum_valid": true,
+    "source_path": "fixtures/bin/dg_sample_x64_O2.sys",
+    "coverage": {
+      "disassembly_supported": true,
+      "functions": 4,
+      "decoded_permille": 930,
+      "truncated_functions": 0,
+      "unresolved_indirect_calls": 0,
+      "unresolved_indirect_jumps": 0,
+      "invalid_instructions": 0,
+      "uncovered_other_bytes": 59
+    },
+    "annotations": "none (unavailable): 0 accepted, 0 flagged, 0 rejected",
+    "trust": null
+  },
+  "sample": {
+    "sha256": "72866aaa7f502243f6c4c57d6c2be57b403d35a070aafc4954f093e7fbb5c064",
+    "size": 4096,
+    "architecture": "x86-64",
+    "canonical_digest": "638036a7f88f6268f28bb1ebfb11bf12d887a1b502ac4229f0b8dc00f769a077",
+    "classification_path": "kernel/wdm/filter/unknown",
+    "template": "kernel/wdm/upper-filter",
+    "functions": 5,
+    "imports": 5,
+    "signature_blob_present": false,
+    "checksum_valid": true,
+    "source_path": "fixtures/bin/dg_filter_x64_O2.sys",
+    "coverage": {
+      "disassembly_supported": true,
+      "functions": 5,
+      "decoded_permille": 886,
+      "truncated_functions": 0,
+      "unresolved_indirect_calls": 0,
+      "unresolved_indirect_jumps": 0,
+      "invalid_instructions": 0,
+      "uncovered_other_bytes": 49
+    },
+    "annotations": "none (unavailable): 0 accepted, 0 flagged, 0 rejected",
+    "trust": null
+  },
+  "identical_binary": false,
+  "classification": {
+    "compatible": false,
+    "reference_path": "kernel/wdm/control_device/software_only",
+    "sample_path": "kernel/wdm/filter/unknown",
+    "mismatches": [
+      "architectural_role: reference=control_device sample=filter",
+      "functional_category: reference=software_only sample=unknown"
+    ],
+    "template": "kernel/wdm/control-device",
+    "template_maturity": "implemented"
+  },
+  "metrics": {
+    "reference_functions": 4,
+    "sample_functions": 5,
+    "matched": 2,
+    "identical_fingerprint_matches": 0,
+    "identical_raw_byte_matches": 0,
+    "changed_matches": 2,
+    "uncertain_matches": 0,
+    "added_functions": 3,
+    "removed_functions": 2
+  },
+  "matches": [
+    {
+      "reference": "F-099b2fa1c59a",
+      "sample": "F-ef0edccda86b",
+      "method": "role_anchor",
+      "similarity": 0.1038,
+      "certainty": "probable",
+      "identical": false,
+      "reference_rva": 4096,
+      "sample_rva": 4096,
+      "reference_evidence": "fn:0x00001000",
+      "sample_evidence": "fn:0x00001000",
+      "differences": [
+        "import calls removed: ntoskrnl.exe!ExFreePoolWithTag, ntoskrnl.exe!IoDeleteDevice, ntoskrnl.exe!IoDeleteSymbolicLink, ntoskrnl.exe!RtlInitUnicodeString",
+        "constants removed: 0x70536744",
+        "string references removed: \\DosDevices\\DgSample",
+        "roles removed: resource_cleanup",
+        "instructions 18 -> 1",
+        "blocks 5 -> 1",
+        "cfg edges 6 -> 0"
+      ]
+    },
+    {
+      "reference": "F-3bc931605ff7",
+      "sample": "F-d900c64e8842",
+      "method": "role_anchor",
+      "similarity": 0.0914,
+      "certainty": "confirmed",
+      "identical": false,
+      "reference_rva": 4608,
+      "sample_rva": 4432,
+      "reference_evidence": "fn:0x00001200",
+      "sample_evidence": "fn:0x00001150",
+      "differences": [
+        "import calls removed: ntoskrnl.exe!ExAllocatePoolWithTag, ntoskrnl.exe!ExFreePoolWithTag, ntoskrnl.exe!IoCreateDevice, ntoskrnl.exe!IoCreateSymbolicLink, ntoskrnl.exe!IoDeleteDevice, ntoskrnl.exe!RtlInitUnicodeString",
+        "constants removed: 0x100, 0x10002, 0x70536744, 0x8337, 0xc000009a, 0xffffff7f",
+        "string references removed: \\Device\\DgSample, \\DosDevices\\DgSample",
+        "roles removed: device_initialization, resource_allocation, resource_cleanup",
+        "instructions 68 -> 20",
+        "blocks 9 -> 3",
+        "cfg edges 10 -> 3"
+      ]
+    }
+  ],
+  "removed_functions": [
+    {
+      "stable_id": "F-94476bb269a6",
+      "evidence": "fn:0x00001050",
+      "rva": 4176,
+      "roles": [
+        "dispatch:IRP_MJ_DEVICE_CONTROL",
+        "request_completion"
+      ],
+      "import_calls": [
+        "ntoskrnl.exe!IofCompleteRequest"
+      ],
+      "sensitive": [],
+      "instructions": 90,
+      "best_candidate": "F-c8da8a41eda8",
+      "best_similarity": 0.0634
+    },
+    {
+      "stable_id": "F-c16a1b781c0e",
+      "evidence": "fn:0x000011d0",
+      "rva": 4560,
+      "roles": [
+        "dispatch:IRP_MJ_CLOSE",
+        "dispatch:IRP_MJ_CREATE",
+        "request_completion"
+      ],
+      "import_calls": [
+        "ntoskrnl.exe!IofCompleteRequest"
+      ],
+      "sensitive": [],
+      "instructions": 9,
+      "best_candidate": "F-87011ec6f71c",
+      "best_similarity": 0.1462
+    }
+  ],
+  "added_functions": [
+    {
+      "stable_id": "F-04c6d3a9f313",
+      "evidence": "fn:0x000010e0",
+      "rva": 4320,
+      "roles": [
+        "dispatch:IRP_MJ_PNP",
+        "request_forwarding",
+        "resource_cleanup"
+      ],
+      "import_calls": [
+        "ntoskrnl.exe!IoDeleteDevice",
+        "ntoskrnl.exe!IoDetachDevice",
+        "ntoskrnl.exe!IofCallDriver"
+      ],
+      "sensitive": [],
+      "instructions": 31,
+      "best_candidate": "F-099b2fa1c59a",
+      "best_similarity": 0.1739
+    },
+    {
+      "stable_id": "F-87011ec6f71c",
+      "evidence": "fn:0x000010c0",
+      "rva": 4288,
+      "roles": [
+        "add_device_candidate",
+        "registered_callback_candidate",
+        "request_forwarding"
+      ],
+      "import_calls": [
+        "ntoskrnl.exe!IofCallDriver"
+      ],
+      "sensitive": [],
+      "instructions": 5,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.1462
+    },
+    {
+      "stable_id": "F-c8da8a41eda8",
+      "evidence": "fn:0x00001010",
+      "rva": 4112,
+      "roles": [
+        "add_device_candidate",
+        "device_initialization",
+        "registered_callback_candidate",
+        "resource_cleanup"
+      ],
+      "import_calls": [
+        "ntoskrnl.exe!IoAttachDeviceToDeviceStack",
+        "ntoskrnl.exe!IoCreateDevice",
+        "ntoskrnl.exe!IoDeleteDevice"
+      ],
+      "sensitive": [],
+      "instructions": 42,
+      "best_candidate": "F-3bc931605ff7",
+      "best_similarity": 0.2119
+    }
+  ],
+  "call_graph_changes": [
+    {
+      "change": "removed",
+      "from": "F-099b2fa1c59a",
+      "to": "import:ntoskrnl.exe!ExFreePoolWithTag",
+      "certainty": "probable",
+      "note": "matched to sample F-ef0edccda86b"
+    },
+    {
+      "change": "removed",
+      "from": "F-099b2fa1c59a",
+      "to": "import:ntoskrnl.exe!IoDeleteDevice",
+      "certainty": "probable",
+      "note": "matched to sample F-ef0edccda86b"
+    },
+    {
+      "change": "removed",
+      "from": "F-099b2fa1c59a",
+      "to": "import:ntoskrnl.exe!IoDeleteSymbolicLink",
+      "certainty": "probable",
+      "note": "matched to sample F-ef0edccda86b"
+    },
+    {
+      "change": "removed",
+      "from": "F-099b2fa1c59a",
+      "to": "import:ntoskrnl.exe!RtlInitUnicodeString",
+      "certainty": "probable",
+      "note": "matched to sample F-ef0edccda86b"
+    },
+    {
+      "change": "removed",
+      "from": "F-3bc931605ff7",
+      "to": "import:ntoskrnl.exe!ExAllocatePoolWithTag",
+      "certainty": "confirmed",
+      "note": "matched to sample F-d900c64e8842"
+    },
+    {
+      "change": "removed",
+      "from": "F-3bc931605ff7",
+      "to": "import:ntoskrnl.exe!ExFreePoolWithTag",
+      "certainty": "confirmed",
+      "note": "matched to sample F-d900c64e8842"
+    },
+    {
+      "change": "removed",
+      "from": "F-3bc931605ff7",
+      "to": "import:ntoskrnl.exe!IoCreateDevice",
+      "certainty": "confirmed",
+      "note": "matched to sample F-d900c64e8842"
+    },
+    {
+      "change": "removed",
+      "from": "F-3bc931605ff7",
+      "to": "import:ntoskrnl.exe!IoCreateSymbolicLink",
+      "certainty": "confirmed",
+      "note": "matched to sample F-d900c64e8842"
+    },
+    {
+      "change": "removed",
+      "from": "F-3bc931605ff7",
+      "to": "import:ntoskrnl.exe!IoDeleteDevice",
+      "certainty": "confirmed",
+      "note": "matched to sample F-d900c64e8842"
+    },
+    {
+      "change": "removed",
+      "from": "F-3bc931605ff7",
+      "to": "import:ntoskrnl.exe!RtlInitUnicodeString",
+      "certainty": "confirmed",
+      "note": "matched to sample F-d900c64e8842"
+    }
+  ],
+  "imports": {
+    "added": [
+      "ntoskrnl.exe!IoAttachDeviceToDeviceStack",
+      "ntoskrnl.exe!IoDetachDevice",
+      "ntoskrnl.exe!IofCallDriver"
+    ],
+    "removed": [
+      "ntoskrnl.exe!ExAllocatePoolWithTag",
+      "ntoskrnl.exe!ExFreePoolWithTag",
+      "ntoskrnl.exe!IoCreateSymbolicLink",
+      "ntoskrnl.exe!IoDeleteSymbolicLink",
+      "ntoskrnl.exe!IofCompleteRequest",
+      "ntoskrnl.exe!RtlInitUnicodeString"
+    ],
+    "unchanged": 2
+  },
+  "exports": {
+    "added": [],
+    "removed": [],
+    "unchanged": 1
+  },
+  "capabilities": [
+    {
+      "id": "cap:device_stack_attach",
+      "change": "added",
+      "sensitivity": "medium",
+      "unexpected_for_template": false,
+      "evidence": [
+        "imp:ntoskrnl.exe!IoAttachDeviceToDeviceStack",
+        "imp:ntoskrnl.exe!IoDetachDevice"
+      ]
+    },
+    {
+      "id": "cap:pool_memory",
+      "change": "removed",
+      "sensitivity": "low",
+      "unexpected_for_template": false,
+      "evidence": [
+        "imp:ntoskrnl.exe!ExAllocatePoolWithTag",
+        "imp:ntoskrnl.exe!ExFreePoolWithTag"
+      ]
+    },
+    {
+      "id": "cap:runtime_support",
+      "change": "removed",
+      "sensitivity": "low",
+      "unexpected_for_template": false,
+      "evidence": [
+        "imp:ntoskrnl.exe!RtlInitUnicodeString"
+      ]
+    }
+  ],
+  "dispatch_changes": [
+    {
+      "major": "IRP_MJ_PNP",
+      "change": "added",
+      "detail": "handler F-04c6d3a9f313"
+    },
+    {
+      "major": "IRP_MJ_CLOSE",
+      "change": "removed",
+      "detail": "reference handler F-c16a1b781c0e"
+    },
+    {
+      "major": "IRP_MJ_CREATE",
+      "change": "removed",
+      "detail": "reference handler F-c16a1b781c0e"
+    },
+    {
+      "major": "IRP_MJ_DEVICE_CONTROL",
+      "change": "removed",
+      "detail": "reference handler F-94476bb269a6"
+    },
+    {
+      "major": "AddDevice candidate",
+      "change": "added",
+      "detail": "F-87011ec6f71c"
+    },
+    {
+      "major": "IOCTL 0x83372004",
+      "change": "removed",
+      "detail": "IOCTL code no longer handled"
+    },
+    {
+      "major": "IOCTL 0x83372008",
+      "change": "removed",
+      "detail": "IOCTL code no longer handled"
+    },
+    {
+      "major": "IOCTL 0x83376000",
+      "change": "removed",
+      "detail": "IOCTL code no longer handled"
+    }
+  ],
+  "security_instruction_changes": {
+    "added": [],
+    "removed": [],
+    "unchanged": 0
+  },
+  "ioctl_codes": {
+    "added": [],
+    "removed": [
+      "0x83372004",
+      "0x83372008",
+      "0x83376000"
+    ],
+    "unchanged": 0
+  },
+  "coverage_notes": [
+    "decoded coverage: reference 930‰, sample 886‰"
+  ],
+  "findings": [
+    {
+      "id": "FND-001",
+      "severity": "medium",
+      "category": "classification",
+      "title": "Reference is not applicable to this sample",
+      "observation": "Reference kernel/wdm/control_device/software_only vs sample kernel/wdm/filter/unknown: architectural_role: reference=control_device sample=filter; functional_category: reference=software_only sample=unknown",
+      "why_it_matters": "Structural differences against an unrelated reference are expected and not meaningful as anomaly evidence.",
+      "evidence": [
+        "hdr:subsystem"
+      ]
+    },
+    {
+      "id": "FND-002",
+      "severity": "medium",
+      "category": "interface",
+      "title": "Dispatch/IOCTL change: AddDevice candidate added",
+      "observation": "F-87011ec6f71c",
+      "why_it_matters": "The IRP dispatch table and the IOCTL codes it accepts define the driver's attack surface reachable from user mode.",
+      "evidence": []
+    },
+    {
+      "id": "FND-003",
+      "severity": "medium",
+      "category": "interface",
+      "title": "Dispatch/IOCTL change: IRP_MJ_PNP added",
+      "observation": "handler F-04c6d3a9f313",
+      "why_it_matters": "The IRP dispatch table and the IOCTL codes it accepts define the driver's attack surface reachable from user mode.",
+      "evidence": [
+        "ins:0x0000118e"
+      ]
+    },
+    {
+      "id": "FND-004",
+      "severity": "medium",
+      "category": "structure",
+      "title": "Function F-04c6d3a9f313 has no counterpart in the reference",
+      "observation": "31 instructions at RVA 0x10e0; roles [dispatch:IRP_MJ_PNP, request_forwarding, resource_cleanup]; imports [ntoskrnl.exe!IoDeleteDevice, ntoskrnl.exe!IoDetachDevice, ntoskrnl.exe!IofCallDriver]; best candidate F-099b2fa1c59a (similarity 0.17)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x000010e0",
+        "F-04c6d3a9f313",
+        "imp:ntoskrnl.exe!IoDeleteDevice",
+        "imp:ntoskrnl.exe!IoDetachDevice",
+        "imp:ntoskrnl.exe!IofCallDriver"
+      ]
+    },
+    {
+      "id": "FND-005",
+      "severity": "medium",
+      "category": "structure",
+      "title": "Function F-87011ec6f71c has no counterpart in the reference",
+      "observation": "5 instructions at RVA 0x10c0; roles [add_device_candidate, registered_callback_candidate, request_forwarding]; imports [ntoskrnl.exe!IofCallDriver]; best candidate F-c16a1b781c0e (similarity 0.15)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x000010c0",
+        "F-87011ec6f71c",
+        "imp:ntoskrnl.exe!IofCallDriver"
+      ]
+    },
+    {
+      "id": "FND-006",
+      "severity": "medium",
+      "category": "structure",
+      "title": "Function F-c8da8a41eda8 has no counterpart in the reference",
+      "observation": "42 instructions at RVA 0x1010; roles [add_device_candidate, device_initialization, registered_callback_candidate, resource_cleanup]; imports [ntoskrnl.exe!IoAttachDeviceToDeviceStack, ntoskrnl.exe!IoCreateDevice, ntoskrnl.exe!IoDeleteDevice]; best candidate F-3bc931605ff7 (similarity 0.21)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00001010",
+        "F-c8da8a41eda8",
+        "imp:ntoskrnl.exe!IoAttachDeviceToDeviceStack",
+        "imp:ntoskrnl.exe!IoCreateDevice",
+        "imp:ntoskrnl.exe!IoDeleteDevice"
+      ]
+    },
+    {
+      "id": "FND-007",
+      "severity": "low",
+      "category": "capability",
+      "title": "New capability cap:device_stack_attach",
+      "observation": "Attaches to or detaches from another driver's device stack (filtering) (medium)",
+      "why_it_matters": "New reachable kernel functionality widens what the driver can do and what an attacker could abuse.",
+      "evidence": [
+        "imp:ntoskrnl.exe!IoAttachDeviceToDeviceStack",
+        "imp:ntoskrnl.exe!IoDetachDevice"
+      ]
+    },
+    {
+      "id": "FND-008",
+      "severity": "low",
+      "category": "interface",
+      "title": "Dispatch/IOCTL change: IOCTL 0x83372004 removed",
+      "observation": "IOCTL code no longer handled",
+      "why_it_matters": "The IRP dispatch table and the IOCTL codes it accepts define the driver's attack surface reachable from user mode.",
+      "evidence": []
+    },
+    {
+      "id": "FND-009",
+      "severity": "low",
+      "category": "interface",
+      "title": "Dispatch/IOCTL change: IOCTL 0x83372008 removed",
+      "observation": "IOCTL code no longer handled",
+      "why_it_matters": "The IRP dispatch table and the IOCTL codes it accepts define the driver's attack surface reachable from user mode.",
+      "evidence": []
+    },
+    {
+      "id": "FND-010",
+      "severity": "low",
+      "category": "interface",
+      "title": "Dispatch/IOCTL change: IOCTL 0x83376000 removed",
+      "observation": "IOCTL code no longer handled",
+      "why_it_matters": "The IRP dispatch table and the IOCTL codes it accepts define the driver's attack surface reachable from user mode.",
+      "evidence": []
+    },
+    {
+      "id": "FND-011",
+      "severity": "low",
+      "category": "interface",
+      "title": "Dispatch/IOCTL change: IRP_MJ_CLOSE removed",
+      "observation": "reference handler F-c16a1b781c0e",
+      "why_it_matters": "The IRP dispatch table and the IOCTL codes it accepts define the driver's attack surface reachable from user mode.",
+      "evidence": []
+    },
+    {
+      "id": "FND-012",
+      "severity": "low",
+      "category": "interface",
+      "title": "Dispatch/IOCTL change: IRP_MJ_CREATE removed",
+      "observation": "reference handler F-c16a1b781c0e",
+      "why_it_matters": "The IRP dispatch table and the IOCTL codes it accepts define the driver's attack surface reachable from user mode.",
+      "evidence": []
+    },
+    {
+      "id": "FND-013",
+      "severity": "low",
+      "category": "interface",
+      "title": "Dispatch/IOCTL change: IRP_MJ_DEVICE_CONTROL removed",
+      "observation": "reference handler F-94476bb269a6",
+      "why_it_matters": "The IRP dispatch table and the IOCTL codes it accepts define the driver's attack surface reachable from user mode.",
+      "evidence": []
+    },
+    {
+      "id": "FND-014",
+      "severity": "low",
+      "category": "interface",
+      "title": "Import set changed",
+      "observation": "added [ntoskrnl.exe!IoAttachDeviceToDeviceStack, ntoskrnl.exe!IoDetachDevice, ntoskrnl.exe!IofCallDriver]; removed [ntoskrnl.exe!ExAllocatePoolWithTag, ntoskrnl.exe!ExFreePoolWithTag, ntoskrnl.exe!IoCreateSymbolicLink, ntoskrnl.exe!IoDeleteSymbolicLink, ntoskrnl.exe!IofCompleteRequest, ntoskrnl.exe!RtlInitUnicodeString]",
+      "why_it_matters": "Imports define which kernel services the driver can call.",
+      "evidence": [
+        "imp:ntoskrnl.exe!IoAttachDeviceToDeviceStack",
+        "imp:ntoskrnl.exe!IoDetachDevice",
+        "imp:ntoskrnl.exe!IofCallDriver"
+      ]
+    },
+    {
+      "id": "FND-015",
+      "severity": "low",
+      "category": "structure",
+      "title": "Reference function F-94476bb269a6 has no counterpart in the sample",
+      "observation": "90 instructions; roles [dispatch:IRP_MJ_DEVICE_CONTROL, request_completion]; best candidate F-c8da8a41eda8 (similarity 0.06)",
+      "why_it_matters": "Removed functions are often inlined by the compiler; check whether their responsibilities moved elsewhere.",
+      "evidence": [
+        "fn:0x00001050",
+        "F-94476bb269a6"
+      ]
+    },
+    {
+      "id": "FND-016",
+      "severity": "low",
+      "category": "structure",
+      "title": "Reference function F-c16a1b781c0e has no counterpart in the sample",
+      "observation": "9 instructions; roles [dispatch:IRP_MJ_CLOSE, dispatch:IRP_MJ_CREATE, request_completion]; best candidate F-87011ec6f71c (similarity 0.15)",
+      "why_it_matters": "Removed functions are often inlined by the compiler; check whether their responsibilities moved elsewhere.",
+      "evidence": [
+        "fn:0x000011d0",
+        "F-c16a1b781c0e"
+      ]
+    },
+    {
+      "id": "FND-017",
+      "severity": "info",
+      "category": "capability",
+      "title": "Capability cap:pool_memory no longer present",
+      "observation": "Allocates or frees kernel pool memory",
+      "why_it_matters": "Removed functionality is usually benign but changes the expected behaviour profile.",
+      "evidence": [
+        "imp:ntoskrnl.exe!ExAllocatePoolWithTag",
+        "imp:ntoskrnl.exe!ExFreePoolWithTag"
+      ]
+    },
+    {
+      "id": "FND-018",
+      "severity": "info",
+      "category": "capability",
+      "title": "Capability cap:runtime_support no longer present",
+      "observation": "Kernel runtime library helpers (strings, memory, time, IRQL)",
+      "why_it_matters": "Removed functionality is usually benign but changes the expected behaviour profile.",
+      "evidence": [
+        "imp:ntoskrnl.exe!RtlInitUnicodeString"
+      ]
+    },
+    {
+      "id": "FND-019",
+      "severity": "info",
+      "category": "structure",
+      "title": "2 matched function(s) differ in normalised structure",
+      "observation": "F-099b2fa1c59a -> F-ef0edccda86b [role_anchor probable]: import calls removed: ntoskrnl.exe!ExFreePoolWithTag, ntoskrnl.exe!IoDeleteDevice, ntoskrnl.exe!IoDeleteSymbolicLink, ntoskrnl.exe!RtlInitUnicodeString; constants removed: 0x70536744; string references removed: \\DosDevices\\DgSample; roles removed: resource_cleanup; instructions 18 -> 1; blocks 5 -> 1; cfg edges 6 -> 0 | F-3bc931605ff7 -> F-d900c64e8842 [role_anchor confirmed]: import calls removed: ntoskrnl.exe!ExAllocatePoolWithTag, ntoskrnl.exe!ExFreePoolWithTag, ntoskrnl.exe!IoCreateDevice, ntoskrnl.exe!IoCreateSymbolicLink, ntoskrnl.exe!IoDeleteDevice, ntoskrnl.exe!RtlInitUnicodeString; constants removed: 0x100, 0x10002, 0x70536744, 0x8337, 0xc000009a, 0xffffff7f; string references removed: \\Device\\DgSample, \\DosDevices\\DgSample; roles removed: device_initialization, resource_allocation, resource_cleanup; instructions 68 -> 20; blocks 9 -> 3; cfg edges 10 -> 3",
+      "why_it_matters": "Changes inside corresponding functions may be compiler variation or modified logic; inspect the listed feature deltas.",
+      "evidence": [
+        "fn:0x00001000",
+        "fn:0x00001000",
+        "fn:0x00001200",
+        "fn:0x00001150"
+      ]
+    }
+  ],
+  "threat_intel": {
+    "checked": false,
+    "database": null,
+    "records_in_database": 0,
+    "matches": [],
+    "note": "No threat-intelligence database supplied; known-threat status was not checked."
+  },
+  "scores": {
+    "structural": 1.0,
+    "capability": 0.425,
+    "interface": 0.8273,
+    "provenance": 0.0,
+    "security": 0.3,
+    "uncertainty": 0.0456,
+    "composite": 0.6191,
+    "components": [
+      {
+        "name": "structural",
+        "value": 1.0,
+        "formula": "min(1, (removed + added + 0.5*changed + 0.25*uncertain + 0.1*edge_changes) / max(n_ref, n_sample))",
+        "inputs": "removed=2 added=3 changed=2 uncertain=0 edge_changes=0 n_ref=4 n_sample=5"
+      },
+      {
+        "name": "capability",
+        "value": 0.425,
+        "formula": "min(1, (sum w(added) + 0.5*sum w(removed)) / 2)",
+        "inputs": "added=[0.6] removed=[0.25, 0.25]"
+      },
+      {
+        "name": "interface",
+        "value": 0.8273,
+        "formula": "0.4*(1-J(imports)) + 0.2*(1-J(dispatch majors)) + 0.1*(1-J(exports)) + 0.3*(1-J(IOCTL codes)); J(empty, empty) = 1",
+        "inputs": "J_imports=0.1818 J_dispatch=0.0000 J_exports=1.0000 J_ioctl=0.0000"
+      },
+      {
+        "name": "provenance",
+        "value": 0.0,
+        "formula": "0.5 [ref signed blob, sample none] + 0.25 [sample checksum invalid, ref valid] + 0.25 [sample W+X section, ref none]",
+        "inputs": "ref_signed=false sample_signed=false ref_checksum_ok=true sample_checksum_ok=true ref_wx=false sample_wx=false"
+      },
+      {
+        "name": "security",
+        "value": 0.3,
+        "formula": "min(1, sum over added sensitive capabilities of w * (1 if unexpected for template else 0.5) / 1)",
+        "inputs": "added_sensitive=[(0.6, false)]"
+      },
+      {
+        "name": "uncertainty",
+        "value": 0.0456,
+        "formula": "min(1, max(side_ref, side_sample) + 0.3*uncertain_matches/matched); side = 1 if unsupported, else 0.4*(1-decoded) + 0.3*min(1, unresolved_indirect/functions) + 0.3*truncated/functions",
+        "inputs": "side_ref=0.0280 side_sample=0.0456 uncertain=0 matched=2"
+      }
+    ],
+    "notice": "Experimental, uncalibrated scores in [0, 1]. They rank review priority; they are not probabilities of maliciousness."
+  },
+  "verdict": {
+    "category": "unknown",
+    "structural_assessment": "unknown",
+    "qualifiers": [],
+    "rationale": [
+      "reference not applicable: classification differs (architectural_role: reference=control_device sample=filter; functional_category: reference=software_only sample=unknown)"
+    ],
+    "disposition": "No applicable trusted reference: obtain a reference for this driver class before relying on comparison."
+  },
+  "limitations": [
+    "Function correspondences are heuristic; 'uncertain' matches may pair unrelated functions.",
+    "Compiler inlining/outlining appears as added or removed functions even when behaviour is unchanged.",
+    "Capabilities reflect imported routines and decoded instructions; dynamically resolved routines are invisible except via MmGetSystemRoutineAddress usage.",
+    "Scores are uncalibrated heuristics derived from a handful of fixtures.",
+    "An exact structural match does not prove the absence of vulnerabilities in either binary."
+  ]
+}

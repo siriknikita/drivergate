@@ -1,0 +1,2171 @@
+{
+  "schema": "drivergate.comparison/1",
+  "provenance": {
+    "tool_version": "0.1.0",
+    "analysis_config_hash": "18a36f1e999e03946484acb37ea4edd8e848c305428443183c628ce6b3a28a9f",
+    "scoring_config_hash": "ff415a9fd38d2261d454c2e343368b979803c97d0d56eeed9510ad7cced10d53",
+    "scoring": {
+      "weights": {
+        "structural": 0.35,
+        "capability": 0.2,
+        "interface": 0.15,
+        "provenance": 0.1,
+        "security": 0.2
+      },
+      "thresholds": {
+        "anomalous_composite": 0.1,
+        "anomalous_structural": 0.2,
+        "anomalous_interface": 0.05,
+        "security_concern": 0.25,
+        "insufficient_uncertainty": 0.6,
+        "min_match_similarity": 0.55,
+        "probable_match_similarity": 0.8
+      },
+      "sensitivity_weights": {
+        "low": 0.25,
+        "medium": 0.6,
+        "high": 1.0
+      },
+      "capability_normalizer": 2.0,
+      "security_normalizer": 1.0
+    },
+    "matching": "staged: role anchors -> unique exact fingerprints -> call-graph propagation -> global greedy feature similarity"
+  },
+  "reference": {
+    "sha256": "b163884fb390f2a8b22b340598c81b07b38d30293f9a403ad64e5e1aea0b5740",
+    "size": 5120,
+    "architecture": "x86-64",
+    "canonical_digest": "a0169d2fca28ddac55057844105efe9b06647cadacd53ac2dfaf9a96d68554c2",
+    "classification_path": "kernel/wdm/control_device/software_only",
+    "template": "kernel/wdm/control-device",
+    "functions": 4,
+    "imports": 8,
+    "signature_blob_present": false,
+    "checksum_valid": true,
+    "source_path": "fixtures/bin/dg_sample_x64_O2.sys",
+    "coverage": {
+      "disassembly_supported": true,
+      "functions": 4,
+      "decoded_permille": 930,
+      "truncated_functions": 0,
+      "unresolved_indirect_calls": 0,
+      "unresolved_indirect_jumps": 0,
+      "invalid_instructions": 0,
+      "uncovered_other_bytes": 59
+    },
+    "annotations": "none (unavailable): 0 accepted, 0 flagged, 0 rejected",
+    "trust": null
+  },
+  "sample": {
+    "sha256": "186edc9ed65e16233d30e5d817f97467d163bee91d12b819da6fe5c652211ea2",
+    "size": 15872,
+    "architecture": "x86-64",
+    "canonical_digest": "34fda539ba84bbe08ac98fa7c98c53051fb6f96566feaacf839aa7d37fb10e33",
+    "classification_path": "user/not_a_driver/not_applicable/not_applicable",
+    "template": null,
+    "functions": 46,
+    "imports": 42,
+    "signature_blob_present": false,
+    "checksum_valid": true,
+    "source_path": "fixtures/bin/dg_hello_x64.exe",
+    "coverage": {
+      "disassembly_supported": true,
+      "functions": 46,
+      "decoded_permille": 913,
+      "truncated_functions": 0,
+      "unresolved_indirect_calls": 11,
+      "unresolved_indirect_jumps": 4,
+      "invalid_instructions": 0,
+      "uncovered_other_bytes": 519
+    },
+    "annotations": "none (unavailable): 0 accepted, 0 flagged, 0 rejected",
+    "trust": null
+  },
+  "identical_binary": false,
+  "classification": {
+    "compatible": false,
+    "reference_path": "kernel/wdm/control_device/software_only",
+    "sample_path": "user/not_a_driver/not_applicable/not_applicable",
+    "mismatches": [
+      "execution_mode: reference=kernel sample=user",
+      "framework: reference=wdm sample=not_a_driver",
+      "architectural_role: reference=control_device sample=not_applicable",
+      "functional_category: reference=software_only sample=not_applicable"
+    ],
+    "template": "kernel/wdm/control-device",
+    "template_maturity": "implemented"
+  },
+  "metrics": {
+    "reference_functions": 4,
+    "sample_functions": 46,
+    "matched": 1,
+    "identical_fingerprint_matches": 0,
+    "identical_raw_byte_matches": 0,
+    "changed_matches": 1,
+    "uncertain_matches": 0,
+    "added_functions": 45,
+    "removed_functions": 3
+  },
+  "matches": [
+    {
+      "reference": "F-3bc931605ff7",
+      "sample": "F-d2e9a0aa391e",
+      "method": "role_anchor",
+      "similarity": 0.0524,
+      "certainty": "confirmed",
+      "identical": false,
+      "reference_rva": 4608,
+      "sample_rva": 5184,
+      "reference_evidence": "fn:0x00001200",
+      "sample_evidence": "fn:0x00001440",
+      "differences": [
+        "import calls removed: ntoskrnl.exe!ExAllocatePoolWithTag, ntoskrnl.exe!ExFreePoolWithTag, ntoskrnl.exe!IoCreateDevice, ntoskrnl.exe!IoCreateSymbolicLink, ntoskrnl.exe!IoDeleteDevice, ntoskrnl.exe!RtlInitUnicodeString",
+        "constants removed: 0x100, 0x10002, 0x70536744, 0x8337, 0xc000009a, 0xffffff7f",
+        "string references removed: \\Device\\DgSample, \\DosDevices\\DgSample",
+        "roles removed: device_initialization, resource_allocation, resource_cleanup",
+        "instructions 68 -> 8",
+        "blocks 9 -> 1",
+        "cfg edges 10 -> 0",
+        "internal calls 0 -> 1"
+      ]
+    }
+  ],
+  "removed_functions": [
+    {
+      "stable_id": "F-099b2fa1c59a",
+      "evidence": "fn:0x00001000",
+      "rva": 4096,
+      "roles": [
+        "resource_cleanup",
+        "unload_routine"
+      ],
+      "import_calls": [
+        "ntoskrnl.exe!ExFreePoolWithTag",
+        "ntoskrnl.exe!IoDeleteDevice",
+        "ntoskrnl.exe!IoDeleteSymbolicLink",
+        "ntoskrnl.exe!RtlInitUnicodeString"
+      ],
+      "sensitive": [],
+      "instructions": 18,
+      "best_candidate": "F-5157f4db415c",
+      "best_similarity": 0.0978
+    },
+    {
+      "stable_id": "F-94476bb269a6",
+      "evidence": "fn:0x00001050",
+      "rva": 4176,
+      "roles": [
+        "dispatch:IRP_MJ_DEVICE_CONTROL",
+        "request_completion"
+      ],
+      "import_calls": [
+        "ntoskrnl.exe!IofCompleteRequest"
+      ],
+      "sensitive": [],
+      "instructions": 90,
+      "best_candidate": "F-a128d5446bf7",
+      "best_similarity": 0.1153
+    },
+    {
+      "stable_id": "F-c16a1b781c0e",
+      "evidence": "fn:0x000011d0",
+      "rva": 4560,
+      "roles": [
+        "dispatch:IRP_MJ_CLOSE",
+        "dispatch:IRP_MJ_CREATE",
+        "request_completion"
+      ],
+      "import_calls": [
+        "ntoskrnl.exe!IofCompleteRequest"
+      ],
+      "sensitive": [],
+      "instructions": 9,
+      "best_candidate": "F-523f2c808d22",
+      "best_similarity": 0.1624
+    }
+  ],
+  "added_functions": [
+    {
+      "stable_id": "F-0923cac3c17c",
+      "evidence": "fn:0x000027f0",
+      "rva": 10224,
+      "roles": [],
+      "import_calls": [
+        "api-ms-win-crt-environment-l1-1-0.dll!__p__environ",
+        "api-ms-win-crt-heap-l1-1-0.dll!_set_new_mode",
+        "api-ms-win-crt-runtime-l1-1-0.dll!__p___argc",
+        "api-ms-win-crt-runtime-l1-1-0.dll!__p___argv",
+        "api-ms-win-crt-runtime-l1-1-0.dll!_configure_narrow_argv",
+        "api-ms-win-crt-runtime-l1-1-0.dll!_initialize_narrow_environment"
+      ],
+      "sensitive": [],
+      "instructions": 33,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.0882
+    },
+    {
+      "stable_id": "F-0d2f73cf62bc",
+      "evidence": "fn:0x00001460",
+      "rva": 5216,
+      "roles": [],
+      "import_calls": [
+        "api-ms-win-crt-runtime-l1-1-0.dll!_crt_atexit"
+      ],
+      "sensitive": [],
+      "instructions": 1,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.1022
+    },
+    {
+      "stable_id": "F-2623a2bd4a99",
+      "evidence": "fn:0x00002710",
+      "rva": 10000,
+      "roles": [],
+      "import_calls": [
+        "api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vfprintf"
+      ],
+      "sensitive": [],
+      "instructions": 19,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.1389
+    },
+    {
+      "stable_id": "F-268aa263e378",
+      "evidence": "fn:0x00001910",
+      "rva": 6416,
+      "roles": [],
+      "import_calls": [
+        "api-ms-win-crt-private-l1-1-0.dll!memcpy",
+        "kernel32.dll!VirtualProtect"
+      ],
+      "sensitive": [],
+      "instructions": 225,
+      "best_candidate": "F-94476bb269a6",
+      "best_similarity": 0.0605
+    },
+    {
+      "stable_id": "F-2b4b790f54a8",
+      "evidence": "fn:0x000026d0",
+      "rva": 9936,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 15,
+      "best_candidate": "F-099b2fa1c59a",
+      "best_similarity": 0.0907
+    },
+    {
+      "stable_id": "F-38e65a94f969",
+      "evidence": "fn:0x00002580",
+      "rva": 9600,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 37,
+      "best_candidate": "F-3bc931605ff7",
+      "best_similarity": 0.0835
+    },
+    {
+      "stable_id": "F-41d5280d7ff1",
+      "evidence": "fn:0x00002610",
+      "rva": 9744,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 51,
+      "best_candidate": "F-94476bb269a6",
+      "best_similarity": 0.1038
+    },
+    {
+      "stable_id": "F-4487e3d500e5",
+      "evidence": "fn:0x00001560",
+      "rva": 5472,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 6,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.1246
+    },
+    {
+      "stable_id": "F-4cdb4ec05fcb",
+      "evidence": "fn:0x00002430",
+      "rva": 9264,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 33,
+      "best_candidate": "F-3bc931605ff7",
+      "best_similarity": 0.0827
+    },
+    {
+      "stable_id": "F-5157f4db415c",
+      "evidence": "fn:0x00001490",
+      "rva": 5264,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 16,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.1087
+    },
+    {
+      "stable_id": "F-523f2c808d22",
+      "evidence": "fn:0x00001420",
+      "rva": 5152,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 8,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.1624
+    },
+    {
+      "stable_id": "F-52b9adf0d69a",
+      "evidence": "fn:0x00001580",
+      "rva": 5504,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 2,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.1184
+    },
+    {
+      "stable_id": "F-52b9adf0d69a-2",
+      "evidence": "fn:0x00001630",
+      "rva": 5680,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 2,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.1184
+    },
+    {
+      "stable_id": "F-5322c1619004",
+      "evidence": "fn:0x00001010",
+      "rva": 4112,
+      "roles": [
+        "registered_callback_candidate"
+      ],
+      "import_calls": [
+        "api-ms-win-crt-stdio-l1-1-0.dll!fflush"
+      ],
+      "sensitive": [],
+      "instructions": 2,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.1184
+    },
+    {
+      "stable_id": "F-63b8c0b8d9e9",
+      "evidence": "fn:0x000024b0",
+      "rva": 9392,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 13,
+      "best_candidate": "F-099b2fa1c59a",
+      "best_similarity": 0.0975
+    },
+    {
+      "stable_id": "F-672177badc59",
+      "evidence": "fn:0x000021f0",
+      "rva": 8688,
+      "roles": [],
+      "import_calls": [
+        "api-ms-win-crt-heap-l1-1-0.dll!free",
+        "kernel32.dll!DeleteCriticalSection",
+        "kernel32.dll!InitializeCriticalSection"
+      ],
+      "sensitive": [],
+      "instructions": 50,
+      "best_candidate": "F-94476bb269a6",
+      "best_similarity": 0.1032
+    },
+    {
+      "stable_id": "F-705715ee6ff2",
+      "evidence": "fn:0x00001590",
+      "rva": 5520,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 6,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.1157
+    },
+    {
+      "stable_id": "F-77cc69b3ec63",
+      "evidence": "fn:0x000027c0",
+      "rva": 10176,
+      "roles": [],
+      "import_calls": [
+        "api-ms-win-crt-runtime-l1-1-0.dll!_exit",
+        "api-ms-win-crt-stdio-l1-1-0.dll!__acrt_iob_func"
+      ],
+      "sensitive": [],
+      "instructions": 12,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.1249
+    },
+    {
+      "stable_id": "F-7c3013db7500",
+      "evidence": "fn:0x00001d00",
+      "rva": 7424,
+      "roles": [],
+      "import_calls": [
+        "api-ms-win-crt-runtime-l1-1-0.dll!signal"
+      ],
+      "sensitive": [],
+      "instructions": 69,
+      "best_candidate": "F-94476bb269a6",
+      "best_similarity": 0.1133
+    },
+    {
+      "stable_id": "F-7e2ad97021a7",
+      "evidence": "fn:0x00002310",
+      "rva": 8976,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 12,
+      "best_candidate": "F-099b2fa1c59a",
+      "best_similarity": 0.091
+    },
+    {
+      "stable_id": "F-803f4d73d29b",
+      "evidence": "fn:0x000027b0",
+      "rva": 10160,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 3,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.1299
+    },
+    {
+      "stable_id": "F-83ac3a13e36a",
+      "evidence": "fn:0x00002300",
+      "rva": 8960,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 2,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.1184
+    },
+    {
+      "stable_id": "F-85ec37f9698f",
+      "evidence": "fn:0x00002150",
+      "rva": 8528,
+      "roles": [],
+      "import_calls": [
+        "api-ms-win-crt-heap-l1-1-0.dll!free",
+        "kernel32.dll!EnterCriticalSection",
+        "kernel32.dll!LeaveCriticalSection"
+      ],
+      "sensitive": [],
+      "instructions": 34,
+      "best_candidate": "F-3bc931605ff7",
+      "best_similarity": 0.0814
+    },
+    {
+      "stable_id": "F-943317a6d1d5",
+      "evidence": "fn:0x00002390",
+      "rva": 9104,
+      "roles": [],
+      "import_calls": [
+        "api-ms-win-crt-string-l1-1-0.dll!strlen",
+        "api-ms-win-crt-string-l1-1-0.dll!strncmp"
+      ],
+      "sensitive": [],
+      "instructions": 45,
+      "best_candidate": "F-3bc931605ff7",
+      "best_similarity": 0.0904
+    },
+    {
+      "stable_id": "F-9a953d7b3184",
+      "evidence": "fn:0x00001cb0",
+      "rva": 7344,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 15,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.1201
+    },
+    {
+      "stable_id": "F-9d9cfa8ad0e5",
+      "evidence": "fn:0x00001020",
+      "rva": 4128,
+      "roles": [],
+      "import_calls": [
+        "api-ms-win-crt-heap-l1-1-0.dll!malloc",
+        "api-ms-win-crt-locale-l1-1-0.dll!_configthreadlocale",
+        "api-ms-win-crt-private-l1-1-0.dll!memcpy",
+        "api-ms-win-crt-runtime-l1-1-0.dll!_cexit",
+        "api-ms-win-crt-runtime-l1-1-0.dll!_crt_atexit",
+        "api-ms-win-crt-runtime-l1-1-0.dll!_initterm",
+        "api-ms-win-crt-runtime-l1-1-0.dll!_initterm_e",
+        "api-ms-win-crt-runtime-l1-1-0.dll!_set_app_type",
+        "api-ms-win-crt-runtime-l1-1-0.dll!_set_invalid_parameter_handler",
+        "api-ms-win-crt-runtime-l1-1-0.dll!abort",
+        "api-ms-win-crt-runtime-l1-1-0.dll!exit",
+        "api-ms-win-crt-stdio-l1-1-0.dll!__acrt_iob_func",
+        "api-ms-win-crt-stdio-l1-1-0.dll!__p__commode",
+        "api-ms-win-crt-stdio-l1-1-0.dll!__p__fmode",
+        "api-ms-win-crt-stdio-l1-1-0.dll!setvbuf",
+        "api-ms-win-crt-string-l1-1-0.dll!strlen",
+        "kernel32.dll!SetUnhandledExceptionFilter"
+      ],
+      "sensitive": [],
+      "instructions": 222,
+      "best_candidate": "F-94476bb269a6",
+      "best_similarity": 0.0734
+    },
+    {
+      "stable_id": "F-9e77f04c73bb",
+      "evidence": "fn:0x00002750",
+      "rva": 10064,
+      "roles": [],
+      "import_calls": [
+        "api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vfprintf"
+      ],
+      "sensitive": [],
+      "instructions": 22,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.1333
+    },
+    {
+      "stable_id": "F-a128d5446bf7",
+      "evidence": "fn:0x00001ea0",
+      "rva": 7840,
+      "roles": [
+        "registered_callback_candidate"
+      ],
+      "import_calls": [
+        "api-ms-win-crt-runtime-l1-1-0.dll!signal"
+      ],
+      "sensitive": [],
+      "instructions": 74,
+      "best_candidate": "F-94476bb269a6",
+      "best_similarity": 0.1153
+    },
+    {
+      "stable_id": "F-b464b5294ab0",
+      "evidence": "fn:0x000029c0",
+      "rva": 10688,
+      "roles": [],
+      "import_calls": [
+        "api-ms-win-crt-stdio-l1-1-0.dll!puts"
+      ],
+      "sensitive": [],
+      "instructions": 7,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.1262
+    },
+    {
+      "stable_id": "F-b46eb7820e5a",
+      "evidence": "fn:0x00002550",
+      "rva": 9552,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 13,
+      "best_candidate": "F-099b2fa1c59a",
+      "best_similarity": 0.0929
+    },
+    {
+      "stable_id": "F-bd3849b0f33b",
+      "evidence": "fn:0x000020b0",
+      "rva": 8368,
+      "roles": [],
+      "import_calls": [
+        "api-ms-win-crt-heap-l1-1-0.dll!calloc",
+        "kernel32.dll!EnterCriticalSection",
+        "kernel32.dll!LeaveCriticalSection"
+      ],
+      "sensitive": [],
+      "instructions": 32,
+      "best_candidate": "F-099b2fa1c59a",
+      "best_similarity": 0.0913
+    },
+    {
+      "stable_id": "F-c0d69fbf4ca9",
+      "evidence": "fn:0x00001cf0",
+      "rva": 7408,
+      "roles": [],
+      "import_calls": [
+        "api-ms-win-crt-math-l1-1-0.dll!__setusermatherr"
+      ],
+      "sensitive": [],
+      "instructions": 2,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.1184
+    },
+    {
+      "stable_id": "F-c25355554d04",
+      "evidence": "fn:0x000017a0",
+      "rva": 6048,
+      "roles": [],
+      "import_calls": [
+        "kernel32.dll!GetLastError",
+        "kernel32.dll!VirtualProtect",
+        "kernel32.dll!VirtualQuery"
+      ],
+      "sensitive": [],
+      "instructions": 87,
+      "best_candidate": "F-94476bb269a6",
+      "best_similarity": 0.0979
+    },
+    {
+      "stable_id": "F-c27e7a8007b6",
+      "evidence": "fn:0x00001640",
+      "rva": 5696,
+      "roles": [
+        "registered_callback_candidate"
+      ],
+      "import_calls": [
+        "api-ms-win-crt-stdio-l1-1-0.dll!__acrt_iob_func"
+      ],
+      "sensitive": [],
+      "instructions": 38,
+      "best_candidate": "F-099b2fa1c59a",
+      "best_similarity": 0.0824
+    },
+    {
+      "stable_id": "F-c64aa86ee8fd",
+      "evidence": "fn:0x000015b0",
+      "rva": 5552,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 36,
+      "best_candidate": "F-3bc931605ff7",
+      "best_similarity": 0.0828
+    },
+    {
+      "stable_id": "F-c9880b7aafd3",
+      "evidence": "fn:0x000029e0",
+      "rva": 10720,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 1,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.1022
+    },
+    {
+      "stable_id": "F-cb5eb0200a18",
+      "evidence": "fn:0x000024e0",
+      "rva": 9440,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 30,
+      "best_candidate": "F-3bc931605ff7",
+      "best_similarity": 0.0784
+    },
+    {
+      "stable_id": "F-cbd6136d7776",
+      "evidence": "fn:0x00001470",
+      "rva": 5232,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 2,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.1184
+    },
+    {
+      "stable_id": "F-cc937e37d9b2",
+      "evidence": "fn:0x00002040",
+      "rva": 8256,
+      "roles": [],
+      "import_calls": [
+        "kernel32.dll!EnterCriticalSection",
+        "kernel32.dll!GetLastError",
+        "kernel32.dll!LeaveCriticalSection",
+        "kernel32.dll!TlsGetValue"
+      ],
+      "sensitive": [],
+      "instructions": 33,
+      "best_candidate": "F-099b2fa1c59a",
+      "best_similarity": 0.0833
+    },
+    {
+      "stable_id": "F-d709db551ae9",
+      "evidence": "fn:0x000027a0",
+      "rva": 10144,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 2,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.1184
+    },
+    {
+      "stable_id": "F-dd2b5785c612",
+      "evidence": "fn:0x00001740",
+      "rva": 5952,
+      "roles": [],
+      "import_calls": [
+        "api-ms-win-crt-runtime-l1-1-0.dll!abort",
+        "api-ms-win-crt-stdio-l1-1-0.dll!__acrt_iob_func"
+      ],
+      "sensitive": [],
+      "instructions": 23,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.1053
+    },
+    {
+      "stable_id": "F-ef0edccda86b",
+      "evidence": "fn:0x00001000",
+      "rva": 4096,
+      "roles": [
+        "registered_callback_candidate"
+      ],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 1,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.1022
+    },
+    {
+      "stable_id": "F-ef0edccda86b-2",
+      "evidence": "fn:0x00001480",
+      "rva": 5248,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 1,
+      "best_candidate": "F-c16a1b781c0e",
+      "best_similarity": 0.1022
+    },
+    {
+      "stable_id": "F-f622770ca420",
+      "evidence": "fn:0x000014e0",
+      "rva": 5344,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 34,
+      "best_candidate": "F-3bc931605ff7",
+      "best_similarity": 0.0854
+    },
+    {
+      "stable_id": "F-f873a840af78",
+      "evidence": "fn:0x00002340",
+      "rva": 9024,
+      "roles": [],
+      "import_calls": [],
+      "sensitive": [],
+      "instructions": 23,
+      "best_candidate": "F-099b2fa1c59a",
+      "best_similarity": 0.0921
+    }
+  ],
+  "call_graph_changes": [
+    {
+      "change": "added",
+      "from": "F-2623a2bd4a99",
+      "to": "F-d709db551ae9",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-268aa263e378",
+      "to": "F-2b4b790f54a8",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-268aa263e378",
+      "to": "F-63b8c0b8d9e9",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-268aa263e378",
+      "to": "F-c25355554d04",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-268aa263e378",
+      "to": "F-dd2b5785c612",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-4487e3d500e5",
+      "to": "F-f622770ca420",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-523f2c808d22",
+      "to": "F-9d9cfa8ad0e5",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-672177badc59",
+      "to": "F-83ac3a13e36a",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-672177badc59",
+      "to": "F-cc937e37d9b2",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-705715ee6ff2",
+      "to": "F-672177badc59",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-77cc69b3ec63",
+      "to": "F-9e77f04c73bb",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-9d9cfa8ad0e5",
+      "to": "F-0923cac3c17c",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-9d9cfa8ad0e5",
+      "to": "F-268aa263e378",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-9d9cfa8ad0e5",
+      "to": "F-4487e3d500e5",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-9d9cfa8ad0e5",
+      "to": "F-52b9adf0d69a",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-9d9cfa8ad0e5",
+      "to": "F-77cc69b3ec63",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-9d9cfa8ad0e5",
+      "to": "F-803f4d73d29b",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-9d9cfa8ad0e5",
+      "to": "F-83ac3a13e36a",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-9d9cfa8ad0e5",
+      "to": "F-b464b5294ab0",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-9d9cfa8ad0e5",
+      "to": "F-c0d69fbf4ca9",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-9e77f04c73bb",
+      "to": "F-d709db551ae9",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-b464b5294ab0",
+      "to": "F-4487e3d500e5",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-c25355554d04",
+      "to": "F-4cdb4ec05fcb",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-c25355554d04",
+      "to": "F-b46eb7820e5a",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-c25355554d04",
+      "to": "F-dd2b5785c612",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-c27e7a8007b6",
+      "to": "F-9e77f04c73bb",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-c64aa86ee8fd",
+      "to": "F-672177badc59",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-c9880b7aafd3",
+      "to": "F-cbd6136d7776",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-cbd6136d7776",
+      "to": "F-0d2f73cf62bc",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-d2e9a0aa391e",
+      "to": "F-9d9cfa8ad0e5",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-dd2b5785c612",
+      "to": "F-2623a2bd4a99",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-dd2b5785c612",
+      "to": "F-9e77f04c73bb",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "added",
+      "from": "F-f622770ca420",
+      "to": "F-0d2f73cf62bc",
+      "certainty": "uncertain",
+      "note": "endpoint has no counterpart in reference (added or outlined function)"
+    },
+    {
+      "change": "removed",
+      "from": "F-3bc931605ff7",
+      "to": "import:ntoskrnl.exe!ExAllocatePoolWithTag",
+      "certainty": "confirmed",
+      "note": "matched to sample F-d2e9a0aa391e"
+    },
+    {
+      "change": "removed",
+      "from": "F-3bc931605ff7",
+      "to": "import:ntoskrnl.exe!ExFreePoolWithTag",
+      "certainty": "confirmed",
+      "note": "matched to sample F-d2e9a0aa391e"
+    },
+    {
+      "change": "removed",
+      "from": "F-3bc931605ff7",
+      "to": "import:ntoskrnl.exe!IoCreateDevice",
+      "certainty": "confirmed",
+      "note": "matched to sample F-d2e9a0aa391e"
+    },
+    {
+      "change": "removed",
+      "from": "F-3bc931605ff7",
+      "to": "import:ntoskrnl.exe!IoCreateSymbolicLink",
+      "certainty": "confirmed",
+      "note": "matched to sample F-d2e9a0aa391e"
+    },
+    {
+      "change": "removed",
+      "from": "F-3bc931605ff7",
+      "to": "import:ntoskrnl.exe!IoDeleteDevice",
+      "certainty": "confirmed",
+      "note": "matched to sample F-d2e9a0aa391e"
+    },
+    {
+      "change": "removed",
+      "from": "F-3bc931605ff7",
+      "to": "import:ntoskrnl.exe!RtlInitUnicodeString",
+      "certainty": "confirmed",
+      "note": "matched to sample F-d2e9a0aa391e"
+    }
+  ],
+  "imports": {
+    "added": [
+      "api-ms-win-crt-environment-l1-1-0.dll!__p__environ",
+      "api-ms-win-crt-heap-l1-1-0.dll!_set_new_mode",
+      "api-ms-win-crt-heap-l1-1-0.dll!calloc",
+      "api-ms-win-crt-heap-l1-1-0.dll!free",
+      "api-ms-win-crt-heap-l1-1-0.dll!malloc",
+      "api-ms-win-crt-locale-l1-1-0.dll!_configthreadlocale",
+      "api-ms-win-crt-math-l1-1-0.dll!__setusermatherr",
+      "api-ms-win-crt-private-l1-1-0.dll!__C_specific_handler",
+      "api-ms-win-crt-private-l1-1-0.dll!memcpy",
+      "api-ms-win-crt-runtime-l1-1-0.dll!__p___argc",
+      "api-ms-win-crt-runtime-l1-1-0.dll!__p___argv",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_cexit",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_configure_narrow_argv",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_crt_atexit",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_exit",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_initialize_narrow_environment",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_initterm",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_initterm_e",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_set_app_type",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_set_invalid_parameter_handler",
+      "api-ms-win-crt-runtime-l1-1-0.dll!abort",
+      "api-ms-win-crt-runtime-l1-1-0.dll!exit",
+      "api-ms-win-crt-runtime-l1-1-0.dll!signal",
+      "api-ms-win-crt-stdio-l1-1-0.dll!__acrt_iob_func",
+      "api-ms-win-crt-stdio-l1-1-0.dll!__p__commode",
+      "api-ms-win-crt-stdio-l1-1-0.dll!__p__fmode",
+      "api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vfprintf",
+      "api-ms-win-crt-stdio-l1-1-0.dll!fflush",
+      "api-ms-win-crt-stdio-l1-1-0.dll!puts",
+      "api-ms-win-crt-stdio-l1-1-0.dll!setvbuf",
+      "api-ms-win-crt-string-l1-1-0.dll!strlen",
+      "api-ms-win-crt-string-l1-1-0.dll!strncmp",
+      "kernel32.dll!DeleteCriticalSection",
+      "kernel32.dll!EnterCriticalSection",
+      "kernel32.dll!GetLastError",
+      "kernel32.dll!InitializeCriticalSection",
+      "kernel32.dll!LeaveCriticalSection",
+      "kernel32.dll!SetUnhandledExceptionFilter",
+      "kernel32.dll!Sleep",
+      "kernel32.dll!TlsGetValue",
+      "kernel32.dll!VirtualProtect",
+      "kernel32.dll!VirtualQuery"
+    ],
+    "removed": [
+      "ntoskrnl.exe!ExAllocatePoolWithTag",
+      "ntoskrnl.exe!ExFreePoolWithTag",
+      "ntoskrnl.exe!IoCreateDevice",
+      "ntoskrnl.exe!IoCreateSymbolicLink",
+      "ntoskrnl.exe!IoDeleteDevice",
+      "ntoskrnl.exe!IoDeleteSymbolicLink",
+      "ntoskrnl.exe!IofCompleteRequest",
+      "ntoskrnl.exe!RtlInitUnicodeString"
+    ],
+    "unchanged": 0
+  },
+  "exports": {
+    "added": [],
+    "removed": [
+      "DriverEntry"
+    ],
+    "unchanged": 0
+  },
+  "capabilities": [
+    {
+      "id": "cap:uncategorized_imports",
+      "change": "added",
+      "sensitivity": "low",
+      "unexpected_for_template": false,
+      "evidence": [
+        "imp:api-ms-win-crt-environment-l1-1-0.dll!__p__environ",
+        "imp:api-ms-win-crt-heap-l1-1-0.dll!_set_new_mode",
+        "imp:api-ms-win-crt-heap-l1-1-0.dll!calloc",
+        "imp:api-ms-win-crt-heap-l1-1-0.dll!free",
+        "imp:api-ms-win-crt-heap-l1-1-0.dll!malloc",
+        "imp:api-ms-win-crt-locale-l1-1-0.dll!_configthreadlocale",
+        "imp:api-ms-win-crt-math-l1-1-0.dll!__setusermatherr",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!__p___argc",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!__p___argv",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_cexit",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_configure_narrow_argv",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_crt_atexit",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_exit",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_initialize_narrow_environment",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_initterm",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_initterm_e",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_set_app_type",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_set_invalid_parameter_handler",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!abort",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!exit",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!signal",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!__acrt_iob_func",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!__p__commode",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!__p__fmode",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vfprintf",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!fflush",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!puts",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!setvbuf",
+        "imp:api-ms-win-crt-string-l1-1-0.dll!strncmp",
+        "imp:kernel32.dll!DeleteCriticalSection",
+        "imp:kernel32.dll!EnterCriticalSection",
+        "imp:kernel32.dll!GetLastError",
+        "imp:kernel32.dll!InitializeCriticalSection",
+        "imp:kernel32.dll!LeaveCriticalSection",
+        "imp:kernel32.dll!SetUnhandledExceptionFilter",
+        "imp:kernel32.dll!Sleep",
+        "imp:kernel32.dll!TlsGetValue",
+        "imp:kernel32.dll!VirtualProtect",
+        "imp:kernel32.dll!VirtualQuery"
+      ]
+    },
+    {
+      "id": "cap:device_interface",
+      "change": "removed",
+      "sensitivity": "low",
+      "unexpected_for_template": false,
+      "evidence": [
+        "imp:ntoskrnl.exe!IoCreateDevice",
+        "imp:ntoskrnl.exe!IoCreateSymbolicLink",
+        "imp:ntoskrnl.exe!IoDeleteDevice",
+        "imp:ntoskrnl.exe!IoDeleteSymbolicLink"
+      ]
+    },
+    {
+      "id": "cap:irp_processing",
+      "change": "removed",
+      "sensitivity": "low",
+      "unexpected_for_template": false,
+      "evidence": [
+        "imp:ntoskrnl.exe!IofCompleteRequest"
+      ]
+    },
+    {
+      "id": "cap:pool_memory",
+      "change": "removed",
+      "sensitivity": "low",
+      "unexpected_for_template": false,
+      "evidence": [
+        "imp:ntoskrnl.exe!ExAllocatePoolWithTag",
+        "imp:ntoskrnl.exe!ExFreePoolWithTag"
+      ]
+    }
+  ],
+  "dispatch_changes": [
+    {
+      "major": "IRP_MJ_CLOSE",
+      "change": "removed",
+      "detail": "reference handler F-c16a1b781c0e"
+    },
+    {
+      "major": "IRP_MJ_CREATE",
+      "change": "removed",
+      "detail": "reference handler F-c16a1b781c0e"
+    },
+    {
+      "major": "IRP_MJ_DEVICE_CONTROL",
+      "change": "removed",
+      "detail": "reference handler F-94476bb269a6"
+    },
+    {
+      "major": "unload routine",
+      "change": "removed",
+      "detail": "F-099b2fa1c59a"
+    },
+    {
+      "major": "IOCTL 0x83372004",
+      "change": "removed",
+      "detail": "IOCTL code no longer handled"
+    },
+    {
+      "major": "IOCTL 0x83372008",
+      "change": "removed",
+      "detail": "IOCTL code no longer handled"
+    },
+    {
+      "major": "IOCTL 0x83376000",
+      "change": "removed",
+      "detail": "IOCTL code no longer handled"
+    }
+  ],
+  "security_instruction_changes": {
+    "added": [],
+    "removed": [],
+    "unchanged": 0
+  },
+  "ioctl_codes": {
+    "added": [],
+    "removed": [
+      "0x83372004",
+      "0x83372008",
+      "0x83376000"
+    ],
+    "unchanged": 0
+  },
+  "coverage_notes": [
+    "unresolved indirect transfers: reference 0, sample 15",
+    "decoded coverage: reference 930‰, sample 913‰"
+  ],
+  "findings": [
+    {
+      "id": "FND-001",
+      "severity": "medium",
+      "category": "classification",
+      "title": "Reference is not applicable to this sample",
+      "observation": "Reference kernel/wdm/control_device/software_only vs sample user/not_a_driver/not_applicable/not_applicable: execution_mode: reference=kernel sample=user; framework: reference=wdm sample=not_a_driver; architectural_role: reference=control_device sample=not_applicable; functional_category: reference=software_only sample=not_applicable",
+      "why_it_matters": "Structural differences against an unrelated reference are expected and not meaningful as anomaly evidence.",
+      "evidence": [
+        "hdr:subsystem"
+      ]
+    },
+    {
+      "id": "FND-002",
+      "severity": "medium",
+      "category": "structure",
+      "title": "Function F-0923cac3c17c has no counterpart in the reference",
+      "observation": "33 instructions at RVA 0x27f0; roles []; imports [api-ms-win-crt-environment-l1-1-0.dll!__p__environ, api-ms-win-crt-heap-l1-1-0.dll!_set_new_mode, api-ms-win-crt-runtime-l1-1-0.dll!__p___argc, api-ms-win-crt-runtime-l1-1-0.dll!__p___argv, api-ms-win-crt-runtime-l1-1-0.dll!_configure_narrow_argv, api-ms-win-crt-runtime-l1-1-0.dll!_initialize_narrow_environment]; best candidate F-c16a1b781c0e (similarity 0.09)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x000027f0",
+        "F-0923cac3c17c",
+        "imp:api-ms-win-crt-environment-l1-1-0.dll!__p__environ",
+        "imp:api-ms-win-crt-heap-l1-1-0.dll!_set_new_mode",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!__p___argc",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!__p___argv",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_configure_narrow_argv",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_initialize_narrow_environment"
+      ]
+    },
+    {
+      "id": "FND-003",
+      "severity": "medium",
+      "category": "structure",
+      "title": "Function F-0d2f73cf62bc has no counterpart in the reference",
+      "observation": "1 instructions at RVA 0x1460; roles []; imports [api-ms-win-crt-runtime-l1-1-0.dll!_crt_atexit]; best candidate F-c16a1b781c0e (similarity 0.10)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00001460",
+        "F-0d2f73cf62bc",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_crt_atexit"
+      ]
+    },
+    {
+      "id": "FND-004",
+      "severity": "medium",
+      "category": "structure",
+      "title": "Function F-2623a2bd4a99 has no counterpart in the reference",
+      "observation": "19 instructions at RVA 0x2710; roles []; imports [api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vfprintf]; best candidate F-c16a1b781c0e (similarity 0.14)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00002710",
+        "F-2623a2bd4a99",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vfprintf"
+      ]
+    },
+    {
+      "id": "FND-005",
+      "severity": "medium",
+      "category": "structure",
+      "title": "Function F-268aa263e378 has no counterpart in the reference",
+      "observation": "225 instructions at RVA 0x1910; roles []; imports [api-ms-win-crt-private-l1-1-0.dll!memcpy, kernel32.dll!VirtualProtect]; best candidate F-94476bb269a6 (similarity 0.06)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00001910",
+        "F-268aa263e378",
+        "imp:api-ms-win-crt-private-l1-1-0.dll!memcpy",
+        "imp:kernel32.dll!VirtualProtect"
+      ]
+    },
+    {
+      "id": "FND-006",
+      "severity": "medium",
+      "category": "structure",
+      "title": "Function F-5322c1619004 has no counterpart in the reference",
+      "observation": "2 instructions at RVA 0x1010; roles [registered_callback_candidate]; imports [api-ms-win-crt-stdio-l1-1-0.dll!fflush]; best candidate F-c16a1b781c0e (similarity 0.12)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00001010",
+        "F-5322c1619004",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!fflush"
+      ]
+    },
+    {
+      "id": "FND-007",
+      "severity": "medium",
+      "category": "structure",
+      "title": "Function F-672177badc59 has no counterpart in the reference",
+      "observation": "50 instructions at RVA 0x21f0; roles []; imports [api-ms-win-crt-heap-l1-1-0.dll!free, kernel32.dll!DeleteCriticalSection, kernel32.dll!InitializeCriticalSection]; best candidate F-94476bb269a6 (similarity 0.10)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x000021f0",
+        "F-672177badc59",
+        "imp:api-ms-win-crt-heap-l1-1-0.dll!free",
+        "imp:kernel32.dll!DeleteCriticalSection",
+        "imp:kernel32.dll!InitializeCriticalSection"
+      ]
+    },
+    {
+      "id": "FND-008",
+      "severity": "medium",
+      "category": "structure",
+      "title": "Function F-77cc69b3ec63 has no counterpart in the reference",
+      "observation": "12 instructions at RVA 0x27c0; roles []; imports [api-ms-win-crt-runtime-l1-1-0.dll!_exit, api-ms-win-crt-stdio-l1-1-0.dll!__acrt_iob_func]; best candidate F-c16a1b781c0e (similarity 0.12)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x000027c0",
+        "F-77cc69b3ec63",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_exit",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!__acrt_iob_func"
+      ]
+    },
+    {
+      "id": "FND-009",
+      "severity": "medium",
+      "category": "structure",
+      "title": "Function F-7c3013db7500 has no counterpart in the reference",
+      "observation": "69 instructions at RVA 0x1d00; roles []; imports [api-ms-win-crt-runtime-l1-1-0.dll!signal]; best candidate F-94476bb269a6 (similarity 0.11)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00001d00",
+        "F-7c3013db7500",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!signal"
+      ]
+    },
+    {
+      "id": "FND-010",
+      "severity": "medium",
+      "category": "structure",
+      "title": "Function F-85ec37f9698f has no counterpart in the reference",
+      "observation": "34 instructions at RVA 0x2150; roles []; imports [api-ms-win-crt-heap-l1-1-0.dll!free, kernel32.dll!EnterCriticalSection, kernel32.dll!LeaveCriticalSection]; best candidate F-3bc931605ff7 (similarity 0.08)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00002150",
+        "F-85ec37f9698f",
+        "imp:api-ms-win-crt-heap-l1-1-0.dll!free",
+        "imp:kernel32.dll!EnterCriticalSection",
+        "imp:kernel32.dll!LeaveCriticalSection"
+      ]
+    },
+    {
+      "id": "FND-011",
+      "severity": "medium",
+      "category": "structure",
+      "title": "Function F-943317a6d1d5 has no counterpart in the reference",
+      "observation": "45 instructions at RVA 0x2390; roles []; imports [api-ms-win-crt-string-l1-1-0.dll!strlen, api-ms-win-crt-string-l1-1-0.dll!strncmp]; best candidate F-3bc931605ff7 (similarity 0.09)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00002390",
+        "F-943317a6d1d5",
+        "imp:api-ms-win-crt-string-l1-1-0.dll!strlen",
+        "imp:api-ms-win-crt-string-l1-1-0.dll!strncmp"
+      ]
+    },
+    {
+      "id": "FND-012",
+      "severity": "medium",
+      "category": "structure",
+      "title": "Function F-9d9cfa8ad0e5 has no counterpart in the reference",
+      "observation": "222 instructions at RVA 0x1020; roles []; imports [api-ms-win-crt-heap-l1-1-0.dll!malloc, api-ms-win-crt-locale-l1-1-0.dll!_configthreadlocale, api-ms-win-crt-private-l1-1-0.dll!memcpy, api-ms-win-crt-runtime-l1-1-0.dll!_cexit, api-ms-win-crt-runtime-l1-1-0.dll!_crt_atexit, api-ms-win-crt-runtime-l1-1-0.dll!_initterm, api-ms-win-crt-runtime-l1-1-0.dll!_initterm_e, api-ms-win-crt-runtime-l1-1-0.dll!_set_app_type, api-ms-win-crt-runtime-l1-1-0.dll!_set_invalid_parameter_handler, api-ms-win-crt-runtime-l1-1-0.dll!abort, api-ms-win-crt-runtime-l1-1-0.dll!exit, api-ms-win-crt-stdio-l1-1-0.dll!__acrt_iob_func, api-ms-win-crt-stdio-l1-1-0.dll!__p__commode, api-ms-win-crt-stdio-l1-1-0.dll!__p__fmode, api-ms-win-crt-stdio-l1-1-0.dll!setvbuf, api-ms-win-crt-string-l1-1-0.dll!strlen, kernel32.dll!SetUnhandledExceptionFilter]; best candidate F-94476bb269a6 (similarity 0.07)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00001020",
+        "F-9d9cfa8ad0e5",
+        "imp:api-ms-win-crt-heap-l1-1-0.dll!malloc",
+        "imp:api-ms-win-crt-locale-l1-1-0.dll!_configthreadlocale",
+        "imp:api-ms-win-crt-private-l1-1-0.dll!memcpy",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_cexit",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_crt_atexit",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_initterm",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_initterm_e",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_set_app_type",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_set_invalid_parameter_handler",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!abort",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!exit",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!__acrt_iob_func",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!__p__commode",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!__p__fmode",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!setvbuf",
+        "imp:api-ms-win-crt-string-l1-1-0.dll!strlen",
+        "imp:kernel32.dll!SetUnhandledExceptionFilter"
+      ]
+    },
+    {
+      "id": "FND-013",
+      "severity": "medium",
+      "category": "structure",
+      "title": "Function F-9e77f04c73bb has no counterpart in the reference",
+      "observation": "22 instructions at RVA 0x2750; roles []; imports [api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vfprintf]; best candidate F-c16a1b781c0e (similarity 0.13)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00002750",
+        "F-9e77f04c73bb",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vfprintf"
+      ]
+    },
+    {
+      "id": "FND-014",
+      "severity": "medium",
+      "category": "structure",
+      "title": "Function F-a128d5446bf7 has no counterpart in the reference",
+      "observation": "74 instructions at RVA 0x1ea0; roles [registered_callback_candidate]; imports [api-ms-win-crt-runtime-l1-1-0.dll!signal]; best candidate F-94476bb269a6 (similarity 0.12)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00001ea0",
+        "F-a128d5446bf7",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!signal"
+      ]
+    },
+    {
+      "id": "FND-015",
+      "severity": "medium",
+      "category": "structure",
+      "title": "Function F-b464b5294ab0 has no counterpart in the reference",
+      "observation": "7 instructions at RVA 0x29c0; roles []; imports [api-ms-win-crt-stdio-l1-1-0.dll!puts]; best candidate F-c16a1b781c0e (similarity 0.13)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x000029c0",
+        "F-b464b5294ab0",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!puts"
+      ]
+    },
+    {
+      "id": "FND-016",
+      "severity": "medium",
+      "category": "structure",
+      "title": "Function F-bd3849b0f33b has no counterpart in the reference",
+      "observation": "32 instructions at RVA 0x20b0; roles []; imports [api-ms-win-crt-heap-l1-1-0.dll!calloc, kernel32.dll!EnterCriticalSection, kernel32.dll!LeaveCriticalSection]; best candidate F-099b2fa1c59a (similarity 0.09)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x000020b0",
+        "F-bd3849b0f33b",
+        "imp:api-ms-win-crt-heap-l1-1-0.dll!calloc",
+        "imp:kernel32.dll!EnterCriticalSection",
+        "imp:kernel32.dll!LeaveCriticalSection"
+      ]
+    },
+    {
+      "id": "FND-017",
+      "severity": "medium",
+      "category": "structure",
+      "title": "Function F-c0d69fbf4ca9 has no counterpart in the reference",
+      "observation": "2 instructions at RVA 0x1cf0; roles []; imports [api-ms-win-crt-math-l1-1-0.dll!__setusermatherr]; best candidate F-c16a1b781c0e (similarity 0.12)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00001cf0",
+        "F-c0d69fbf4ca9",
+        "imp:api-ms-win-crt-math-l1-1-0.dll!__setusermatherr"
+      ]
+    },
+    {
+      "id": "FND-018",
+      "severity": "medium",
+      "category": "structure",
+      "title": "Function F-c25355554d04 has no counterpart in the reference",
+      "observation": "87 instructions at RVA 0x17a0; roles []; imports [kernel32.dll!GetLastError, kernel32.dll!VirtualProtect, kernel32.dll!VirtualQuery]; best candidate F-94476bb269a6 (similarity 0.10)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x000017a0",
+        "F-c25355554d04",
+        "imp:kernel32.dll!GetLastError",
+        "imp:kernel32.dll!VirtualProtect",
+        "imp:kernel32.dll!VirtualQuery"
+      ]
+    },
+    {
+      "id": "FND-019",
+      "severity": "medium",
+      "category": "structure",
+      "title": "Function F-c27e7a8007b6 has no counterpart in the reference",
+      "observation": "38 instructions at RVA 0x1640; roles [registered_callback_candidate]; imports [api-ms-win-crt-stdio-l1-1-0.dll!__acrt_iob_func]; best candidate F-099b2fa1c59a (similarity 0.08)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00001640",
+        "F-c27e7a8007b6",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!__acrt_iob_func"
+      ]
+    },
+    {
+      "id": "FND-020",
+      "severity": "medium",
+      "category": "structure",
+      "title": "Function F-cc937e37d9b2 has no counterpart in the reference",
+      "observation": "33 instructions at RVA 0x2040; roles []; imports [kernel32.dll!EnterCriticalSection, kernel32.dll!GetLastError, kernel32.dll!LeaveCriticalSection, kernel32.dll!TlsGetValue]; best candidate F-099b2fa1c59a (similarity 0.08)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00002040",
+        "F-cc937e37d9b2",
+        "imp:kernel32.dll!EnterCriticalSection",
+        "imp:kernel32.dll!GetLastError",
+        "imp:kernel32.dll!LeaveCriticalSection",
+        "imp:kernel32.dll!TlsGetValue"
+      ]
+    },
+    {
+      "id": "FND-021",
+      "severity": "medium",
+      "category": "structure",
+      "title": "Function F-dd2b5785c612 has no counterpart in the reference",
+      "observation": "23 instructions at RVA 0x1740; roles []; imports [api-ms-win-crt-runtime-l1-1-0.dll!abort, api-ms-win-crt-stdio-l1-1-0.dll!__acrt_iob_func]; best candidate F-c16a1b781c0e (similarity 0.11)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00001740",
+        "F-dd2b5785c612",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!abort",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!__acrt_iob_func"
+      ]
+    },
+    {
+      "id": "FND-022",
+      "severity": "low",
+      "category": "interface",
+      "title": "Dispatch/IOCTL change: IOCTL 0x83372004 removed",
+      "observation": "IOCTL code no longer handled",
+      "why_it_matters": "The IRP dispatch table and the IOCTL codes it accepts define the driver's attack surface reachable from user mode.",
+      "evidence": []
+    },
+    {
+      "id": "FND-023",
+      "severity": "low",
+      "category": "interface",
+      "title": "Dispatch/IOCTL change: IOCTL 0x83372008 removed",
+      "observation": "IOCTL code no longer handled",
+      "why_it_matters": "The IRP dispatch table and the IOCTL codes it accepts define the driver's attack surface reachable from user mode.",
+      "evidence": []
+    },
+    {
+      "id": "FND-024",
+      "severity": "low",
+      "category": "interface",
+      "title": "Dispatch/IOCTL change: IOCTL 0x83376000 removed",
+      "observation": "IOCTL code no longer handled",
+      "why_it_matters": "The IRP dispatch table and the IOCTL codes it accepts define the driver's attack surface reachable from user mode.",
+      "evidence": []
+    },
+    {
+      "id": "FND-025",
+      "severity": "low",
+      "category": "interface",
+      "title": "Dispatch/IOCTL change: IRP_MJ_CLOSE removed",
+      "observation": "reference handler F-c16a1b781c0e",
+      "why_it_matters": "The IRP dispatch table and the IOCTL codes it accepts define the driver's attack surface reachable from user mode.",
+      "evidence": []
+    },
+    {
+      "id": "FND-026",
+      "severity": "low",
+      "category": "interface",
+      "title": "Dispatch/IOCTL change: IRP_MJ_CREATE removed",
+      "observation": "reference handler F-c16a1b781c0e",
+      "why_it_matters": "The IRP dispatch table and the IOCTL codes it accepts define the driver's attack surface reachable from user mode.",
+      "evidence": []
+    },
+    {
+      "id": "FND-027",
+      "severity": "low",
+      "category": "interface",
+      "title": "Dispatch/IOCTL change: IRP_MJ_DEVICE_CONTROL removed",
+      "observation": "reference handler F-94476bb269a6",
+      "why_it_matters": "The IRP dispatch table and the IOCTL codes it accepts define the driver's attack surface reachable from user mode.",
+      "evidence": []
+    },
+    {
+      "id": "FND-028",
+      "severity": "low",
+      "category": "interface",
+      "title": "Dispatch/IOCTL change: unload routine removed",
+      "observation": "F-099b2fa1c59a",
+      "why_it_matters": "The IRP dispatch table and the IOCTL codes it accepts define the driver's attack surface reachable from user mode.",
+      "evidence": []
+    },
+    {
+      "id": "FND-029",
+      "severity": "low",
+      "category": "interface",
+      "title": "Import set changed",
+      "observation": "added [api-ms-win-crt-environment-l1-1-0.dll!__p__environ, api-ms-win-crt-heap-l1-1-0.dll!_set_new_mode, api-ms-win-crt-heap-l1-1-0.dll!calloc, api-ms-win-crt-heap-l1-1-0.dll!free, api-ms-win-crt-heap-l1-1-0.dll!malloc, api-ms-win-crt-locale-l1-1-0.dll!_configthreadlocale, api-ms-win-crt-math-l1-1-0.dll!__setusermatherr, api-ms-win-crt-private-l1-1-0.dll!__C_specific_handler, api-ms-win-crt-private-l1-1-0.dll!memcpy, api-ms-win-crt-runtime-l1-1-0.dll!__p___argc, api-ms-win-crt-runtime-l1-1-0.dll!__p___argv, api-ms-win-crt-runtime-l1-1-0.dll!_cexit, api-ms-win-crt-runtime-l1-1-0.dll!_configure_narrow_argv, api-ms-win-crt-runtime-l1-1-0.dll!_crt_atexit, api-ms-win-crt-runtime-l1-1-0.dll!_exit, api-ms-win-crt-runtime-l1-1-0.dll!_initialize_narrow_environment, api-ms-win-crt-runtime-l1-1-0.dll!_initterm, api-ms-win-crt-runtime-l1-1-0.dll!_initterm_e, api-ms-win-crt-runtime-l1-1-0.dll!_set_app_type, api-ms-win-crt-runtime-l1-1-0.dll!_set_invalid_parameter_handler, api-ms-win-crt-runtime-l1-1-0.dll!abort, api-ms-win-crt-runtime-l1-1-0.dll!exit, api-ms-win-crt-runtime-l1-1-0.dll!signal, api-ms-win-crt-stdio-l1-1-0.dll!__acrt_iob_func, api-ms-win-crt-stdio-l1-1-0.dll!__p__commode, api-ms-win-crt-stdio-l1-1-0.dll!__p__fmode, api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vfprintf, api-ms-win-crt-stdio-l1-1-0.dll!fflush, api-ms-win-crt-stdio-l1-1-0.dll!puts, api-ms-win-crt-stdio-l1-1-0.dll!setvbuf, api-ms-win-crt-string-l1-1-0.dll!strlen, api-ms-win-crt-string-l1-1-0.dll!strncmp, kernel32.dll!DeleteCriticalSection, kernel32.dll!EnterCriticalSection, kernel32.dll!GetLastError, kernel32.dll!InitializeCriticalSection, kernel32.dll!LeaveCriticalSection, kernel32.dll!SetUnhandledExceptionFilter, kernel32.dll!Sleep, kernel32.dll!TlsGetValue, kernel32.dll!VirtualProtect, kernel32.dll!VirtualQuery]; removed [ntoskrnl.exe!ExAllocatePoolWithTag, ntoskrnl.exe!ExFreePoolWithTag, ntoskrnl.exe!IoCreateDevice, ntoskrnl.exe!IoCreateSymbolicLink, ntoskrnl.exe!IoDeleteDevice, ntoskrnl.exe!IoDeleteSymbolicLink, ntoskrnl.exe!IofCompleteRequest, ntoskrnl.exe!RtlInitUnicodeString]",
+      "why_it_matters": "Imports define which kernel services the driver can call.",
+      "evidence": [
+        "imp:api-ms-win-crt-environment-l1-1-0.dll!__p__environ",
+        "imp:api-ms-win-crt-heap-l1-1-0.dll!_set_new_mode",
+        "imp:api-ms-win-crt-heap-l1-1-0.dll!calloc",
+        "imp:api-ms-win-crt-heap-l1-1-0.dll!free",
+        "imp:api-ms-win-crt-heap-l1-1-0.dll!malloc",
+        "imp:api-ms-win-crt-locale-l1-1-0.dll!_configthreadlocale",
+        "imp:api-ms-win-crt-math-l1-1-0.dll!__setusermatherr",
+        "imp:api-ms-win-crt-private-l1-1-0.dll!__C_specific_handler",
+        "imp:api-ms-win-crt-private-l1-1-0.dll!memcpy",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!__p___argc",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!__p___argv",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_cexit",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_configure_narrow_argv",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_crt_atexit",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_exit",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_initialize_narrow_environment",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_initterm",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_initterm_e",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_set_app_type",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_set_invalid_parameter_handler",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!abort",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!exit",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!signal",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!__acrt_iob_func",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!__p__commode",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!__p__fmode",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vfprintf",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!fflush",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!puts",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!setvbuf",
+        "imp:api-ms-win-crt-string-l1-1-0.dll!strlen",
+        "imp:api-ms-win-crt-string-l1-1-0.dll!strncmp",
+        "imp:kernel32.dll!DeleteCriticalSection",
+        "imp:kernel32.dll!EnterCriticalSection",
+        "imp:kernel32.dll!GetLastError",
+        "imp:kernel32.dll!InitializeCriticalSection",
+        "imp:kernel32.dll!LeaveCriticalSection",
+        "imp:kernel32.dll!SetUnhandledExceptionFilter",
+        "imp:kernel32.dll!Sleep",
+        "imp:kernel32.dll!TlsGetValue",
+        "imp:kernel32.dll!VirtualProtect",
+        "imp:kernel32.dll!VirtualQuery"
+      ]
+    },
+    {
+      "id": "FND-030",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-2b4b790f54a8 has no counterpart in the reference",
+      "observation": "15 instructions at RVA 0x26d0; roles []; imports []; best candidate F-099b2fa1c59a (similarity 0.09)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x000026d0",
+        "F-2b4b790f54a8"
+      ]
+    },
+    {
+      "id": "FND-031",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-38e65a94f969 has no counterpart in the reference",
+      "observation": "37 instructions at RVA 0x2580; roles []; imports []; best candidate F-3bc931605ff7 (similarity 0.08)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00002580",
+        "F-38e65a94f969"
+      ]
+    },
+    {
+      "id": "FND-032",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-41d5280d7ff1 has no counterpart in the reference",
+      "observation": "51 instructions at RVA 0x2610; roles []; imports []; best candidate F-94476bb269a6 (similarity 0.10)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00002610",
+        "F-41d5280d7ff1"
+      ]
+    },
+    {
+      "id": "FND-033",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-4487e3d500e5 has no counterpart in the reference",
+      "observation": "6 instructions at RVA 0x1560; roles []; imports []; best candidate F-c16a1b781c0e (similarity 0.12)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00001560",
+        "F-4487e3d500e5"
+      ]
+    },
+    {
+      "id": "FND-034",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-4cdb4ec05fcb has no counterpart in the reference",
+      "observation": "33 instructions at RVA 0x2430; roles []; imports []; best candidate F-3bc931605ff7 (similarity 0.08)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00002430",
+        "F-4cdb4ec05fcb"
+      ]
+    },
+    {
+      "id": "FND-035",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-5157f4db415c has no counterpart in the reference",
+      "observation": "16 instructions at RVA 0x1490; roles []; imports []; best candidate F-c16a1b781c0e (similarity 0.11)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00001490",
+        "F-5157f4db415c"
+      ]
+    },
+    {
+      "id": "FND-036",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-523f2c808d22 has no counterpart in the reference",
+      "observation": "8 instructions at RVA 0x1420; roles []; imports []; best candidate F-c16a1b781c0e (similarity 0.16)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00001420",
+        "F-523f2c808d22"
+      ]
+    },
+    {
+      "id": "FND-037",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-52b9adf0d69a has no counterpart in the reference",
+      "observation": "2 instructions at RVA 0x1580; roles []; imports []; best candidate F-c16a1b781c0e (similarity 0.12)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00001580",
+        "F-52b9adf0d69a"
+      ]
+    },
+    {
+      "id": "FND-038",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-52b9adf0d69a-2 has no counterpart in the reference",
+      "observation": "2 instructions at RVA 0x1630; roles []; imports []; best candidate F-c16a1b781c0e (similarity 0.12)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00001630",
+        "F-52b9adf0d69a-2"
+      ]
+    },
+    {
+      "id": "FND-039",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-63b8c0b8d9e9 has no counterpart in the reference",
+      "observation": "13 instructions at RVA 0x24b0; roles []; imports []; best candidate F-099b2fa1c59a (similarity 0.10)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x000024b0",
+        "F-63b8c0b8d9e9"
+      ]
+    },
+    {
+      "id": "FND-040",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-705715ee6ff2 has no counterpart in the reference",
+      "observation": "6 instructions at RVA 0x1590; roles []; imports []; best candidate F-c16a1b781c0e (similarity 0.12)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00001590",
+        "F-705715ee6ff2"
+      ]
+    },
+    {
+      "id": "FND-041",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-7e2ad97021a7 has no counterpart in the reference",
+      "observation": "12 instructions at RVA 0x2310; roles []; imports []; best candidate F-099b2fa1c59a (similarity 0.09)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00002310",
+        "F-7e2ad97021a7"
+      ]
+    },
+    {
+      "id": "FND-042",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-803f4d73d29b has no counterpart in the reference",
+      "observation": "3 instructions at RVA 0x27b0; roles []; imports []; best candidate F-c16a1b781c0e (similarity 0.13)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x000027b0",
+        "F-803f4d73d29b"
+      ]
+    },
+    {
+      "id": "FND-043",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-83ac3a13e36a has no counterpart in the reference",
+      "observation": "2 instructions at RVA 0x2300; roles []; imports []; best candidate F-c16a1b781c0e (similarity 0.12)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00002300",
+        "F-83ac3a13e36a"
+      ]
+    },
+    {
+      "id": "FND-044",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-9a953d7b3184 has no counterpart in the reference",
+      "observation": "15 instructions at RVA 0x1cb0; roles []; imports []; best candidate F-c16a1b781c0e (similarity 0.12)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00001cb0",
+        "F-9a953d7b3184"
+      ]
+    },
+    {
+      "id": "FND-045",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-b46eb7820e5a has no counterpart in the reference",
+      "observation": "13 instructions at RVA 0x2550; roles []; imports []; best candidate F-099b2fa1c59a (similarity 0.09)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00002550",
+        "F-b46eb7820e5a"
+      ]
+    },
+    {
+      "id": "FND-046",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-c64aa86ee8fd has no counterpart in the reference",
+      "observation": "36 instructions at RVA 0x15b0; roles []; imports []; best candidate F-3bc931605ff7 (similarity 0.08)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x000015b0",
+        "F-c64aa86ee8fd"
+      ]
+    },
+    {
+      "id": "FND-047",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-c9880b7aafd3 has no counterpart in the reference",
+      "observation": "1 instructions at RVA 0x29e0; roles []; imports []; best candidate F-c16a1b781c0e (similarity 0.10)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x000029e0",
+        "F-c9880b7aafd3"
+      ]
+    },
+    {
+      "id": "FND-048",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-cb5eb0200a18 has no counterpart in the reference",
+      "observation": "30 instructions at RVA 0x24e0; roles []; imports []; best candidate F-3bc931605ff7 (similarity 0.08)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x000024e0",
+        "F-cb5eb0200a18"
+      ]
+    },
+    {
+      "id": "FND-049",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-cbd6136d7776 has no counterpart in the reference",
+      "observation": "2 instructions at RVA 0x1470; roles []; imports []; best candidate F-c16a1b781c0e (similarity 0.12)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00001470",
+        "F-cbd6136d7776"
+      ]
+    },
+    {
+      "id": "FND-050",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-d709db551ae9 has no counterpart in the reference",
+      "observation": "2 instructions at RVA 0x27a0; roles []; imports []; best candidate F-c16a1b781c0e (similarity 0.12)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x000027a0",
+        "F-d709db551ae9"
+      ]
+    },
+    {
+      "id": "FND-051",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-ef0edccda86b has no counterpart in the reference",
+      "observation": "1 instructions at RVA 0x1000; roles [registered_callback_candidate]; imports []; best candidate F-c16a1b781c0e (similarity 0.10)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00001000",
+        "F-ef0edccda86b"
+      ]
+    },
+    {
+      "id": "FND-052",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-ef0edccda86b-2 has no counterpart in the reference",
+      "observation": "1 instructions at RVA 0x1480; roles []; imports []; best candidate F-c16a1b781c0e (similarity 0.10)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00001480",
+        "F-ef0edccda86b-2"
+      ]
+    },
+    {
+      "id": "FND-053",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-f622770ca420 has no counterpart in the reference",
+      "observation": "34 instructions at RVA 0x14e0; roles []; imports []; best candidate F-3bc931605ff7 (similarity 0.09)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x000014e0",
+        "F-f622770ca420"
+      ]
+    },
+    {
+      "id": "FND-054",
+      "severity": "low",
+      "category": "structure",
+      "title": "Function F-f873a840af78 has no counterpart in the reference",
+      "observation": "23 instructions at RVA 0x2340; roles []; imports []; best candidate F-099b2fa1c59a (similarity 0.09)",
+      "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
+      "evidence": [
+        "fn:0x00002340",
+        "F-f873a840af78"
+      ]
+    },
+    {
+      "id": "FND-055",
+      "severity": "low",
+      "category": "structure",
+      "title": "Reference function F-099b2fa1c59a has no counterpart in the sample",
+      "observation": "18 instructions; roles [resource_cleanup, unload_routine]; best candidate F-5157f4db415c (similarity 0.10)",
+      "why_it_matters": "Removed functions are often inlined by the compiler; check whether their responsibilities moved elsewhere.",
+      "evidence": [
+        "fn:0x00001000",
+        "F-099b2fa1c59a"
+      ]
+    },
+    {
+      "id": "FND-056",
+      "severity": "low",
+      "category": "structure",
+      "title": "Reference function F-94476bb269a6 has no counterpart in the sample",
+      "observation": "90 instructions; roles [dispatch:IRP_MJ_DEVICE_CONTROL, request_completion]; best candidate F-a128d5446bf7 (similarity 0.12)",
+      "why_it_matters": "Removed functions are often inlined by the compiler; check whether their responsibilities moved elsewhere.",
+      "evidence": [
+        "fn:0x00001050",
+        "F-94476bb269a6"
+      ]
+    },
+    {
+      "id": "FND-057",
+      "severity": "low",
+      "category": "structure",
+      "title": "Reference function F-c16a1b781c0e has no counterpart in the sample",
+      "observation": "9 instructions; roles [dispatch:IRP_MJ_CLOSE, dispatch:IRP_MJ_CREATE, request_completion]; best candidate F-523f2c808d22 (similarity 0.16)",
+      "why_it_matters": "Removed functions are often inlined by the compiler; check whether their responsibilities moved elsewhere.",
+      "evidence": [
+        "fn:0x000011d0",
+        "F-c16a1b781c0e"
+      ]
+    },
+    {
+      "id": "FND-058",
+      "severity": "info",
+      "category": "capability",
+      "title": "Capability cap:device_interface no longer present",
+      "observation": "Creates or removes device objects and user-visible symbolic links",
+      "why_it_matters": "Removed functionality is usually benign but changes the expected behaviour profile.",
+      "evidence": [
+        "imp:ntoskrnl.exe!IoCreateDevice",
+        "imp:ntoskrnl.exe!IoCreateSymbolicLink",
+        "imp:ntoskrnl.exe!IoDeleteDevice",
+        "imp:ntoskrnl.exe!IoDeleteSymbolicLink"
+      ]
+    },
+    {
+      "id": "FND-059",
+      "severity": "info",
+      "category": "capability",
+      "title": "Capability cap:irp_processing no longer present",
+      "observation": "Completes or forwards I/O request packets",
+      "why_it_matters": "Removed functionality is usually benign but changes the expected behaviour profile.",
+      "evidence": [
+        "imp:ntoskrnl.exe!IofCompleteRequest"
+      ]
+    },
+    {
+      "id": "FND-060",
+      "severity": "info",
+      "category": "capability",
+      "title": "Capability cap:pool_memory no longer present",
+      "observation": "Allocates or frees kernel pool memory",
+      "why_it_matters": "Removed functionality is usually benign but changes the expected behaviour profile.",
+      "evidence": [
+        "imp:ntoskrnl.exe!ExAllocatePoolWithTag",
+        "imp:ntoskrnl.exe!ExFreePoolWithTag"
+      ]
+    },
+    {
+      "id": "FND-061",
+      "severity": "info",
+      "category": "capability",
+      "title": "New capability cap:uncategorized_imports",
+      "observation": "Imports not covered by the capability catalogue (low)",
+      "why_it_matters": "New reachable kernel functionality widens what the driver can do and what an attacker could abuse.",
+      "evidence": [
+        "imp:api-ms-win-crt-environment-l1-1-0.dll!__p__environ",
+        "imp:api-ms-win-crt-heap-l1-1-0.dll!_set_new_mode",
+        "imp:api-ms-win-crt-heap-l1-1-0.dll!calloc",
+        "imp:api-ms-win-crt-heap-l1-1-0.dll!free",
+        "imp:api-ms-win-crt-heap-l1-1-0.dll!malloc",
+        "imp:api-ms-win-crt-locale-l1-1-0.dll!_configthreadlocale",
+        "imp:api-ms-win-crt-math-l1-1-0.dll!__setusermatherr",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!__p___argc",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!__p___argv",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_cexit",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_configure_narrow_argv",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_crt_atexit",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_exit",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_initialize_narrow_environment",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_initterm",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_initterm_e",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_set_app_type",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!_set_invalid_parameter_handler",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!abort",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!exit",
+        "imp:api-ms-win-crt-runtime-l1-1-0.dll!signal",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!__acrt_iob_func",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!__p__commode",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!__p__fmode",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vfprintf",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!fflush",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!puts",
+        "imp:api-ms-win-crt-stdio-l1-1-0.dll!setvbuf",
+        "imp:api-ms-win-crt-string-l1-1-0.dll!strncmp",
+        "imp:kernel32.dll!DeleteCriticalSection",
+        "imp:kernel32.dll!EnterCriticalSection",
+        "imp:kernel32.dll!GetLastError",
+        "imp:kernel32.dll!InitializeCriticalSection",
+        "imp:kernel32.dll!LeaveCriticalSection",
+        "imp:kernel32.dll!SetUnhandledExceptionFilter",
+        "imp:kernel32.dll!Sleep",
+        "imp:kernel32.dll!TlsGetValue",
+        "imp:kernel32.dll!VirtualProtect",
+        "imp:kernel32.dll!VirtualQuery"
+      ]
+    },
+    {
+      "id": "FND-062",
+      "severity": "info",
+      "category": "structure",
+      "title": "1 matched function(s) differ in normalised structure",
+      "observation": "F-3bc931605ff7 -> F-d2e9a0aa391e [role_anchor confirmed]: import calls removed: ntoskrnl.exe!ExAllocatePoolWithTag, ntoskrnl.exe!ExFreePoolWithTag, ntoskrnl.exe!IoCreateDevice, ntoskrnl.exe!IoCreateSymbolicLink, ntoskrnl.exe!IoDeleteDevice, ntoskrnl.exe!RtlInitUnicodeString; constants removed: 0x100, 0x10002, 0x70536744, 0x8337, 0xc000009a, 0xffffff7f; string references removed: \\Device\\DgSample, \\DosDevices\\DgSample; roles removed: device_initialization, resource_allocation, resource_cleanup; instructions 68 -> 8; blocks 9 -> 1; cfg edges 10 -> 0; internal calls 0 -> 1",
+      "why_it_matters": "Changes inside corresponding functions may be compiler variation or modified logic; inspect the listed feature deltas.",
+      "evidence": [
+        "fn:0x00001200",
+        "fn:0x00001440"
+      ]
+    }
+  ],
+  "threat_intel": {
+    "checked": false,
+    "database": null,
+    "records_in_database": 0,
+    "matches": [],
+    "note": "No threat-intelligence database supplied; known-threat status was not checked."
+  },
+  "scores": {
+    "structural": 1.0,
+    "capability": 0.3125,
+    "interface": 1.0,
+    "provenance": 0.0,
+    "security": 0.0,
+    "uncertainty": 0.1326,
+    "composite": 0.5625,
+    "components": [
+      {
+        "name": "structural",
+        "value": 1.0,
+        "formula": "min(1, (removed + added + 0.5*changed + 0.25*uncertain + 0.1*edge_changes) / max(n_ref, n_sample))",
+        "inputs": "removed=3 added=45 changed=1 uncertain=0 edge_changes=33 n_ref=4 n_sample=46"
+      },
+      {
+        "name": "capability",
+        "value": 0.3125,
+        "formula": "min(1, (sum w(added) + 0.5*sum w(removed)) / 2)",
+        "inputs": "added=[0.25] removed=[0.25, 0.25, 0.25]"
+      },
+      {
+        "name": "interface",
+        "value": 1.0,
+        "formula": "0.4*(1-J(imports)) + 0.2*(1-J(dispatch majors)) + 0.1*(1-J(exports)) + 0.3*(1-J(IOCTL codes)); J(empty, empty) = 1",
+        "inputs": "J_imports=0.0000 J_dispatch=0.0000 J_exports=0.0000 J_ioctl=0.0000"
+      },
+      {
+        "name": "provenance",
+        "value": 0.0,
+        "formula": "0.5 [ref signed blob, sample none] + 0.25 [sample checksum invalid, ref valid] + 0.25 [sample W+X section, ref none]",
+        "inputs": "ref_signed=false sample_signed=false ref_checksum_ok=true sample_checksum_ok=true ref_wx=false sample_wx=false"
+      },
+      {
+        "name": "security",
+        "value": 0.0,
+        "formula": "min(1, sum over added sensitive capabilities of w * (1 if unexpected for template else 0.5) / 1)",
+        "inputs": "added_sensitive=[]"
+      },
+      {
+        "name": "uncertainty",
+        "value": 0.1326,
+        "formula": "min(1, max(side_ref, side_sample) + 0.3*uncertain_matches/matched); side = 1 if unsupported, else 0.4*(1-decoded) + 0.3*min(1, unresolved_indirect/functions) + 0.3*truncated/functions",
+        "inputs": "side_ref=0.0280 side_sample=0.1326 uncertain=0 matched=1"
+      }
+    ],
+    "notice": "Experimental, uncalibrated scores in [0, 1]. They rank review priority; they are not probabilities of maliciousness."
+  },
+  "verdict": {
+    "category": "unknown",
+    "structural_assessment": "unknown",
+    "qualifiers": [],
+    "rationale": [
+      "reference not applicable: classification differs (execution_mode: reference=kernel sample=user; framework: reference=wdm sample=not_a_driver; architectural_role: reference=control_device sample=not_applicable; functional_category: reference=software_only sample=not_applicable)"
+    ],
+    "disposition": "No applicable trusted reference: obtain a reference for this driver class before relying on comparison."
+  },
+  "limitations": [
+    "Function correspondences are heuristic; 'uncertain' matches may pair unrelated functions.",
+    "Compiler inlining/outlining appears as added or removed functions even when behaviour is unchanged.",
+    "Capabilities reflect imported routines and decoded instructions; dynamically resolved routines are invisible except via MmGetSystemRoutineAddress usage.",
+    "Scores are uncalibrated heuristics derived from a handful of fixtures.",
+    "An exact structural match does not prove the absence of vulnerabilities in either binary."
+  ]
+}

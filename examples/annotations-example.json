@@ -1,0 +1,40 @@
+{
+  "schema": "drivergate.annotations/1",
+  "provider": "hand-written-example",
+  "annotations": [
+    {
+      "target": "binary",
+      "kind": "driver_category",
+      "value": "software-only IOCTL utility driver",
+      "evidence": [
+        "hdr:subsystem",
+        "imp:ntoskrnl.exe!IoCreateSymbolicLink"
+      ],
+      "confidence": 0.6,
+      "uncertainty": "Category inferred from imports only.",
+      "explanation": "Creates a named device and symbolic link; no hardware-related imports."
+    },
+    {
+      "target": "imp:ntoskrnl.exe!IofCompleteRequest",
+      "kind": "responsibility",
+      "value": "completes IRPs",
+      "evidence": [
+        "imp:ntoskrnl.exe!IofCompleteRequest"
+      ],
+      "confidence": 0.9,
+      "uncertainty": "Import presence only.",
+      "explanation": "Every dispatch path ends by completing the request."
+    },
+    {
+      "target": "fn:0xdeadbeef",
+      "kind": "function_name",
+      "value": "Unsupported example (will be rejected)",
+      "evidence": [
+        "fn:0xdeadbeef"
+      ],
+      "confidence": 0.5,
+      "uncertainty": "n/a",
+      "explanation": "Targets an identifier that does not exist in the evidence."
+    }
+  ]
+}

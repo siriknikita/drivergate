@@ -1,0 +1,295 @@
+{
+  "schema": "drivergate.comparison/1",
+  "provenance": {
+    "tool_version": "0.1.0",
+    "analysis_config_hash": "18a36f1e999e03946484acb37ea4edd8e848c305428443183c628ce6b3a28a9f",
+    "scoring_config_hash": "ff415a9fd38d2261d454c2e343368b979803c97d0d56eeed9510ad7cced10d53",
+    "scoring": {
+      "weights": {
+        "structural": 0.35,
+        "capability": 0.2,
+        "interface": 0.15,
+        "provenance": 0.1,
+        "security": 0.2
+      },
+      "thresholds": {
+        "anomalous_composite": 0.1,
+        "anomalous_structural": 0.2,
+        "anomalous_interface": 0.05,
+        "security_concern": 0.25,
+        "insufficient_uncertainty": 0.6,
+        "min_match_similarity": 0.55,
+        "probable_match_similarity": 0.8
+      },
+      "sensitivity_weights": {
+        "low": 0.25,
+        "medium": 0.6,
+        "high": 1.0
+      },
+      "capability_normalizer": 2.0,
+      "security_normalizer": 1.0
+    },
+    "matching": "staged: role anchors -> unique exact fingerprints -> call-graph propagation -> global greedy feature similarity"
+  },
+  "reference": {
+    "sha256": "b163884fb390f2a8b22b340598c81b07b38d30293f9a403ad64e5e1aea0b5740",
+    "size": 5120,
+    "architecture": "x86-64",
+    "canonical_digest": "a0169d2fca28ddac55057844105efe9b06647cadacd53ac2dfaf9a96d68554c2",
+    "classification_path": "kernel/wdm/control_device/software_only",
+    "template": "kernel/wdm/control-device",
+    "functions": 4,
+    "imports": 8,
+    "signature_blob_present": false,
+    "checksum_valid": true,
+    "source_path": "fixtures/bin/dg_sample_x64_O2.sys",
+    "coverage": {
+      "disassembly_supported": true,
+      "functions": 4,
+      "decoded_permille": 930,
+      "truncated_functions": 0,
+      "unresolved_indirect_calls": 0,
+      "unresolved_indirect_jumps": 0,
+      "invalid_instructions": 0,
+      "uncovered_other_bytes": 59
+    },
+    "annotations": "none (unavailable): 0 accepted, 0 flagged, 0 rejected",
+    "trust": null
+  },
+  "sample": {
+    "sha256": "c6ccdb94f6c47e92732812187315f69f7a1187be192bd1e96262b0a0e4c6d7c5",
+    "size": 4096,
+    "architecture": "x86",
+    "canonical_digest": "7f87c35dae6ac85dc1bd48e9b149b54ded13c74541e74b3254df20a89980c389",
+    "classification_path": "kernel/wdm/control_device/software_only",
+    "template": "kernel/wdm/control-device",
+    "functions": 4,
+    "imports": 8,
+    "signature_blob_present": false,
+    "checksum_valid": true,
+    "source_path": "fixtures/bin/dg_sample_x86_O2.sys",
+    "coverage": {
+      "disassembly_supported": true,
+      "functions": 4,
+      "decoded_permille": 971,
+      "truncated_functions": 0,
+      "unresolved_indirect_calls": 0,
+      "unresolved_indirect_jumps": 0,
+      "invalid_instructions": 0,
+      "uncovered_other_bytes": 27
+    },
+    "annotations": "none (unavailable): 0 accepted, 0 flagged, 0 rejected",
+    "trust": null
+  },
+  "identical_binary": false,
+  "classification": {
+    "compatible": true,
+    "reference_path": "kernel/wdm/control_device/software_only",
+    "sample_path": "kernel/wdm/control_device/software_only",
+    "mismatches": [],
+    "template": "kernel/wdm/control-device",
+    "template_maturity": "implemented"
+  },
+  "metrics": {
+    "reference_functions": 4,
+    "sample_functions": 4,
+    "matched": 4,
+    "identical_fingerprint_matches": 0,
+    "identical_raw_byte_matches": 0,
+    "changed_matches": 4,
+    "uncertain_matches": 0,
+    "added_functions": 0,
+    "removed_functions": 0
+  },
+  "matches": [
+    {
+      "reference": "F-099b2fa1c59a",
+      "sample": "F-34c87c4a51b4",
+      "method": "role_anchor",
+      "similarity": 0.9911,
+      "certainty": "probable",
+      "identical": false,
+      "reference_rva": 4096,
+      "sample_rva": 4096,
+      "reference_evidence": "fn:0x00001000",
+      "sample_evidence": "fn:0x00001000",
+      "differences": [
+        "instructions 18 -> 26"
+      ]
+    },
+    {
+      "reference": "F-3bc931605ff7",
+      "sample": "F-85379431c9e3",
+      "method": "role_anchor",
+      "similarity": 0.8643,
+      "certainty": "confirmed",
+      "identical": false,
+      "reference_rva": 4608,
+      "sample_rva": 4656,
+      "reference_evidence": "fn:0x00001200",
+      "sample_evidence": "fn:0x00001230",
+      "differences": [
+        "import call sites 7 -> 8",
+        "constants removed: 0x10002",
+        "instructions 68 -> 86",
+        "blocks 9 -> 8",
+        "cfg edges 10 -> 8"
+      ]
+    },
+    {
+      "reference": "F-94476bb269a6",
+      "sample": "F-6e412be9a4fe",
+      "method": "role_anchor",
+      "similarity": 0.9349,
+      "certainty": "probable",
+      "identical": false,
+      "reference_rva": 4176,
+      "sample_rva": 4208,
+      "reference_evidence": "fn:0x00001050",
+      "sample_evidence": "fn:0x00001070",
+      "differences": [
+        "instructions 90 -> 94",
+        "blocks 21 -> 22",
+        "cfg edges 30 -> 31"
+      ]
+    },
+    {
+      "reference": "F-c16a1b781c0e",
+      "sample": "F-dc6d1eff6c43",
+      "method": "role_anchor",
+      "similarity": 0.9911,
+      "certainty": "probable",
+      "identical": false,
+      "reference_rva": 4560,
+      "sample_rva": 4624,
+      "reference_evidence": "fn:0x000011d0",
+      "sample_evidence": "fn:0x00001210",
+      "differences": [
+        "instructions 9 -> 7"
+      ]
+    }
+  ],
+  "removed_functions": [],
+  "added_functions": [],
+  "call_graph_changes": [],
+  "imports": {
+    "added": [],
+    "removed": [],
+    "unchanged": 8
+  },
+  "exports": {
+    "added": [
+      "DriverEntry@8"
+    ],
+    "removed": [
+      "DriverEntry"
+    ],
+    "unchanged": 0
+  },
+  "capabilities": [],
+  "dispatch_changes": [],
+  "security_instruction_changes": {
+    "added": [],
+    "removed": [],
+    "unchanged": 0
+  },
+  "ioctl_codes": {
+    "added": [],
+    "removed": [],
+    "unchanged": 3
+  },
+  "coverage_notes": [
+    "decoded coverage: reference 930‰, sample 971‰"
+  ],
+  "findings": [
+    {
+      "id": "FND-001",
+      "severity": "info",
+      "category": "structure",
+      "title": "4 matched function(s) differ in normalised structure",
+      "observation": "F-099b2fa1c59a -> F-34c87c4a51b4 [role_anchor probable]: instructions 18 -> 26 | F-3bc931605ff7 -> F-85379431c9e3 [role_anchor confirmed]: import call sites 7 -> 8; constants removed: 0x10002; instructions 68 -> 86; blocks 9 -> 8; cfg edges 10 -> 8 | F-94476bb269a6 -> F-6e412be9a4fe [role_anchor probable]: instructions 90 -> 94; blocks 21 -> 22; cfg edges 30 -> 31 | F-c16a1b781c0e -> F-dc6d1eff6c43 [role_anchor probable]: instructions 9 -> 7",
+      "why_it_matters": "Changes inside corresponding functions may be compiler variation or modified logic; inspect the listed feature deltas.",
+      "evidence": [
+        "fn:0x00001000",
+        "fn:0x00001000",
+        "fn:0x00001200",
+        "fn:0x00001230",
+        "fn:0x00001050",
+        "fn:0x00001070",
+        "fn:0x000011d0",
+        "fn:0x00001210"
+      ]
+    }
+  ],
+  "threat_intel": {
+    "checked": false,
+    "database": null,
+    "records_in_database": 0,
+    "matches": [],
+    "note": "No threat-intelligence database supplied; known-threat status was not checked."
+  },
+  "scores": {
+    "structural": 0.5,
+    "capability": 0.0,
+    "interface": 0.1,
+    "provenance": 0.0,
+    "security": 0.0,
+    "uncertainty": 0.028,
+    "composite": 0.19,
+    "components": [
+      {
+        "name": "structural",
+        "value": 0.5,
+        "formula": "min(1, (removed + added + 0.5*changed + 0.25*uncertain + 0.1*edge_changes) / max(n_ref, n_sample))",
+        "inputs": "removed=0 added=0 changed=4 uncertain=0 edge_changes=0 n_ref=4 n_sample=4"
+      },
+      {
+        "name": "capability",
+        "value": 0.0,
+        "formula": "min(1, (sum w(added) + 0.5*sum w(removed)) / 2)",
+        "inputs": "added=[] removed=[]"
+      },
+      {
+        "name": "interface",
+        "value": 0.1,
+        "formula": "0.4*(1-J(imports)) + 0.2*(1-J(dispatch majors)) + 0.1*(1-J(exports)) + 0.3*(1-J(IOCTL codes)); J(empty, empty) = 1",
+        "inputs": "J_imports=1.0000 J_dispatch=1.0000 J_exports=0.0000 J_ioctl=1.0000"
+      },
+      {
+        "name": "provenance",
+        "value": 0.0,
+        "formula": "0.5 [ref signed blob, sample none] + 0.25 [sample checksum invalid, ref valid] + 0.25 [sample W+X section, ref none]",
+        "inputs": "ref_signed=false sample_signed=false ref_checksum_ok=true sample_checksum_ok=true ref_wx=false sample_wx=false"
+      },
+      {
+        "name": "security",
+        "value": 0.0,
+        "formula": "min(1, sum over added sensitive capabilities of w * (1 if unexpected for template else 0.5) / 1)",
+        "inputs": "added_sensitive=[]"
+      },
+      {
+        "name": "uncertainty",
+        "value": 0.028,
+        "formula": "min(1, max(side_ref, side_sample) + 0.3*uncertain_matches/matched); side = 1 if unsupported, else 0.4*(1-decoded) + 0.3*min(1, unresolved_indirect/functions) + 0.3*truncated/functions",
+        "inputs": "side_ref=0.0280 side_sample=0.0116 uncertain=0 matched=4"
+      }
+    ],
+    "notice": "Experimental, uncalibrated scores in [0, 1]. They rank review priority; they are not probabilities of maliciousness."
+  },
+  "verdict": {
+    "category": "structurally_anomalous",
+    "structural_assessment": "structurally_anomalous",
+    "qualifiers": [],
+    "rationale": [
+      "composite 0.190 (threshold 0.10) / structural 0.500 (threshold 0.20) / interface 0.100 (threshold 0.05) indicate deviation from the reference"
+    ],
+    "disposition": "Review the listed structural differences; lower priority when capabilities and interfaces are unchanged."
+  },
+  "limitations": [
+    "Function correspondences are heuristic; 'uncertain' matches may pair unrelated functions.",
+    "Compiler inlining/outlining appears as added or removed functions even when behaviour is unchanged.",
+    "Capabilities reflect imported routines and decoded instructions; dynamically resolved routines are invisible except via MmGetSystemRoutineAddress usage.",
+    "Scores are uncalibrated heuristics derived from a handful of fixtures.",
+    "An exact structural match does not prove the absence of vulnerabilities in either binary."
+  ]
+}

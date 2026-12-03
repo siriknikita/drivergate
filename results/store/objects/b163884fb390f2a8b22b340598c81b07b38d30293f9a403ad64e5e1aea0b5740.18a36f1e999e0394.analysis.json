@@ -1,0 +1,1756 @@
+{
+  "schema": "drivergate.analysis/1",
+  "provenance": {
+    "tool": "drivergate",
+    "tool_version": "0.1.0",
+    "backends": [
+      "goblin 0.10.7 (PE parsing)",
+      "iced-x86 1.22.0 (x86/x64 decoding)"
+    ],
+    "capability_catalogue": "drivergate.capabilities/1",
+    "config_hash": "18a36f1e999e03946484acb37ea4edd8e848c305428443183c628ce6b3a28a9f",
+    "config": {
+      "max_file_size": 67108864,
+      "max_sections": 96,
+      "max_size_of_image": 536870912,
+      "max_imports": 8192,
+      "max_exports": 8192,
+      "max_pdata_entries": 65536,
+      "max_functions": 8192,
+      "max_instructions_per_function": 50000,
+      "max_total_instructions": 2000000,
+      "max_strings": 4096,
+      "min_string_len": 5,
+      "max_string_len": 256,
+      "max_unresolved_records": 2048
+    }
+  },
+  "evidence": {
+    "schema": "drivergate.evidence/1",
+    "sha256": "b163884fb390f2a8b22b340598c81b07b38d30293f9a403ad64e5e1aea0b5740",
+    "size": 5120,
+    "format": "PE32+",
+    "header": {
+      "machine": 34404,
+      "machine_name": "x86-64",
+      "coff_characteristics": 8750,
+      "coff_flags": [
+        "executable_image",
+        "large_address_aware",
+        "debug_stripped",
+        "dll"
+      ],
+      "timestamp": 0,
+      "optional_magic": 523,
+      "linker_version": "2.47",
+      "os_version": "4.0",
+      "subsystem": 1,
+      "subsystem_name": "native",
+      "dll_characteristics": 352,
+      "dll_flags": [
+        "high_entropy_va",
+        "dynamic_base",
+        "nx_compat"
+      ],
+      "image_base": 5368709120,
+      "entry_rva": 4608,
+      "size_of_image": 36864,
+      "size_of_headers": 1024,
+      "section_alignment": 4096,
+      "file_alignment": 512,
+      "header_checksum": 48992,
+      "computed_checksum": 48992,
+      "checksum_valid": true
+    },
+    "sections": [
+      {
+        "id": "sec:0",
+        "index": 0,
+        "name": ".text",
+        "virtual_address": 4096,
+        "virtual_size": 928,
+        "raw_offset": 1024,
+        "raw_size": 1024,
+        "characteristics": 1610612768,
+        "flags": [
+          "code",
+          "execute",
+          "read"
+        ],
+        "entropy_milli": 5292,
+        "sha256": "9e0e3bd1ef21d2023b31164544f664e7ee57e7ec7c0109f3bb23f40b4b3bc20f"
+      },
+      {
+        "id": "sec:1",
+        "index": 1,
+        "name": ".rdata",
+        "virtual_address": 8192,
+        "virtual_size": 128,
+        "raw_offset": 2048,
+        "raw_size": 512,
+        "characteristics": 1073741888,
+        "flags": [
+          "initialized_data",
+          "read"
+        ],
+        "entropy_milli": 880,
+        "sha256": "c48a9acc967b9146b3d37d01376b4b5d9182e297af9c756e4a28e044062d2ce0"
+      },
+      {
+        "id": "sec:2",
+        "index": 2,
+        "name": ".pdata",
+        "virtual_address": 12288,
+        "virtual_size": 48,
+        "raw_offset": 2560,
+        "raw_size": 512,
+        "characteristics": 1073741888,
+        "flags": [
+          "initialized_data",
+          "read"
+        ],
+        "entropy_milli": 389,
+        "sha256": "dd0c24b5b241d143ea7980180a8e5e98349a0557ada0917f81b805d5d0f3d67b"
+      },
+      {
+        "id": "sec:3",
+        "index": 3,
+        "name": ".xdata",
+        "virtual_address": 16384,
+        "virtual_size": 40,
+        "raw_offset": 3072,
+        "raw_size": 512,
+        "characteristics": 1073741888,
+        "flags": [
+          "initialized_data",
+          "read"
+        ],
+        "entropy_milli": 471,
+        "sha256": "569416b926d02a6e61e0d77bedc37ee08ef69b42d493f1dbf729c53554241115"
+      },
+      {
+        "id": "sec:4",
+        "index": 4,
+        "name": ".bss",
+        "virtual_address": 20480,
+        "virtual_size": 16,
+        "raw_offset": 0,
+        "raw_size": 0,
+        "characteristics": 3221225600,
+        "flags": [
+          "uninitialized_data",
+          "read",
+          "write"
+        ],
+        "entropy_milli": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "sec:5",
+        "index": 5,
+        "name": ".edata",
+        "virtual_address": 24576,
+        "virtual_size": 83,
+        "raw_offset": 3584,
+        "raw_size": 512,
+        "characteristics": 1073741888,
+        "flags": [
+          "initialized_data",
+          "read"
+        ],
+        "entropy_milli": 841,
+        "sha256": "51e7c7ae6659ae4a6591f0d8fa45937681aedac4d7098aa4dd155dbb471d43ba"
+      },
+      {
+        "id": "sec:6",
+        "index": 6,
+        "name": ".idata",
+        "virtual_address": 28672,
+        "virtual_size": 408,
+        "raw_offset": 4096,
+        "raw_size": 512,
+        "characteristics": 1073741888,
+        "flags": [
+          "initialized_data",
+          "read"
+        ],
+        "entropy_milli": 3137,
+        "sha256": "9cc75824d764f58d66be50c85e2a4a4a8a984891700ab63257e8fb294ca52343"
+      },
+      {
+        "id": "sec:7",
+        "index": 7,
+        "name": ".reloc",
+        "virtual_address": 32768,
+        "virtual_size": 12,
+        "raw_offset": 4608,
+        "raw_size": 512,
+        "characteristics": 1107296320,
+        "flags": [
+          "initialized_data",
+          "discardable",
+          "read"
+        ],
+        "entropy_milli": 82,
+        "sha256": "f4e8eb6c4f980026271676403248228ac3337ff836814694343affa9b29190d6"
+      }
+    ],
+    "imports": [
+      {
+        "id": "imp:ntoskrnl.exe!ExAllocatePoolWithTag",
+        "dll": "ntoskrnl.exe",
+        "name": "ExAllocatePoolWithTag",
+        "ordinal": null,
+        "iat_rva": 28784
+      },
+      {
+        "id": "imp:ntoskrnl.exe!ExFreePoolWithTag",
+        "dll": "ntoskrnl.exe",
+        "name": "ExFreePoolWithTag",
+        "ordinal": null,
+        "iat_rva": 28792
+      },
+      {
+        "id": "imp:ntoskrnl.exe!IoCreateDevice",
+        "dll": "ntoskrnl.exe",
+        "name": "IoCreateDevice",
+        "ordinal": null,
+        "iat_rva": 28800
+      },
+      {
+        "id": "imp:ntoskrnl.exe!IoCreateSymbolicLink",
+        "dll": "ntoskrnl.exe",
+        "name": "IoCreateSymbolicLink",
+        "ordinal": null,
+        "iat_rva": 28808
+      },
+      {
+        "id": "imp:ntoskrnl.exe!IoDeleteDevice",
+        "dll": "ntoskrnl.exe",
+        "name": "IoDeleteDevice",
+        "ordinal": null,
+        "iat_rva": 28816
+      },
+      {
+        "id": "imp:ntoskrnl.exe!IoDeleteSymbolicLink",
+        "dll": "ntoskrnl.exe",
+        "name": "IoDeleteSymbolicLink",
+        "ordinal": null,
+        "iat_rva": 28824
+      },
+      {
+        "id": "imp:ntoskrnl.exe!IofCompleteRequest",
+        "dll": "ntoskrnl.exe",
+        "name": "IofCompleteRequest",
+        "ordinal": null,
+        "iat_rva": 28832
+      },
+      {
+        "id": "imp:ntoskrnl.exe!RtlInitUnicodeString",
+        "dll": "ntoskrnl.exe",
+        "name": "RtlInitUnicodeString",
+        "ordinal": null,
+        "iat_rva": 28840
+      }
+    ],
+    "exports": [
+      {
+        "id": "exp:DriverEntry",
+        "name": "DriverEntry",
+        "rva": 4608,
+        "forwarder": null
+      }
+    ],
+    "strings": {
+      "total_found": 13,
+      "list_truncated": false,
+      "retained": [
+        {
+          "id": "str:0x00000800",
+          "offset": 2048,
+          "rva": 8192,
+          "encoding": "utf16le",
+          "value": "\\DosDevices\\DgSample",
+          "sanitized": false
+        },
+        {
+          "id": "str:0x00000830",
+          "offset": 2096,
+          "rva": 8240,
+          "encoding": "utf16le",
+          "value": "\\Device\\DgSample",
+          "sanitized": false
+        },
+        {
+          "id": "str:0x00000e32",
+          "offset": 3634,
+          "rva": 24626,
+          "encoding": "ascii",
+          "value": "dg_sample_x64_O2.sys",
+          "sanitized": false
+        },
+        {
+          "id": "str:0x00000e47",
+          "offset": 3655,
+          "rva": 24647,
+          "encoding": "ascii",
+          "value": "DriverEntry",
+          "sanitized": false
+        },
+        {
+          "id": "str:0x000010ba",
+          "offset": 4282,
+          "rva": 28858,
+          "encoding": "ascii",
+          "value": "ExAllocatePoolWithTag",
+          "sanitized": false
+        },
+        {
+          "id": "str:0x000010d2",
+          "offset": 4306,
+          "rva": 28882,
+          "encoding": "ascii",
+          "value": "ExFreePoolWithTag",
+          "sanitized": false
+        },
+        {
+          "id": "str:0x000010e6",
+          "offset": 4326,
+          "rva": 28902,
+          "encoding": "ascii",
+          "value": "IoCreateDevice",
+          "sanitized": false
+        },
+        {
+          "id": "str:0x000010f8",
+          "offset": 4344,
+          "rva": 28920,
+          "encoding": "ascii",
+          "value": "IoCreateSymbolicLink",
+          "sanitized": false
+        },
+        {
+          "id": "str:0x00001110",
+          "offset": 4368,
+          "rva": 28944,
+          "encoding": "ascii",
+          "value": "IoDeleteDevice",
+          "sanitized": false
+        },
+        {
+          "id": "str:0x00001122",
+          "offset": 4386,
+          "rva": 28962,
+          "encoding": "ascii",
+          "value": "IoDeleteSymbolicLink",
+          "sanitized": false
+        },
+        {
+          "id": "str:0x0000113a",
+          "offset": 4410,
+          "rva": 28986,
+          "encoding": "ascii",
+          "value": "IofCompleteRequest",
+          "sanitized": false
+        },
+        {
+          "id": "str:0x00001150",
+          "offset": 4432,
+          "rva": 29008,
+          "encoding": "ascii",
+          "value": "RtlInitUnicodeString",
+          "sanitized": false
+        },
+        {
+          "id": "str:0x00001188",
+          "offset": 4488,
+          "rva": 29064,
+          "encoding": "ascii",
+          "value": "ntoskrnl.exe",
+          "sanitized": false
+        }
+      ]
+    },
+    "signature": {
+      "security_directory_present": false,
+      "file_offset": 0,
+      "size": 0,
+      "within_file": false,
+      "validated": false,
+      "note": "No embedded signature blob (security directory empty). Catalog signing cannot be assessed statically here."
+    },
+    "debug": {
+      "pdb_path": null
+    },
+    "disassembly": {
+      "backend": "iced-x86 1.22.0",
+      "architecture": "x86-64",
+      "supported": true,
+      "note": "64-bit recursive descent; seeds: entry, exports, .pdata, call/tail/address-taken targets"
+    },
+    "functions": [
+      {
+        "id": "fn:0x00001000",
+        "rva": 4096,
+        "extent_end": 4176,
+        "discovery": [
+          "pdata"
+        ],
+        "pdata_end": 4176,
+        "instruction_count": 18,
+        "byte_count": 80,
+        "raw_digest": "a95e9dd3675815855f560b25ee55f2e185e77c9711ce663b22cde88a7ef08392",
+        "blocks": [
+          {
+            "id": "bb:0x00001000",
+            "start": 4096,
+            "end": 4141,
+            "instruction_count": 9,
+            "terminator": "jcc",
+            "successors": [
+              4141,
+              4147
+            ]
+          },
+          {
+            "id": "bb:0x0000102d",
+            "start": 4141,
+            "end": 4147,
+            "instruction_count": 1,
+            "terminator": "fallthrough",
+            "successors": [
+              4147
+            ]
+          },
+          {
+            "id": "bb:0x00001033",
+            "start": 4147,
+            "end": 4159,
+            "instruction_count": 3,
+            "terminator": "jcc",
+            "successors": [
+              4159,
+              4171
+            ]
+          },
+          {
+            "id": "bb:0x0000103f",
+            "start": 4159,
+            "end": 4171,
+            "instruction_count": 3,
+            "terminator": "fallthrough",
+            "successors": [
+              4171
+            ]
+          },
+          {
+            "id": "bb:0x0000104b",
+            "start": 4171,
+            "end": 4176,
+            "instruction_count": 2,
+            "terminator": "ret",
+            "successors": []
+          }
+        ],
+        "call_sites": [
+          {
+            "id": "ins:0x00001010",
+            "site": 4112,
+            "kind": "import",
+            "target": "imp:ntoskrnl.exe!RtlInitUnicodeString",
+            "via_thunk": null
+          },
+          {
+            "id": "ins:0x0000101b",
+            "site": 4123,
+            "kind": "import",
+            "target": "imp:ntoskrnl.exe!IoDeleteSymbolicLink",
+            "via_thunk": null
+          },
+          {
+            "id": "ins:0x0000102d",
+            "site": 4141,
+            "kind": "import",
+            "target": "imp:ntoskrnl.exe!IoDeleteDevice",
+            "via_thunk": null
+          },
+          {
+            "id": "ins:0x00001044",
+            "site": 4164,
+            "kind": "import",
+            "target": "imp:ntoskrnl.exe!ExFreePoolWithTag",
+            "via_thunk": null
+          }
+        ],
+        "address_refs": [
+          {
+            "id": "ins:0x00001004",
+            "site": 4100,
+            "target_rva": 8192,
+            "kind": "string",
+            "target": "str:0x00000800"
+          },
+          {
+            "id": "ins:0x00001021",
+            "site": 4129,
+            "target_rva": 20480,
+            "kind": "data",
+            "target": null
+          },
+          {
+            "id": "ins:0x00001033",
+            "site": 4147,
+            "target_rva": 20488,
+            "kind": "data",
+            "target": null
+          }
+        ],
+        "table_stores": [],
+        "constants": [
+          {
+            "id": "ins:0x0000103f",
+            "site": 4159,
+            "value": 1884514116
+          }
+        ],
+        "sensitive_instructions": [],
+        "import_thunk": null,
+        "truncated": false
+      },
+      {
+        "id": "fn:0x00001050",
+        "rva": 4176,
+        "extent_end": 4549,
+        "discovery": [
+          "address_taken",
+          "pdata"
+        ],
+        "pdata_end": 4549,
+        "instruction_count": 90,
+        "byte_count": 359,
+        "raw_digest": "e948d712ea5be25354f7515979cbaa875a1c492366fcc312df61aaf2576d9d42",
+        "blocks": [
+          {
+            "id": "bb:0x00001050",
+            "start": 4176,
+            "end": 4211,
+            "instruction_count": 10,
+            "terminator": "jcc",
+            "successors": [
+              4211,
+              4336
+            ]
+          },
+          {
+            "id": "bb:0x00001073",
+            "start": 4211,
+            "end": 4219,
+            "instruction_count": 2,
+            "terminator": "jcc",
+            "successors": [
+              4219,
+              4272
+            ]
+          },
+          {
+            "id": "bb:0x0000107b",
+            "start": 4219,
+            "end": 4231,
+            "instruction_count": 2,
+            "terminator": "jcc",
+            "successors": [
+              4231,
+              4448
+            ]
+          },
+          {
+            "id": "bb:0x00001087",
+            "start": 4231,
+            "end": 4259,
+            "instruction_count": 5,
+            "terminator": "fallthrough",
+            "successors": [
+              4259
+            ]
+          },
+          {
+            "id": "bb:0x000010a3",
+            "start": 4259,
+            "end": 4266,
+            "instruction_count": 4,
+            "terminator": "ret",
+            "successors": []
+          },
+          {
+            "id": "bb:0x000010b0",
+            "start": 4272,
+            "end": 4282,
+            "instruction_count": 2,
+            "terminator": "jcc",
+            "successors": [
+              4282,
+              4483
+            ]
+          },
+          {
+            "id": "bb:0x000010ba",
+            "start": 4282,
+            "end": 4291,
+            "instruction_count": 2,
+            "terminator": "jcc",
+            "successors": [
+              4291,
+              4483
+            ]
+          },
+          {
+            "id": "bb:0x000010c3",
+            "start": 4291,
+            "end": 4301,
+            "instruction_count": 2,
+            "terminator": "fallthrough",
+            "successors": [
+              4301
+            ]
+          },
+          {
+            "id": "bb:0x000010cd",
+            "start": 4301,
+            "end": 4329,
+            "instruction_count": 6,
+            "terminator": "fallthrough",
+            "successors": [
+              4329
+            ]
+          },
+          {
+            "id": "bb:0x000010e9",
+            "start": 4329,
+            "end": 4336,
+            "instruction_count": 4,
+            "terminator": "ret",
+            "successors": []
+          },
+          {
+            "id": "bb:0x000010f0",
+            "start": 4336,
+            "end": 4353,
+            "instruction_count": 4,
+            "terminator": "jcc",
+            "successors": [
+              4353,
+              4516
+            ]
+          },
+          {
+            "id": "bb:0x00001101",
+            "start": 4353,
+            "end": 4362,
+            "instruction_count": 2,
+            "terminator": "jcc",
+            "successors": [
+              4362,
+              4516
+            ]
+          },
+          {
+            "id": "bb:0x0000110a",
+            "start": 4362,
+            "end": 4370,
+            "instruction_count": 3,
+            "terminator": "jcc",
+            "successors": [
+              4370,
+              4414
+            ]
+          },
+          {
+            "id": "bb:0x00001112",
+            "start": 4370,
+            "end": 4384,
+            "instruction_count": 5,
+            "terminator": "fallthrough",
+            "successors": [
+              4384
+            ]
+          },
+          {
+            "id": "bb:0x00001120",
+            "start": 4384,
+            "end": 4414,
+            "instruction_count": 9,
+            "terminator": "jcc",
+            "successors": [
+              4414,
+              4384
+            ]
+          },
+          {
+            "id": "bb:0x0000113e",
+            "start": 4414,
+            "end": 4440,
+            "instruction_count": 7,
+            "terminator": "jmp",
+            "successors": [
+              4329
+            ]
+          },
+          {
+            "id": "bb:0x00001160",
+            "start": 4448,
+            "end": 4454,
+            "instruction_count": 2,
+            "terminator": "jcc",
+            "successors": [
+              4454,
+              4483
+            ]
+          },
+          {
+            "id": "bb:0x00001166",
+            "start": 4454,
+            "end": 4459,
+            "instruction_count": 2,
+            "terminator": "jcc",
+            "successors": [
+              4459,
+              4483
+            ]
+          },
+          {
+            "id": "bb:0x0000116b",
+            "start": 4459,
+            "end": 4483,
+            "instruction_count": 5,
+            "terminator": "jmp",
+            "successors": [
+              4301
+            ]
+          },
+          {
+            "id": "bb:0x00001183",
+            "start": 4483,
+            "end": 4516,
+            "instruction_count": 6,
+            "terminator": "jmp",
+            "successors": [
+              4259
+            ]
+          },
+          {
+            "id": "bb:0x000011a4",
+            "start": 4516,
+            "end": 4549,
+            "instruction_count": 6,
+            "terminator": "jmp",
+            "successors": [
+              4259
+            ]
+          }
+        ],
+        "call_sites": [
+          {
+            "id": "ins:0x00001098",
+            "site": 4248,
+            "kind": "import",
+            "target": "imp:ntoskrnl.exe!IofCompleteRequest",
+            "via_thunk": null
+          },
+          {
+            "id": "ins:0x000010e1",
+            "site": 4321,
+            "kind": "import",
+            "target": "imp:ntoskrnl.exe!IofCompleteRequest",
+            "via_thunk": null
+          },
+          {
+            "id": "ins:0x0000114e",
+            "site": 4430,
+            "kind": "import",
+            "target": "imp:ntoskrnl.exe!IofCompleteRequest",
+            "via_thunk": null
+          },
+          {
+            "id": "ins:0x00001194",
+            "site": 4500,
+            "kind": "import",
+            "target": "imp:ntoskrnl.exe!IofCompleteRequest",
+            "via_thunk": null
+          },
+          {
+            "id": "ins:0x000011b5",
+            "site": 4533,
+            "kind": "import",
+            "target": "imp:ntoskrnl.exe!IofCompleteRequest",
+            "via_thunk": null
+          }
+        ],
+        "address_refs": [
+          {
+            "id": "ins:0x000010c3",
+            "site": 4291,
+            "target_rva": 20488,
+            "kind": "data",
+            "target": null
+          },
+          {
+            "id": "ins:0x0000116b",
+            "site": 4459,
+            "target_rva": 20488,
+            "kind": "data",
+            "target": null
+          }
+        ],
+        "table_stores": [],
+        "constants": [
+          {
+            "id": "ins:0x0000106b",
+            "site": 4203,
+            "value": 2201427976
+          },
+          {
+            "id": "ins:0x00001073",
+            "site": 4211,
+            "value": 2201444352
+          },
+          {
+            "id": "ins:0x0000107b",
+            "site": 4219,
+            "value": 2201427972
+          },
+          {
+            "id": "ins:0x00001087",
+            "site": 4231,
+            "value": 3221225488
+          },
+          {
+            "id": "ins:0x0000109e",
+            "site": 4254,
+            "value": 3221225488
+          },
+          {
+            "id": "ins:0x00001183",
+            "site": 4483,
+            "value": 3221225507
+          },
+          {
+            "id": "ins:0x0000119a",
+            "site": 4506,
+            "value": 3221225507
+          },
+          {
+            "id": "ins:0x000011a4",
+            "site": 4516,
+            "value": 3221225485
+          },
+          {
+            "id": "ins:0x000011bb",
+            "site": 4539,
+            "value": 3221225485
+          }
+        ],
+        "sensitive_instructions": [],
+        "import_thunk": null,
+        "truncated": false
+      },
+      {
+        "id": "fn:0x000011d0",
+        "rva": 4560,
+        "extent_end": 4597,
+        "discovery": [
+          "address_taken",
+          "pdata"
+        ],
+        "pdata_end": 4597,
+        "instruction_count": 9,
+        "byte_count": 37,
+        "raw_digest": "1bb390f1f7b6a4a238d68e00e70da469279bce23c75ac74ae9669ac062adc66d",
+        "blocks": [
+          {
+            "id": "bb:0x000011d0",
+            "start": 4560,
+            "end": 4597,
+            "instruction_count": 9,
+            "terminator": "ret",
+            "successors": []
+          }
+        ],
+        "call_sites": [
+          {
+            "id": "ins:0x000011e8",
+            "site": 4584,
+            "kind": "import",
+            "target": "imp:ntoskrnl.exe!IofCompleteRequest",
+            "via_thunk": null
+          }
+        ],
+        "address_refs": [],
+        "table_stores": [],
+        "constants": [],
+        "sensitive_instructions": [],
+        "import_thunk": null,
+        "truncated": false
+      },
+      {
+        "id": "fn:0x00001200",
+        "rva": 4608,
+        "extent_end": 4942,
+        "discovery": [
+          "entry",
+          "export",
+          "pdata"
+        ],
+        "pdata_end": 4942,
+        "instruction_count": 68,
+        "byte_count": 320,
+        "raw_digest": "a6e9c7d1be4174a182d6e055279d9177b6406599746e428c658ebf21321fee40",
+        "blocks": [
+          {
+            "id": "bb:0x00001200",
+            "start": 4608,
+            "end": 4652,
+            "instruction_count": 11,
+            "terminator": "jcc",
+            "successors": [
+              4652,
+              4935
+            ]
+          },
+          {
+            "id": "bb:0x0000122c",
+            "start": 4652,
+            "end": 4748,
+            "instruction_count": 18,
+            "terminator": "jcc",
+            "successors": [
+              4748,
+              4864
+            ]
+          },
+          {
+            "id": "bb:0x0000128c",
+            "start": 4748,
+            "end": 4789,
+            "instruction_count": 9,
+            "terminator": "jcc",
+            "successors": [
+              4789,
+              4912
+            ]
+          },
+          {
+            "id": "bb:0x000012b5",
+            "start": 4789,
+            "end": 4847,
+            "instruction_count": 10,
+            "terminator": "fallthrough",
+            "successors": [
+              4847
+            ]
+          },
+          {
+            "id": "bb:0x000012ef",
+            "start": 4847,
+            "end": 4854,
+            "instruction_count": 4,
+            "terminator": "ret",
+            "successors": []
+          },
+          {
+            "id": "bb:0x00001300",
+            "start": 4864,
+            "end": 4868,
+            "instruction_count": 1,
+            "terminator": "fallthrough",
+            "successors": [
+              4868
+            ]
+          },
+          {
+            "id": "bb:0x00001304",
+            "start": 4868,
+            "end": 4908,
+            "instruction_count": 9,
+            "terminator": "ret",
+            "successors": []
+          },
+          {
+            "id": "bb:0x00001330",
+            "start": 4912,
+            "end": 4935,
+            "instruction_count": 4,
+            "terminator": "jmp",
+            "successors": [
+              4868
+            ]
+          },
+          {
+            "id": "bb:0x00001347",
+            "start": 4935,
+            "end": 4942,
+            "instruction_count": 2,
+            "terminator": "jmp",
+            "successors": [
+              4847
+            ]
+          }
+        ],
+        "call_sites": [
+          {
+            "id": "ins:0x00001216",
+            "site": 4630,
+            "kind": "import",
+            "target": "imp:ntoskrnl.exe!ExAllocatePoolWithTag",
+            "via_thunk": null
+          },
+          {
+            "id": "ins:0x00001254",
+            "site": 4692,
+            "kind": "import_via_register",
+            "target": "imp:ntoskrnl.exe!RtlInitUnicodeString",
+            "via_thunk": null
+          },
+          {
+            "id": "ins:0x00001282",
+            "site": 4738,
+            "kind": "import",
+            "target": "imp:ntoskrnl.exe!IoCreateDevice",
+            "via_thunk": null
+          },
+          {
+            "id": "ins:0x00001298",
+            "site": 4760,
+            "kind": "import_via_register",
+            "target": "imp:ntoskrnl.exe!RtlInitUnicodeString",
+            "via_thunk": null
+          },
+          {
+            "id": "ins:0x000012a4",
+            "site": 4772,
+            "kind": "import",
+            "target": "imp:ntoskrnl.exe!IoCreateSymbolicLink",
+            "via_thunk": null
+          },
+          {
+            "id": "ins:0x00001310",
+            "site": 4880,
+            "kind": "import",
+            "target": "imp:ntoskrnl.exe!ExFreePoolWithTag",
+            "via_thunk": null
+          },
+          {
+            "id": "ins:0x00001334",
+            "site": 4916,
+            "kind": "import",
+            "target": "imp:ntoskrnl.exe!IoDeleteDevice",
+            "via_thunk": null
+          }
+        ],
+        "address_refs": [
+          {
+            "id": "ins:0x0000121c",
+            "site": 4636,
+            "target_rva": 20488,
+            "kind": "data",
+            "target": null
+          },
+          {
+            "id": "ins:0x00001233",
+            "site": 4659,
+            "target_rva": 8240,
+            "kind": "string",
+            "target": "str:0x00000830"
+          },
+          {
+            "id": "ins:0x0000123f",
+            "site": 4671,
+            "target_rva": 28840,
+            "kind": "import_slot",
+            "target": "imp:ntoskrnl.exe!RtlInitUnicodeString"
+          },
+          {
+            "id": "ins:0x00001256",
+            "site": 4694,
+            "target_rva": 20480,
+            "kind": "data",
+            "target": null
+          },
+          {
+            "id": "ins:0x0000128c",
+            "site": 4748,
+            "target_rva": 8192,
+            "kind": "string",
+            "target": "str:0x00000800"
+          },
+          {
+            "id": "ins:0x000012aa",
+            "site": 4778,
+            "target_rva": 20480,
+            "kind": "data",
+            "target": null
+          },
+          {
+            "id": "ins:0x000012b5",
+            "site": 4789,
+            "target_rva": 4560,
+            "kind": "code",
+            "target": "fn:0x000011d0"
+          },
+          {
+            "id": "ins:0x000012bc",
+            "site": 4796,
+            "target_rva": 4176,
+            "kind": "code",
+            "target": "fn:0x00001050"
+          },
+          {
+            "id": "ins:0x000012c3",
+            "site": 4803,
+            "target_rva": 8280,
+            "kind": "data",
+            "target": null
+          },
+          {
+            "id": "ins:0x00001304",
+            "site": 4868,
+            "target_rva": 20488,
+            "kind": "data",
+            "target": null
+          },
+          {
+            "id": "ins:0x0000131a",
+            "site": 4890,
+            "target_rva": 20488,
+            "kind": "data",
+            "target": null
+          },
+          {
+            "id": "ins:0x0000133a",
+            "site": 4922,
+            "target_rva": 20480,
+            "kind": "data",
+            "target": null
+          }
+        ],
+        "table_stores": [
+          {
+            "id": "ins:0x000012d0",
+            "site": 4816,
+            "displacement": 128,
+            "function": "fn:0x000011d0"
+          },
+          {
+            "id": "ins:0x000012dd",
+            "site": 4829,
+            "displacement": 224,
+            "function": "fn:0x00001050"
+          },
+          {
+            "id": "ins:0x000012e4",
+            "site": 4836,
+            "displacement": 104,
+            "function": "fn:0x00001000"
+          },
+          {
+            "id": "ins:0x000012e4",
+            "site": 4836,
+            "displacement": 112,
+            "function": "fn:0x000011d0"
+          }
+        ],
+        "constants": [
+          {
+            "id": "ins:0x00001206",
+            "site": 4614,
+            "value": 1884514116
+          },
+          {
+            "id": "ins:0x0000124d",
+            "site": 4685,
+            "value": 65538
+          },
+          {
+            "id": "ins:0x00001269",
+            "site": 4713,
+            "value": 33591
+          },
+          {
+            "id": "ins:0x0000127a",
+            "site": 4730,
+            "value": 256
+          },
+          {
+            "id": "ins:0x000012e8",
+            "site": 4840,
+            "value": 4294967167
+          },
+          {
+            "id": "ins:0x0000130b",
+            "site": 4875,
+            "value": 1884514116
+          },
+          {
+            "id": "ins:0x00001347",
+            "site": 4935,
+            "value": 3221225626
+          }
+        ],
+        "sensitive_instructions": [],
+        "import_thunk": null,
+        "truncated": false
+      }
+    ],
+    "coverage": {
+      "executable_bytes": 928,
+      "decoded_bytes": 796,
+      "uncovered_padding_bytes": 73,
+      "uncovered_other_bytes": 59,
+      "functions": 4,
+      "truncated_functions": 0,
+      "instructions": 185,
+      "indirect_calls_unresolved": 0,
+      "indirect_jumps_unresolved": 0,
+      "invalid_instructions": 0
+    },
+    "unresolved": [],
+    "warnings": []
+  },
+  "canonical": {
+    "schema": "drivergate.canonical/1",
+    "binary_sha256": "b163884fb390f2a8b22b340598c81b07b38d30293f9a403ad64e5e1aea0b5740",
+    "digest": "a0169d2fca28ddac55057844105efe9b06647cadacd53ac2dfaf9a96d68554c2",
+    "architecture": "x86-64",
+    "classification": {
+      "execution_mode": {
+        "value": "kernel",
+        "confidence": "high",
+        "basis": [
+          "hdr:subsystem",
+          "dll:ntoskrnl.exe"
+        ]
+      },
+      "framework": {
+        "value": "wdm",
+        "confidence": "medium",
+        "basis": [
+          "kernel image without WDF loader import"
+        ]
+      },
+      "architectural_role": {
+        "value": "control_device",
+        "confidence": "medium",
+        "basis": [
+          "imp:ntoskrnl.exe!IoCreateDevice",
+          "imp:ntoskrnl.exe!IoCreateSymbolicLink",
+          "ins:0x000012dd"
+        ]
+      },
+      "functional_category": {
+        "value": "software_only",
+        "confidence": "medium",
+        "basis": [
+          "imports limited to ntoskrnl.exe/hal.dll"
+        ]
+      },
+      "manufacturer": {
+        "value": "unknown",
+        "confidence": "none",
+        "basis": [
+          "version resource not parsed in this POC; supply via reference metadata"
+        ]
+      },
+      "product_family": {
+        "value": "unknown",
+        "confidence": "none",
+        "basis": [
+          "version resource not parsed in this POC; supply via reference metadata"
+        ]
+      },
+      "version": {
+        "value": "unknown",
+        "confidence": "none",
+        "basis": [
+          "version resource not parsed in this POC; supply via reference metadata"
+        ]
+      },
+      "path": "kernel/wdm/control_device/software_only",
+      "template": "kernel/wdm/control-device"
+    },
+    "functions": [
+      {
+        "stable_id": "F-099b2fa1c59a",
+        "evidence": "fn:0x00001000",
+        "original_rva": 4096,
+        "roles": [
+          {
+            "role": "resource_cleanup",
+            "confidence": "low",
+            "basis": [
+              "imp:ntoskrnl.exe!ExFreePoolWithTag",
+              "imp:ntoskrnl.exe!IoDeleteDevice",
+              "imp:ntoskrnl.exe!IoDeleteSymbolicLink"
+            ]
+          },
+          {
+            "role": "unload_routine",
+            "confidence": "medium",
+            "basis": [
+              "ins:0x000012e4",
+              "fn:0x00001000"
+            ]
+          }
+        ],
+        "exact_fp": "099b2fa1c59a0ef8",
+        "shape_fp": "c098cd3a3f52d8bd",
+        "raw_digest": "a95e9dd3675815855f560b25ee55f2e185e77c9711ce663b22cde88a7ef08392",
+        "features": {
+          "instructions": 18,
+          "blocks": 5,
+          "cfg_edges": 6,
+          "cyclomatic": 3,
+          "back_edges": 0,
+          "returns": 1,
+          "internal_calls": 0,
+          "import_calls": [
+            "ntoskrnl.exe!ExFreePoolWithTag",
+            "ntoskrnl.exe!IoDeleteDevice",
+            "ntoskrnl.exe!IoDeleteSymbolicLink",
+            "ntoskrnl.exe!RtlInitUnicodeString"
+          ],
+          "indirect_calls": 0,
+          "string_refs": [
+            "\\DosDevices\\DgSample"
+          ],
+          "constants": [
+            "0x70536744"
+          ],
+          "sensitive": [],
+          "table_store_offsets": [],
+          "truncated": false
+        }
+      },
+      {
+        "stable_id": "F-3bc931605ff7",
+        "evidence": "fn:0x00001200",
+        "original_rva": 4608,
+        "roles": [
+          {
+            "role": "device_initialization",
+            "confidence": "low",
+            "basis": [
+              "imp:ntoskrnl.exe!IoCreateDevice",
+              "imp:ntoskrnl.exe!IoCreateSymbolicLink"
+            ]
+          },
+          {
+            "role": "entry_initialization",
+            "confidence": "high",
+            "basis": [
+              "hdr:entry_rva",
+              "fn:0x00001200"
+            ]
+          },
+          {
+            "role": "resource_allocation",
+            "confidence": "low",
+            "basis": [
+              "imp:ntoskrnl.exe!ExAllocatePoolWithTag"
+            ]
+          },
+          {
+            "role": "resource_cleanup",
+            "confidence": "low",
+            "basis": [
+              "imp:ntoskrnl.exe!ExFreePoolWithTag",
+              "imp:ntoskrnl.exe!IoDeleteDevice"
+            ]
+          }
+        ],
+        "exact_fp": "3bc931605ff746b2",
+        "shape_fp": "612d548c68f6de11",
+        "raw_digest": "a6e9c7d1be4174a182d6e055279d9177b6406599746e428c658ebf21321fee40",
+        "features": {
+          "instructions": 68,
+          "blocks": 9,
+          "cfg_edges": 10,
+          "cyclomatic": 3,
+          "back_edges": 0,
+          "returns": 2,
+          "internal_calls": 0,
+          "import_calls": [
+            "ntoskrnl.exe!ExAllocatePoolWithTag",
+            "ntoskrnl.exe!ExFreePoolWithTag",
+            "ntoskrnl.exe!IoCreateDevice",
+            "ntoskrnl.exe!IoCreateSymbolicLink",
+            "ntoskrnl.exe!IoDeleteDevice",
+            "ntoskrnl.exe!RtlInitUnicodeString",
+            "ntoskrnl.exe!RtlInitUnicodeString"
+          ],
+          "indirect_calls": 0,
+          "string_refs": [
+            "\\Device\\DgSample",
+            "\\DosDevices\\DgSample"
+          ],
+          "constants": [
+            "0x100",
+            "0x10002",
+            "0x70536744",
+            "0x8337",
+            "0xc000009a",
+            "0xffffff7f"
+          ],
+          "sensitive": [],
+          "table_store_offsets": [
+            104,
+            112,
+            128,
+            224
+          ],
+          "truncated": false
+        }
+      },
+      {
+        "stable_id": "F-94476bb269a6",
+        "evidence": "fn:0x00001050",
+        "original_rva": 4176,
+        "roles": [
+          {
+            "role": "dispatch:IRP_MJ_DEVICE_CONTROL",
+            "confidence": "medium",
+            "basis": [
+              "ins:0x000012dd",
+              "fn:0x00001050"
+            ]
+          },
+          {
+            "role": "request_completion",
+            "confidence": "low",
+            "basis": [
+              "imp:ntoskrnl.exe!IofCompleteRequest",
+              "imp:ntoskrnl.exe!IofCompleteRequest",
+              "imp:ntoskrnl.exe!IofCompleteRequest",
+              "imp:ntoskrnl.exe!IofCompleteRequest",
+              "imp:ntoskrnl.exe!IofCompleteRequest"
+            ]
+          }
+        ],
+        "exact_fp": "94476bb269a6b5e6",
+        "shape_fp": "a073007006b7ffcb",
+        "raw_digest": "e948d712ea5be25354f7515979cbaa875a1c492366fcc312df61aaf2576d9d42",
+        "features": {
+          "instructions": 90,
+          "blocks": 21,
+          "cfg_edges": 30,
+          "cyclomatic": 11,
+          "back_edges": 1,
+          "returns": 2,
+          "internal_calls": 0,
+          "import_calls": [
+            "ntoskrnl.exe!IofCompleteRequest",
+            "ntoskrnl.exe!IofCompleteRequest",
+            "ntoskrnl.exe!IofCompleteRequest",
+            "ntoskrnl.exe!IofCompleteRequest",
+            "ntoskrnl.exe!IofCompleteRequest"
+          ],
+          "indirect_calls": 0,
+          "string_refs": [],
+          "constants": [
+            "0x83372004",
+            "0x83372008",
+            "0x83376000",
+            "0xc000000d",
+            "0xc0000010",
+            "0xc0000023"
+          ],
+          "sensitive": [],
+          "table_store_offsets": [],
+          "truncated": false
+        }
+      },
+      {
+        "stable_id": "F-c16a1b781c0e",
+        "evidence": "fn:0x000011d0",
+        "original_rva": 4560,
+        "roles": [
+          {
+            "role": "dispatch:IRP_MJ_CLOSE",
+            "confidence": "medium",
+            "basis": [
+              "ins:0x000012d0",
+              "fn:0x000011d0"
+            ]
+          },
+          {
+            "role": "dispatch:IRP_MJ_CREATE",
+            "confidence": "medium",
+            "basis": [
+              "ins:0x000012e4",
+              "fn:0x000011d0"
+            ]
+          },
+          {
+            "role": "request_completion",
+            "confidence": "low",
+            "basis": [
+              "imp:ntoskrnl.exe!IofCompleteRequest"
+            ]
+          }
+        ],
+        "exact_fp": "c16a1b781c0e7c73",
+        "shape_fp": "1699b1ed993719d7",
+        "raw_digest": "1bb390f1f7b6a4a238d68e00e70da469279bce23c75ac74ae9669ac062adc66d",
+        "features": {
+          "instructions": 9,
+          "blocks": 1,
+          "cfg_edges": 0,
+          "cyclomatic": 1,
+          "back_edges": 0,
+          "returns": 1,
+          "internal_calls": 0,
+          "import_calls": [
+            "ntoskrnl.exe!IofCompleteRequest"
+          ],
+          "indirect_calls": 0,
+          "string_refs": [],
+          "constants": [],
+          "sensitive": [],
+          "table_store_offsets": [],
+          "truncated": false
+        }
+      }
+    ],
+    "collapsed_thunks": [],
+    "call_graph": [
+      {
+        "from": "F-099b2fa1c59a",
+        "to": "import:ntoskrnl.exe!ExFreePoolWithTag",
+        "count": 1
+      },
+      {
+        "from": "F-099b2fa1c59a",
+        "to": "import:ntoskrnl.exe!IoDeleteDevice",
+        "count": 1
+      },
+      {
+        "from": "F-099b2fa1c59a",
+        "to": "import:ntoskrnl.exe!IoDeleteSymbolicLink",
+        "count": 1
+      },
+      {
+        "from": "F-099b2fa1c59a",
+        "to": "import:ntoskrnl.exe!RtlInitUnicodeString",
+        "count": 1
+      },
+      {
+        "from": "F-3bc931605ff7",
+        "to": "import:ntoskrnl.exe!ExAllocatePoolWithTag",
+        "count": 1
+      },
+      {
+        "from": "F-3bc931605ff7",
+        "to": "import:ntoskrnl.exe!ExFreePoolWithTag",
+        "count": 1
+      },
+      {
+        "from": "F-3bc931605ff7",
+        "to": "import:ntoskrnl.exe!IoCreateDevice",
+        "count": 1
+      },
+      {
+        "from": "F-3bc931605ff7",
+        "to": "import:ntoskrnl.exe!IoCreateSymbolicLink",
+        "count": 1
+      },
+      {
+        "from": "F-3bc931605ff7",
+        "to": "import:ntoskrnl.exe!IoDeleteDevice",
+        "count": 1
+      },
+      {
+        "from": "F-3bc931605ff7",
+        "to": "import:ntoskrnl.exe!RtlInitUnicodeString",
+        "count": 2
+      },
+      {
+        "from": "F-94476bb269a6",
+        "to": "import:ntoskrnl.exe!IofCompleteRequest",
+        "count": 5
+      },
+      {
+        "from": "F-c16a1b781c0e",
+        "to": "import:ntoskrnl.exe!IofCompleteRequest",
+        "count": 1
+      }
+    ],
+    "imports": [
+      "ntoskrnl.exe!ExAllocatePoolWithTag",
+      "ntoskrnl.exe!ExFreePoolWithTag",
+      "ntoskrnl.exe!IoCreateDevice",
+      "ntoskrnl.exe!IoCreateSymbolicLink",
+      "ntoskrnl.exe!IoDeleteDevice",
+      "ntoskrnl.exe!IoDeleteSymbolicLink",
+      "ntoskrnl.exe!IofCompleteRequest",
+      "ntoskrnl.exe!RtlInitUnicodeString"
+    ],
+    "exports": [
+      "DriverEntry"
+    ],
+    "capabilities": [
+      {
+        "id": "cap:device_interface",
+        "sensitivity": "low",
+        "description": "Creates or removes device objects and user-visible symbolic links",
+        "sources": [
+          "import"
+        ],
+        "evidence": [
+          "imp:ntoskrnl.exe!IoCreateDevice",
+          "imp:ntoskrnl.exe!IoCreateSymbolicLink",
+          "imp:ntoskrnl.exe!IoDeleteDevice",
+          "imp:ntoskrnl.exe!IoDeleteSymbolicLink"
+        ]
+      },
+      {
+        "id": "cap:irp_processing",
+        "sensitivity": "low",
+        "description": "Completes or forwards I/O request packets",
+        "sources": [
+          "import"
+        ],
+        "evidence": [
+          "imp:ntoskrnl.exe!IofCompleteRequest"
+        ]
+      },
+      {
+        "id": "cap:pool_memory",
+        "sensitivity": "low",
+        "description": "Allocates or frees kernel pool memory",
+        "sources": [
+          "import"
+        ],
+        "evidence": [
+          "imp:ntoskrnl.exe!ExAllocatePoolWithTag",
+          "imp:ntoskrnl.exe!ExFreePoolWithTag"
+        ]
+      },
+      {
+        "id": "cap:runtime_support",
+        "sensitivity": "low",
+        "description": "Kernel runtime library helpers (strings, memory, time, IRQL)",
+        "sources": [
+          "import"
+        ],
+        "evidence": [
+          "imp:ntoskrnl.exe!RtlInitUnicodeString"
+        ]
+      }
+    ],
+    "dispatch": {
+      "entries": [
+        {
+          "major": 0,
+          "name": "IRP_MJ_CREATE",
+          "handler": "F-c16a1b781c0e",
+          "evidence": "ins:0x000012e4"
+        },
+        {
+          "major": 2,
+          "name": "IRP_MJ_CLOSE",
+          "handler": "F-c16a1b781c0e",
+          "evidence": "ins:0x000012d0"
+        },
+        {
+          "major": 14,
+          "name": "IRP_MJ_DEVICE_CONTROL",
+          "handler": "F-94476bb269a6",
+          "evidence": "ins:0x000012dd"
+        }
+      ],
+      "unload": "F-099b2fa1c59a",
+      "add_device_candidate": null,
+      "ioctl_codes": [
+        {
+          "value": "0x83372004",
+          "device_type": 33591,
+          "function": 2049,
+          "method": "METHOD_BUFFERED",
+          "access": "FILE_ANY_ACCESS",
+          "evidence": [
+            "ins:0x0000107b"
+          ]
+        },
+        {
+          "value": "0x83372008",
+          "device_type": 33591,
+          "function": 2050,
+          "method": "METHOD_BUFFERED",
+          "access": "FILE_ANY_ACCESS",
+          "evidence": [
+            "ins:0x0000106b"
+          ]
+        },
+        {
+          "value": "0x83376000",
+          "device_type": 33591,
+          "function": 2048,
+          "method": "METHOD_BUFFERED",
+          "access": "FILE_READ_ACCESS",
+          "evidence": [
+            "ins:0x00001073"
+          ]
+        }
+      ]
+    },
+    "security_relevant_instructions": [],
+    "coverage": {
+      "disassembly_supported": true,
+      "functions": 4,
+      "decoded_permille": 930,
+      "truncated_functions": 0,
+      "unresolved_indirect_calls": 0,
+      "unresolved_indirect_jumps": 0,
+      "invalid_instructions": 0,
+      "uncovered_other_bytes": 59
+    },
+    "unresolved_by_kind": {},
+    "normalizations": [
+      "addresses replaced by reference kinds (fn/code/loc/data/imp:<name>/str:<hash>)",
+      "general-purpose registers replaced by size class (g1..g8); stack pointer kept distinct",
+      "basic blocks ordered by depth-first traversal from the function entry, not by address",
+      "linker import thunks collapsed into direct import edges (listed in collapsed_thunks)",
+      "Nt/Zw and Iof/Io, Obf/Ob routine variants unified for capability lookup only",
+      "sign-extended 32-bit immediates folded to 32-bit values",
+      "large memory displacements (> 0x1000) replaced by a placeholder; small struct offsets kept",
+      "link timestamp, checksum and section layout excluded from fingerprints (kept in Layer A)"
+    ]
+  },
+  "template_check": {
+    "template": "kernel/wdm/control-device",
+    "maturity": "implemented",
+    "missing_required_roles": [],
+    "missing_expected_roles": [],
+    "missing_required_capabilities": [],
+    "unexpected_capabilities_present": [],
+    "unlisted_capabilities": [],
+    "conforms": true,
+    "notes": []
+  },
+  "annotations": {
+    "provider": "none",
+    "status": "unavailable",
+    "notice": "No semantic annotations were requested; analysis relies on deterministic evidence only.",
+    "annotations": [],
+    "rejected": [],
+    "errors": []
+  },
+  "limitations": [
+    "Static analysis only: the driver was not loaded, executed or emulated.",
+    "Authenticode signatures are not validated.",
+    "Function recovery is heuristic (recursive descent); indirect control flow is not resolved.",
+    "Roles are derived from heuristics (DRIVER_OBJECT offsets, imports) and may be incomplete."
+  ],
+  "volatile": {
+    "source_path": "fixtures/bin/dg_sample_x64_O2.sys",
+    "generated_unix_time": 1796323406
+  }
+}
