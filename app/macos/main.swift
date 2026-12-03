@@ -1,0 +1,124 @@
+// DriverGate for Mac: a native window that shows the DriverGate page.
+// The checking engine runs inside the page (WebAssembly); files never leave the computer.
+import AppKit
+import WebKit
+
+final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate {
+    private var window: NSWindow!
+    private var webView: WKWebView!
+    private var indexURL: URL?
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        buildMenu()
+        let config = WKWebViewConfiguration()
+        config.websiteDataStore = .nonPersistent()
+        webView = WKWebView(frame: .zero, configuration: config)
+        webView.uiDelegate = self
+        webView.navigationDelegate = self
+
+        window = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 720, height: 860),
+            styleMask: [.titled, .closable, .miniaturizable, .resizable],
+            backing: .buffered, defer: false)
+        window.title = "DriverGate"
+        window.minSize = NSSize(width: 560, height: 620)
+        window.contentView = webView
+        window.center()
+        window.setFrameAutosaveName("DriverGateMainWindow")
+        window.makeKeyAndOrderFront(nil)
+
+        guard let site = Bundle.main.resourceURL?.appendingPathComponent("site", isDirectory: true) else { return }
+        let index = site.appendingPathComponent("index.html")
+        indexURL = index
+        webView.loadFileURL(index, allowingReadAccessTo: site)
+        NSApp.activate(ignoringOtherApps: true)
+    }
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+
+    // "Choose a file" in the page opens the standard Mac file picker.
+    func webView(_ webView: WKWebView, runOpenPanelWith parameters: WKOpenPanelParameters,
+                 initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping ([URL]?) -> Void) {
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = true
+        panel.canChooseDirectories = false
+        panel.allowsMultipleSelection = false
+        panel.prompt = "Check This File"
+        panel.beginSheetModal(for: window) { response in
+            completionHandler(response == .OK ? panel.urls : nil)
+        }
+    }
+
+    // The window only ever shows the DriverGate page. Anything else (for example a
+    // file dropped outside the drop area) is ignored instead of being opened.
+    func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
+                 decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        let target = navigationAction.request.url?.standardizedFileURL
+        decisionHandler(target != nil && target == indexURL?.standardizedFileURL ? .allow : .cancel)
+    }
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        runSelfTestIfRequested()
+    }
+
+    // DRIVERGATE_SELFTEST_FILE=<driver> [DRIVERGATE_SELFTEST_ORIGINAL=<driver>] DRIVERGATE_SELFTEST_OUT=<png>
+    // runs the normal flow inside this window, saves a picture of the result and quits.
+    private func runSelfTestIfRequested() {
+        let env = ProcessInfo.processInfo.environment
+        guard let path = env["DRIVERGATE_SELFTEST_FILE"], let out = env["DRIVERGATE_SELFTEST_OUT"] else { return }
+        func encoded(_ p: String) -> (String, String)? {
+            guard let data = FileManager.default.contents(atPath: p) else { return nil }
+            return ((p as NSString).lastPathComponent, data.base64EncodedString())
+        }
+        guard let file = encoded(path) else { NSApp.terminate(nil); return }
+        let original = env["DRIVERGATE_SELFTEST_ORIGINAL"].flatMap(encoded)
+        webView.callAsyncJavaScript(
+            "return await window.DriverGateSelfTest(n, b, on, ob);",
+            arguments: ["n": file.0, "b": file.1, "on": original?.0 ?? NSNull(), "ob": original?.1 ?? NSNull()],
+            in: nil, in: .page
+        ) { result in
+            if case .success(let headline) = result { print("result: \(headline)") }
+            if case .failure(let error) = result { print("self-test error: \(error)") }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+                self.webView.takeSnapshot(with: nil) { image, _ in
+                    if let tiff = image?.tiffRepresentation, let rep = NSBitmapImageRep(data: tiff),
+                       let png = rep.representation(using: .png, properties: [:]) {
+                        try? png.write(to: URL(fileURLWithPath: out))
+                    }
+                    NSApp.terminate(nil)
+                }
+            }
+        }
+    }
+
+    private func buildMenu() {
+        let main = NSMenu()
+        let appItem = NSMenuItem()
+        let appMenu = NSMenu()
+        appMenu.addItem(withTitle: "About DriverGate", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        appMenu.addItem(.separator())
+        appMenu.addItem(withTitle: "Hide DriverGate", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+        appMenu.addItem(withTitle: "Quit DriverGate", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appItem.submenu = appMenu
+        main.addItem(appItem)
+        let editItem = NSMenuItem()
+        let edit = NSMenu(title: "Edit")
+        edit.addItem(withTitle: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        edit.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        editItem.submenu = edit
+        main.addItem(editItem)
+        let windowItem = NSMenuItem()
+        let windowMenu = NSMenu(title: "Window")
+        windowMenu.addItem(withTitle: "Close", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+        windowMenu.addItem(withTitle: "Minimize", action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
+        windowItem.submenu = windowMenu
+        main.addItem(windowItem)
+        NSApp.mainMenu = main
+    }
+}
+
+let app = NSApplication.shared
+let delegate = AppDelegate()
+app.delegate = delegate
+app.setActivationPolicy(.regular)
+app.run()

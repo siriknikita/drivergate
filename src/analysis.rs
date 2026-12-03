@@ -82,11 +82,18 @@ pub fn provenance(cfg: &AnalysisConfig) -> Provenance {
     }
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 fn now_unix() -> u64 {
     std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_secs())
         .unwrap_or(0)
+}
+
+/// Browsers give WebAssembly no clock through std; the timestamp is volatile metadata anyway.
+#[cfg(target_arch = "wasm32")]
+fn now_unix() -> u64 {
+    0
 }
 
 pub fn analyze_file(path: &Path, cfg: &AnalysisConfig) -> Result<Analysis> {

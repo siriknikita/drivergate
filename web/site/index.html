@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Check a driver file before you install it. Your file stays on your computer.">
+<title>DriverGate — check a driver before you install it</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <header class="brand">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.1 8.6 7.5 10 4.4-1.4 7.5-5.4 7.5-10v-6L12 2.5Z"/><path class="tick" d="m8.5 12 2.4 2.4 4.6-4.8"/></svg>
+    <span>DriverGate</span>
+  </header>
+
+  <main id="main" aria-live="polite">
+
+    <!-- Step 1: choose the file -->
+    <section class="view" id="view-start">
+      <h1 tabindex="-1">Check a driver before you install it</h1>
+      <p class="lead">Choose the driver file you downloaded. We'll tell you in plain words if anything about it looks worrying.</p>
+      <ol class="steps" aria-label="Steps">
+        <li class="on"><span>1</span>Choose the file</li>
+        <li><span>2</span>See what we found</li>
+      </ol>
+      <label class="drop" id="drop-start" for="file-start">
+        <svg class="drop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M12 17v-6M9.5 13.5 12 11l2.5 2.5"/></svg>
+        <strong>Drop the driver file here</strong>
+        <span class="or">or</span>
+        <span class="button primary">Choose a file</span>
+        <span class="hint">Driver files usually end in “.sys”</span>
+        <input type="file" id="file-start" class="visually-hidden">
+      </label>
+      <p class="privacy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        Your file stays on your computer. Nothing is uploaded, opened or installed.
+      </p>
+    </section>
+
+    <!-- Working -->
+    <section class="view" id="view-checking" hidden>
+      <div class="checking">
+        <div class="spinner" aria-hidden="true"></div>
+        <h2 tabindex="-1" id="checking-title">Checking your file…</h2>
+        <p class="muted">This only takes a moment.</p>
+      </div>
+    </section>
+
+    <!-- Step 2: the result -->
+    <section class="view" id="view-result" hidden>
+      <ol class="steps" aria-label="Steps">
+        <li class="done"><span>1</span>Choose the file</li>
+        <li class="on"><span>2</span>See what we found</li>
+      </ol>
+      <article class="result" id="result">
+        <div class="result-head">
+          <div class="badge" id="result-badge" aria-hidden="true"></div>
+          <div>
+            <h1 tabindex="-1" id="result-headline"></h1>
+            <p class="files" id="result-files"></p>
+          </div>
+        </div>
+        <p class="summary" id="result-summary"></p>
+        <div id="result-points-wrap">
+          <h3>What we found</h3>
+          <ul class="points" id="result-points"></ul>
+        </div>
+        <div class="todo">
+          <h3>What to do</h3>
+          <p id="result-next"></p>
+        </div>
+        <p class="limits" id="result-limits"></p>
+      </article>
+
+      <div class="offer" id="offer" hidden>
+        <div>
+          <strong>Have the original from the company that made your device?</strong>
+          <p>We can tell you if this file was changed.</p>
+        </div>
+        <button class="button" id="btn-compare" type="button">Compare with the original</button>
+      </div>
+
+      <div class="actions">
+        <button class="button primary" id="btn-again" type="button">Check another file</button>
+      </div>
+    </section>
+
+    <!-- Compare: choose the original -->
+    <section class="view" id="view-original" hidden>
+      <button class="back" id="btn-back" type="button">← Back to the result</button>
+      <h1 tabindex="-1">Choose the original file</h1>
+      <p class="lead">This is the copy you got from the website of the company that made your device. We'll compare it with <strong id="found-name"></strong>.</p>
+      <label class="drop" id="drop-original" for="file-original">
+        <svg class="drop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M12 17v-6M9.5 13.5 12 11l2.5 2.5"/></svg>
+        <strong>Drop the original file here</strong>
+        <span class="or">or</span>
+        <span class="button primary">Choose a file</span>
+        <input type="file" id="file-original" class="visually-hidden">
+      </label>
+    </section>
+
+    <!-- The engine could not start (very old browser) -->
+    <section class="view" id="view-unsupported" hidden>
+      <h1 tabindex="-1">This browser can't run the check</h1>
+      <p class="lead">Please open this page in a recent version of Safari, Chrome, Edge or Firefox.</p>
+    </section>
+  </main>
+</div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

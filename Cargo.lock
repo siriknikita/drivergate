@@ -64,6 +64,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "drivergate-web"
+version = "0.1.0"
+dependencies = [
+ "drivergate",
+ "serde_json",
+]
+
+[[package]]
 name = "goblin"
 version = "0.10.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"

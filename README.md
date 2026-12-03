@@ -14,6 +14,16 @@ This repository is a small, reproducible feasibility experiment. **It is not a
 production malware detector.** Its scores are uncalibrated and its conclusions
 are qualified review guidance.
 
+## For everyone (no technical knowledge needed)
+
+- **Mac app:** `sh app/build.sh`, then open `app/build/DriverGate.app`.
+- **Website:** `sh web/build.sh`, then open `web/site/index.html` (or host those files).
+
+Both show one step at a time: choose the file, then read a plain-language result,
+with an optional "compare with the original" step. Files never leave the computer.
+See [web/README.md](web/README.md). `drivergate check FILE [--original FILE]` prints
+the same plain result as JSON.
+
 ## Safety model
 
 - Input binaries are untrusted data. They are parsed (goblin plus DriverGate's own

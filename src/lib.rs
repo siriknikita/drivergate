@@ -19,6 +19,7 @@ pub mod error;
 pub mod evidence;
 pub mod intel;
 pub mod pe;
+pub mod plain;
 pub mod report;
 pub mod score;
 pub mod store;

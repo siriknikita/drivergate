@@ -2,3 +2,6 @@
 /.cargo-home
 /dg-store
 /demo-out
+/app/build
+/web/site/engine.js
+/web/test/preview-data.js

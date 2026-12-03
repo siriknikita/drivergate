@@ -1030,14 +1030,14 @@ Tool version 0.1.0. Reference fixture `dg_sample_x64_O2.sys`. **7 / 7 experiment
 ## Timings (volatile, milliseconds; depends on build profile and machine load)
 
 - analyze dg_filter_x64_O2.sys: 0
-- analyze dg_hello_x64.exe: 4
+- analyze dg_hello_x64.exe: 1
 - analyze dg_sample_checksum_x64_O2.sys: 0
 - analyze dg_sample_procnotify_x64_O2.sys: 0
-- analyze dg_sample_x64_O0.sys: 1
+- analyze dg_sample_x64_O0.sys: 0
 - analyze dg_sample_x64_O2.sys: 0
 - analyze dg_sample_x64_O2_rebuild.sys: 0
 - analyze dg_sample_x64_Os.sys: 0
-- analyze dg_sample_x86_O2.sys: 1
+- analyze dg_sample_x86_O2.sys: 0
 - compare A_self: 0
 - compare B1_rebuild_same_flags: 0
 - compare B2_O0: 0
@@ -1071,4 +1071,4 @@ Tool version 0.1.0. Reference fixture `dg_sample_x64_O2.sys`. **7 / 7 experiment
 - malformed truncated_64: 0
 - malformed truncated_half: 0
 - malformed zero_sections: 0
-- total: 44
+- total: 18

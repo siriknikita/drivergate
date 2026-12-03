@@ -26,6 +26,8 @@ USAGE:
         REFERENCE is a file path, or the name of a stored reference (prefix 'ref:' to force a store lookup)
   drivergate report <comparison.json|analysis.json> [--format markdown|json] [--output F]
   drivergate intel import-loldrivers <FILE> --output F
+  drivergate check <FILE> [--original FILE]
+        Plain-language result for non-experts (JSON). With --original, compares FILE against the trusted original.
   drivergate templates
   drivergate benchmark [--fixtures DIR] [--output-dir DIR]
   drivergate --version | --help
@@ -52,6 +54,7 @@ const VALUE_FLAGS: &[&str] = &[
     "--fail-on",
     "--fixtures",
     "--output-dir",
+    "--original",
 ];
 const BOOL_FLAGS: &[&str] = &["--force", "--mock-annotations", "--help"];
 
@@ -416,6 +419,21 @@ fn run() -> Result<i32> {
         "compare" => cmd_compare(&args),
         "report" => cmd_report(&args),
         "intel" => cmd_intel(&args),
+        "check" => {
+            let cfg = analysis_config(&args)?;
+            let found = Path::new(args.pos(1, "<FILE>")?);
+            let r = match args.get("--original") {
+                Some(o) => drivergate::plain::compare_files(
+                    Path::new(o),
+                    found,
+                    &cfg,
+                    &ScoringConfig::default(),
+                ),
+                None => drivergate::plain::check_file(found, &cfg),
+            };
+            emit(&args, &to_json_pretty(&r)?)?;
+            Ok(0)
+        }
         "templates" => {
             println!("{}", to_json_pretty(&classify::TEMPLATES)?);
             Ok(0)

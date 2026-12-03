@@ -1,0 +1,61 @@
+# DriverGate for everyone: website and Mac app
+
+A one-screen-at-a-time interface for people who know nothing about drivers:
+
+1. **Choose the file.** Drop it on the page, or click "Choose a file".
+2. **See what we found.** One headline, one sentence, at most five plain facts,
+   and one thing to do next.
+3. *(Optional)* **Compare with the original.** If they have the copy from the
+   device maker's website, we tell them whether the file they found was changed.
+
+The wording comes from `src/plain.rs` (tested to contain no technical terms) and
+is identical in the website, the Mac app and `drivergate check`.
+
+## Privacy and safety
+
+The checking engine is the same Rust code as the command line, compiled to
+WebAssembly and embedded in `engine.js`. It runs **inside the visitor's browser**:
+the file is read locally and never uploaded. Nothing is installed or opened. A
+server, if used, only delivers static files. The page has a strict Content Security
+Policy (no remote resources), and the Mac window refuses to navigate anywhere else.
+
+## Build
+
+```sh
+rustup target add wasm32-unknown-unknown     # once
+sh web/build.sh                              # writes web/site/engine.js (~1.8 MB)
+node web/test/engine-parity.mjs              # browser engine == command line, on every fixture
+sh app/build.sh                              # Mac app: app/build/DriverGate.app
+```
+
+The site works opened straight from disk (double-click `web/site/index.html`) as well
+as from a web server. `web/test/preview.html` is a development-only page that renders
+stored results for visual checks. It is not part of the site.
+
+Mac app self-test (opens the window for a few seconds, saves a picture, quits):
+
+```sh
+DRIVERGATE_SELFTEST_FILE=found.sys DRIVERGATE_SELFTEST_ORIGINAL=original.sys \
+DRIVERGATE_SELFTEST_OUT=/tmp/result.png app/build/DriverGate.app/Contents/MacOS/DriverGate
+```
+
+## Hosting (not deployed yet)
+
+Deploying means copying the four files in `web/site/` (`index.html`, `styles.css`,
+`app.js`, `engine.js`) to any static host. Recommended web-server settings:
+
+- serve over HTTPS, with `.js` as `text/javascript`
+- headers: `Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
+  `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`
+- enable gzip/brotli for `engine.js` (base64 WebAssembly compresses to about 0.5 MB)
+- no server-side code, upload endpoint or database is needed
+
+## Known limits
+
+- The drag-and-drop gesture in the Mac window has not been tested automatically.
+  The self-test drives the same code path from inside the page. The file picker and
+  the result screens are verified.
+- The Mac app is ad-hoc signed for this machine only. Sharing it with other people
+  would need Apple Developer ID signing and notarization.
+- The website needs a browser from roughly 2021 or later (WebAssembly; `color-mix` is
+  used only for a hover tint).
