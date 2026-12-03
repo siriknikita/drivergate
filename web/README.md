@@ -11,6 +11,9 @@ A one-screen-at-a-time interface for people who know nothing about drivers:
 The wording comes from `src/plain.rs` (tested to contain no technical terms) and
 is identical in the website, the Mac app and `drivergate check`.
 
+Only files ending in `.sys` are accepted. The file picker (web and Mac) shows only
+those files, and anything else that is dropped gets a short explanation instead of a check.
+
 ## Privacy and safety
 
 The checking engine is the same Rust code as the command line, compiled to

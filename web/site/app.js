@@ -75,8 +75,21 @@
   // Keep the "checking" screen up briefly so the change of screens feels calm.
   const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
+  const isDriverFile = (name) => /\.sys$/i.test(name || "");
+
+  function showError(mode, message) {
+    const el = $(mode === "check" ? "error-start" : "error-original");
+    el.textContent = message;
+    el.hidden = !message;
+  }
+
   async function handle(fileObj, mode) {
     if (busy || !fileObj) return;
+    if (!isDriverFile(fileObj.name)) {
+      showError(mode, "“" + fileObj.name + "” isn't a driver file. Please choose a file that ends in “.sys”.");
+      return;
+    }
+    showError(mode, "");
     busy = true;
     try {
       const file = await readFile(fileObj);
@@ -134,7 +147,8 @@
     const toFile = (n, b) => new File([Uint8Array.from(atob(b), (c) => c.charCodeAt(0))], n);
     await handle(toFile(name, b64), "check");
     if (originalName) await handle(toFile(originalName, originalB64), "compare");
-    return $("result-headline").textContent;
+    const error = [$("error-start"), $("error-original")].find((el) => !el.hidden);
+    return error ? "message: " + error.textContent : $("result-headline").textContent;
   };
 
   function wireDrop(zoneId, inputId, mode) {
@@ -166,8 +180,9 @@
       if (!$("view-start").hidden) handle(f, "check");
       else if (!$("view-original").hidden) handle(f, "compare");
     });
-    $("btn-again").addEventListener("click", () => { found = null; show("start"); });
+    $("btn-again").addEventListener("click", () => { found = null; showError("check", ""); show("start"); });
     $("btn-compare").addEventListener("click", () => {
+      showError("compare", "");
       $("found-name").textContent = "“" + found.name + "”";
       show("original");
     });

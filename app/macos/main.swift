@@ -1,6 +1,7 @@
 // DriverGate for Mac: a native window that shows the DriverGate page.
 // The checking engine runs inside the page (WebAssembly); files never leave the computer.
 import AppKit
+import UniformTypeIdentifiers
 import WebKit
 
 final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate {
@@ -43,6 +44,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
         panel.canChooseFiles = true
         panel.canChooseDirectories = false
         panel.allowsMultipleSelection = false
+        // Only driver files (.sys) can be picked; everything else is greyed out.
+        panel.allowedContentTypes = [UTType(filenameExtension: "sys", conformingTo: .data) ?? .data]
+        panel.allowsOtherFileTypes = false
         panel.prompt = "Check This File"
         panel.beginSheetModal(for: window) { response in
             completionHandler(response == .OK ? panel.urls : nil)

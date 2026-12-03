@@ -30,9 +30,10 @@
         <strong>Drop the driver file here</strong>
         <span class="or">or</span>
         <span class="button primary">Choose a file</span>
-        <span class="hint">Driver files usually end in “.sys”</span>
-        <input type="file" id="file-start" class="visually-hidden">
+        <span class="hint">Only driver files ending in “.sys” can be checked</span>
+        <input type="file" id="file-start" class="visually-hidden" accept=".sys">
       </label>
+      <p class="drop-error" id="error-start" role="alert" hidden></p>
       <p class="privacy">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
         Your file stays on your computer. Nothing is uploaded, opened or installed.
@@ -97,8 +98,10 @@
         <strong>Drop the original file here</strong>
         <span class="or">or</span>
         <span class="button primary">Choose a file</span>
-        <input type="file" id="file-original" class="visually-hidden">
+        <span class="hint">Only driver files ending in “.sys” can be checked</span>
+        <input type="file" id="file-original" class="visually-hidden" accept=".sys">
       </label>
+      <p class="drop-error" id="error-original" role="alert" hidden></p>
     </section>
 
     <!-- The engine could not start (very old browser) -->
