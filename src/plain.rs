@@ -277,8 +277,16 @@ pub fn describe(a: &Analysis, name: String) -> PlainResult {
             "unknown",
         );
     }
+    // Abilities the driver's own category doesn't normally need (from the category template).
+    let unexpected_for_kind: std::collections::BTreeSet<&str> = a
+        .template_check
+        .unexpected_capabilities_present
+        .iter()
+        .map(String::as_str)
+        .collect();
     let mut seen = std::collections::BTreeSet::new();
     let mut warnings = Vec::new();
+    let mut unexpected = Vec::new();
     let mut notes = Vec::new();
     let mut caps: Vec<_> = a.canonical.capabilities.iter().collect();
     caps.sort_by_key(|c| std::cmp::Reverse(c.sensitivity));
@@ -287,9 +295,12 @@ pub fn describe(a: &Analysis, name: String) -> PlainResult {
             && seen.insert(text)
         {
             if tone == Tone::Caution {
-                warnings.push(point(text, Tone::Caution))
+                warnings.push(point(text, Tone::Caution));
+            } else if unexpected_for_kind.contains(cap.id.as_str()) {
+                unexpected.push(point(text, Tone::Caution));
             } else {
-                notes.push(point(text, Tone::Good))
+                // Worth knowing, but not a reason for concern on its own: neutral, never green.
+                notes.push(point(text, Tone::Unknown));
             }
         }
     }
@@ -298,13 +309,19 @@ pub fn describe(a: &Analysis, name: String) -> PlainResult {
         points.push(point(desc, Tone::Good));
     }
     let partial = a.canonical.coverage.decoded_permille < 600;
-    let tone;
-    let (headline, summary, next);
+    let (tone, headline, summary, next, verdict);
     if !warnings.is_empty() {
         tone = Tone::Caution;
         headline = "This driver has powerful abilities";
         summary = "Some of what it can do could be misused. That doesn't mean it's harmful, because many real drivers need these abilities, but it's worth being careful.";
         next = "Only install it if it came directly from the company that made your device. If you're not sure where it came from, don't install it.";
+        verdict = "powerful_abilities";
+    } else if !unexpected.is_empty() {
+        tone = Tone::Caution;
+        headline = "This driver does more than expected";
+        summary = "Drivers like this one don't normally need some of the things it can do. That doesn't prove it's harmful, but it's a reason to be careful.";
+        next = "Only install it if it came directly from the company that made your device. If you have their original copy, compare the two.";
+        verdict = "unexpected_abilities";
     } else {
         tone = if partial { Tone::Unknown } else { Tone::Good };
         headline = if partial {
@@ -315,11 +332,13 @@ pub fn describe(a: &Analysis, name: String) -> PlainResult {
         summary = if partial {
             "Much of the file couldn't be read, so this check may have missed things."
         } else {
-            "We didn't find any abilities that are commonly misused."
+            "We didn't find any abilities that are commonly misused, or anything unusual for a driver like this."
         };
         next = "If you have the original copy from the device maker's website, compare the two to make sure this one wasn't changed.";
+        verdict = "no_warning_signs";
     }
     points.extend(warnings);
+    points.extend(unexpected);
     points.extend(notes);
     if partial && tone != Tone::Unknown {
         points.push(point(
@@ -327,20 +346,7 @@ pub fn describe(a: &Analysis, name: String) -> PlainResult {
             Tone::Unknown,
         ));
     }
-    result(
-        tone,
-        headline,
-        summary,
-        points,
-        next,
-        name,
-        None,
-        if tone == Tone::Good {
-            "no_warning_signs"
-        } else {
-            "powerful_abilities"
-        },
-    )
+    result(tone, headline, summary, points, next, name, None, verdict)
 }
 
 /// Two files: is the found file the same as the trusted original?
@@ -671,9 +677,30 @@ mod tests {
     fn single_file_results() {
         let r = chk("dg_sample_x64_O2.sys");
         assert_eq!(r.tone, Tone::Good, "{r:?}");
+        // A small helper driver that watches every program start is not "no warning signs".
         let m = chk("dg_sample_procnotify_x64_O2.sys");
-        assert_eq!(m.tone, Tone::Good);
-        assert!(m.points.iter().any(|p| p.text.contains("a program starts")));
+        assert_eq!(
+            (m.tone, m.headline.as_str()),
+            (Tone::Caution, "This driver does more than expected")
+        );
+        assert!(
+            m.points
+                .iter()
+                .any(|p| p.text.contains("a program starts") && p.tone == Tone::Caution)
+        );
+        // Only the plain description of what a driver is may carry a green dot.
+        for f in [
+            "dg_sample_x64_O2.sys",
+            "dg_filter_x64_O2.sys",
+            "dg_sample_procnotify_x64_O2.sys",
+        ] {
+            let r = chk(f);
+            assert!(
+                r.points.iter().skip(1).all(|p| p.tone != Tone::Good),
+                "{f}: {:?}",
+                r.points
+            );
+        }
         assert_eq!(chk("dg_hello_x64.exe").tone, Tone::Unknown);
         assert_eq!(
             check_file(Path::new("does/not/exist.sys"), &AnalysisConfig::default()).tone,

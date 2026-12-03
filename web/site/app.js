@@ -124,7 +124,7 @@
     $("result-points-wrap").hidden = list.children.length === 0;
     $("result-next").textContent = r.next_step;
     $("result-limits").textContent = r.limits || "";
-    const isDriver = r.technical_verdict === "no_warning_signs" || r.technical_verdict === "powerful_abilities";
+    const isDriver = ["no_warning_signs", "unexpected_abilities", "powerful_abilities"].includes(r.technical_verdict);
     $("offer").hidden = !(mode === "check" && isDriver);
   }
   window.DriverGateRender = renderResult;   // used by the local preview page only
