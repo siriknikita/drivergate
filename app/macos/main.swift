@@ -44,8 +44,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
         panel.canChooseFiles = true
         panel.canChooseDirectories = false
         panel.allowsMultipleSelection = false
-        // Only driver files (.sys) can be picked; everything else is greyed out.
-        panel.allowedContentTypes = [UTType(filenameExtension: "sys", conformingTo: .data) ?? .data]
+        // Only driver files can be picked (.sys, and .bin for downloaded copies); everything else is greyed out.
+        panel.allowedContentTypes = ["sys", "bin"].compactMap { UTType(filenameExtension: $0) }
         panel.allowsOtherFileTypes = false
         panel.prompt = "Check This File"
         panel.beginSheetModal(for: window) { response in

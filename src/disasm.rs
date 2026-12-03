@@ -78,6 +78,10 @@ enum Tracked {
     Import(String),
     /// Two 64-bit lanes of a vector register holding code pointers.
     Lanes([Option<u32>; 2]),
+    /// Address "some register + displacement" (e.g. lea rdi, [rbx+0x70]).
+    Offset(i64),
+    /// A small constant (e.g. a repeat count in ecx).
+    Const(u64),
 }
 
 struct Recovered {
@@ -354,9 +358,16 @@ impl<'a> Ctx<'a> {
         let src_reg =
             (ins.op_kind(1) == OpKind::Register).then(|| ins.op_register(1).full_register());
         match ins.mnemonic() {
-            Mnemonic::Lea => mem_t
-                .filter(|t| self.is_exec(*t))
-                .map(|t| (dst, Tracked::Func(t))),
+            Mnemonic::Lea => match mem_t {
+                Some(t) => self.is_exec(t).then_some((dst, Tracked::Func(t))),
+                None if ins.memory_base() != Register::None
+                    && ins.memory_index() == Register::None
+                    && !matches!(ins.memory_base(), Register::RIP | Register::EIP) =>
+                {
+                    Some((dst, Tracked::Offset(self.signed_disp(ins))))
+                }
+                None => None,
+            },
             Mnemonic::Mov => match ins.op_kind(1) {
                 OpKind::Memory => {
                     if let Some(slot) = self.iat_import(mem_t) {
@@ -368,10 +379,13 @@ impl<'a> Ctx<'a> {
                     }
                 }
                 OpKind::Register => src_reg.and_then(|r| regs.get(&r)).map(|v| (dst, v.clone())),
-                k if is_imm(k) => self
-                    .va_to_rva(ins.immediate(1))
-                    .filter(|t| self.is_exec(*t))
-                    .map(|t| (dst, Tracked::Func(t))),
+                k if is_imm(k) => {
+                    let v = ins.immediate(1);
+                    match self.va_to_rva(v).filter(|t| v > 0xffff && self.is_exec(*t)) {
+                        Some(t) => Some((dst, Tracked::Func(t))),
+                        None => Some((dst, Tracked::Const(norm_imm(v)))),
+                    }
+                }
                 _ => None,
             },
             Mnemonic::Movq | Mnemonic::Movd if ins.op_register(0).is_xmm() => {
@@ -1143,6 +1157,30 @@ impl<'a> Ctx<'a> {
                                 site: rva,
                                 displacement: d,
                                 function: fn_id(f),
+                            });
+                        }
+                    }
+                }
+
+                // "rep stos" filling consecutive slots with one function address
+                // (e.g. every DRIVER_OBJECT MajorFunction entry set to one handler).
+                if matches!(mn, Mnemonic::Stosq | Mnemonic::Stosd) && ins.has_rep_prefix() {
+                    let step: i64 = if mn == Mnemonic::Stosq { 8 } else { 4 };
+                    if let (
+                        Some(Tracked::Func(f)),
+                        Some(Tracked::Offset(d)),
+                        Some(Tracked::Const(n)),
+                    ) = (
+                        regs.get(&Register::RAX),
+                        regs.get(&Register::RDI),
+                        regs.get(&Register::RCX),
+                    ) {
+                        for i in 0..(*n).min(64) as i64 {
+                            table_stores.push(TableStore {
+                                id: site.clone(),
+                                site: rva,
+                                displacement: d + step * i,
+                                function: fn_id(*f),
                             });
                         }
                     }

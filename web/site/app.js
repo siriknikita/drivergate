@@ -76,6 +76,19 @@
   const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
   const isDriverFile = (name) => /\.sys$/i.test(name || "");
+  const MAX_BYTES = 64 * 1024 * 1024;
+
+  // True when the file's contents are in the Windows program format ("MZ" header
+  // pointing at a "PE" signature), whatever its name. Reads only the first bytes.
+  async function looksLikeWindowsProgram(f) {
+    if (f.size < 64) return false;
+    const head = new Uint8Array(await f.slice(0, 4096).arrayBuffer());
+    if (head[0] !== 0x4d || head[1] !== 0x5a) return false;
+    const off = new DataView(head.buffer).getUint32(0x3c, true);
+    if (off + 4 > f.size) return false;
+    const sig = off + 4 <= head.length ? head.subarray(off, off + 4) : new Uint8Array(await f.slice(off, off + 4).arrayBuffer());
+    return sig[0] === 0x50 && sig[1] === 0x45 && sig[2] === 0 && sig[3] === 0;
+  }
 
   function showError(mode, message) {
     const el = $(mode === "check" ? "error-start" : "error-original");
@@ -85,12 +98,18 @@
 
   async function handle(fileObj, mode) {
     if (busy || !fileObj) return;
-    if (!isDriverFile(fileObj.name)) {
-      showError(mode, "“" + fileObj.name + "” isn't a driver file. Please choose a file that ends in “.sys”.");
+    busy = true;
+    if (fileObj.size > MAX_BYTES) {
+      showError(mode, "“" + fileObj.name + "” is too big to be a driver file.");
+      busy = false;
+      return;
+    }
+    if (!isDriverFile(fileObj.name) && !(await looksLikeWindowsProgram(fileObj))) {
+      showError(mode, "“" + fileObj.name + "” isn't a driver file. Please choose a driver (usually a file ending in “.sys”).");
+      busy = false;
       return;
     }
     showError(mode, "");
-    busy = true;
     try {
       const file = await readFile(fileObj);
       $("checking-title").textContent = "Checking “" + file.name + "”…";

@@ -416,13 +416,30 @@ pub fn build(ev: &BinaryEvidence, aux: &[FunctionAux]) -> CanonicalRepr {
             vec!["hdr:entry_rva".into(), entry.id.clone()],
         );
         // Stores performed by the entry function or its direct callees.
-        let mut scope: Vec<&FunctionEvidence> = vec![entry];
-        let callees: BTreeSet<String> = pres
+        // Stores performed by the entry function or code it calls (up to 3 calls deep,
+        // e.g. a security-cookie stub that jumps to the real DriverEntry, which calls a setup helper).
+        let targets: BTreeMap<&str, &Vec<String>> = pres
             .iter()
-            .find(|p| p.ev_id == entry.id)
-            .map(|p| p.internal_targets.iter().cloned().collect())
-            .unwrap_or_default();
-        scope.extend(ev.functions.iter().filter(|f| callees.contains(&f.id)));
+            .map(|p| (p.ev_id.as_str(), &p.internal_targets))
+            .collect();
+        let mut in_scope: BTreeSet<String> = BTreeSet::from([entry.id.clone()]);
+        let mut frontier = vec![entry.id.clone()];
+        for _ in 0..3 {
+            let mut next = Vec::new();
+            for id in &frontier {
+                for t in targets.get(id.as_str()).into_iter().flat_map(|v| v.iter()) {
+                    if in_scope.insert(t.clone()) {
+                        next.push(t.clone());
+                    }
+                }
+            }
+            frontier = next;
+        }
+        let scope: Vec<&FunctionEvidence> = ev
+            .functions
+            .iter()
+            .filter(|f| in_scope.contains(&f.id))
+            .collect();
         let (unload_off, major_base, major_step, add_dev_off) = if is_64 {
             (0x68, 0x70, 8, 0x08)
         } else {

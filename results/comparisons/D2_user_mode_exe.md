@@ -18,7 +18,7 @@
 | SHA-256 | <code>b163884fb390f2a8b22b340598c81b07b38d30293f9a403ad64e5e1aea0b5740</code> | <code>186edc9ed65e16233d30e5d817f97467d163bee91d12b819da6fe5c652211ea2</code> |
 | Size (bytes) | 5120 | 15872 |
 | Architecture | x86-64 | x86-64 |
-| Canonical digest (prefix) | <code>a0169d2fca28ddac</code> | <code>34fda539ba84bbe0</code> |
+| Canonical digest (prefix) | <code>a0169d2fca28ddac</code> | <code>5430f3b5762327d4</code> |
 | Functions (canonical) | 4 | 46 |
 | Imports | 8 | 42 |
 | Signature blob present | false | false |
@@ -259,7 +259,7 @@ Identical binary: false
 
 ### FND-035 [low] Function F-5157f4db415c has no counterpart in the reference
 
-- **Observed:** 16 instructions at RVA 0x1490; roles \[\]; imports \[\]; best candidate F-c16a1b781c0e (similarity 0.11)
+- **Observed:** 16 instructions at RVA 0x1490; roles \[registered\_callback\_candidate\]; imports \[\]; best candidate F-c16a1b781c0e (similarity 0.11)
 - **Why it matters:** Added code can implement additional responsibilities; it may also result from compiler outlining.
 - **Evidence:** <code>fn:0x00001490</code>, <code>F-5157f4db415c</code>
 
@@ -444,7 +444,7 @@ Functions: reference 4, sample 46; matched 1 (identical normalised code 0, ident
 - <code>F-41d5280d7ff1</code> @0x2610: 51 instructions, roles [], imports []
 - <code>F-4487e3d500e5</code> @0x1560: 6 instructions, roles [], imports []
 - <code>F-4cdb4ec05fcb</code> @0x2430: 33 instructions, roles [], imports []
-- <code>F-5157f4db415c</code> @0x1490: 16 instructions, roles [], imports []
+- <code>F-5157f4db415c</code> @0x1490: 16 instructions, roles [registered\_callback\_candidate], imports []
 - <code>F-523f2c808d22</code> @0x1420: 8 instructions, roles [], imports []
 - <code>F-52b9adf0d69a</code> @0x1580: 2 instructions, roles [], imports []
 - <code>F-52b9adf0d69a-2</code> @0x1630: 2 instructions, roles [], imports []

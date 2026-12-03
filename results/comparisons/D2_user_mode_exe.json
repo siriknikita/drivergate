@@ -60,7 +60,7 @@
     "sha256": "186edc9ed65e16233d30e5d817f97467d163bee91d12b819da6fe5c652211ea2",
     "size": 15872,
     "architecture": "x86-64",
-    "canonical_digest": "34fda539ba84bbe08ac98fa7c98c53051fb6f96566feaacf839aa7d37fb10e33",
+    "canonical_digest": "5430f3b5762327d40bb86e3f987341b407596caa9fd62818b959b609a2dab787",
     "classification_path": "user/not_a_driver/not_applicable/not_applicable",
     "template": null,
     "functions": 46,
@@ -302,7 +302,9 @@
       "stable_id": "F-5157f4db415c",
       "evidence": "fn:0x00001490",
       "rva": 5264,
-      "roles": [],
+      "roles": [
+        "registered_callback_candidate"
+      ],
       "import_calls": [],
       "sensitive": [],
       "instructions": 16,
@@ -1727,7 +1729,7 @@
       "severity": "low",
       "category": "structure",
       "title": "Function F-5157f4db415c has no counterpart in the reference",
-      "observation": "16 instructions at RVA 0x1490; roles []; imports []; best candidate F-c16a1b781c0e (similarity 0.11)",
+      "observation": "16 instructions at RVA 0x1490; roles [registered_callback_candidate]; imports []; best candidate F-c16a1b781c0e (similarity 0.11)",
       "why_it_matters": "Added code can implement additional responsibilities; it may also result from compiler outlining.",
       "evidence": [
         "fn:0x00001490",

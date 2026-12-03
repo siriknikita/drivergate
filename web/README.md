@@ -11,8 +11,11 @@ A one-screen-at-a-time interface for people who know nothing about drivers:
 The wording comes from `src/plain.rs` (tested to contain no technical terms) and
 is identical in the website, the Mac app and `drivergate check`.
 
-Only files ending in `.sys` are accepted. The file picker (web and Mac) shows only
-those files, and anything else that is dropped gets a short explanation instead of a check.
+A file is accepted when it ends in `.sys`, or when its contents are in the Windows
+program format, whatever it is called (downloaded samples often end in `.bin` or have
+no extension). The page reads only the first bytes to decide. The file picker shows
+`.sys` and `.bin` files; anything else that is dropped is checked by content, and if it
+isn't a Windows program the user gets a short explanation instead of a check.
 
 ## Privacy and safety
 
