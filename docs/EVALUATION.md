@@ -154,6 +154,12 @@ assessment (`potential_security_concern`) are identical to the run without
 intelligence. The reference is not matched. The LOLDrivers-shaped sample imports 2
 records and correctly skips the unrelated category.
 
+## Real driver
+
+See [REAL_DRIVERS.md](REAL_DRIVERS.md): Microsoft's own `HdAudio.sys` (Windows 11, x64) is
+analysed correctly after two fixes it exposed (split functions, over-cautious wording).
+One driver, tuned against, so it is a sanity check rather than an evaluation.
+
 ## What the experiments establish
 
 - The pipeline runs natively on macOS ARM64 and analyses PE kernel-driver images

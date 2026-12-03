@@ -332,7 +332,17 @@ pub fn analyze_bytes(bytes: &[u8], cfg: &AnalysisConfig) -> Result<Analysis> {
                     seeds.push((e.rva, "export"));
                 }
             }
-            let pdata: BTreeMap<u32, u32> = gob.pdata.iter().copied().collect();
+            let mut entries = gob.pdata.clone();
+            pe::resolve_chains(&mut entries);
+            let pdata: BTreeMap<u32, u32> = entries
+                .iter()
+                .filter(|e| e.0 == e.2)
+                .map(|e| (e.0, e.1))
+                .collect();
+            let mut chunks: BTreeMap<u32, Vec<(u32, u32)>> = BTreeMap::new();
+            for &(b, e, root) in entries.iter().filter(|e| e.0 != e.2) {
+                chunks.entry(root).or_default().push((b, e));
+            }
             let noreturn: BTreeSet<String> = imports
                 .iter()
                 .filter(|i| {
@@ -350,6 +360,7 @@ pub fn analyze_bytes(bytes: &[u8], cfg: &AnalysisConfig) -> Result<Analysis> {
                 strings: string_map,
                 seeds,
                 pdata,
+                chunks,
                 noreturn_imports: noreturn,
             };
             let out = disasm::recover_functions(&input, cfg);

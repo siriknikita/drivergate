@@ -100,8 +100,8 @@ fn ability(cap: &str) -> Option<(&'static str, Tone)> {
             Tone::Caution,
         ),
         "dynamic_routine_resolution" => (
-            "It keeps some of what it uses hidden until it runs.",
-            Tone::Caution,
+            "It looks up some parts of Windows only while running, so we can't see everything it uses.",
+            Tone::Good,
         ),
         "process_monitor_callbacks" => (
             "It gets a message every time a program starts or stops.",
@@ -122,23 +122,51 @@ fn ability(cap: &str) -> Option<(&'static str, Tone)> {
 
 fn what_it_is(a: &Analysis) -> Option<&'static str> {
     let c = a.canonical.classification.as_ref()?;
-    Some(
-        match (
-            c.execution_mode.value.as_str(),
+    if c.execution_mode.value != "kernel" {
+        return None;
+    }
+    let by_kind = match c.functional_category.value.as_str() {
+        "audio" => {
+            Some("It's a sound driver. It lets Windows use speakers, headphones and microphones.")
+        }
+        "networking" => {
+            Some("It's a network driver. It lets Windows send and receive data over a network.")
+        }
+        "storage" => Some("It's a storage driver. It lets Windows use disks and other storage."),
+        "usb" => Some("It's a driver for USB devices."),
+        "graphics" => {
+            Some("It's a graphics driver. It lets Windows use the screen and graphics card.")
+        }
+        "hid_peripheral" => Some("It's a driver for keyboards, mice or other input devices."),
+        "filesystem_filter" => {
+            Some("It's a driver that watches files as they are opened and saved.")
+        }
+        _ => None,
+    };
+    by_kind.or(Some(match c.architectural_role.value.as_str() {
+        "control_device" => {
+            "It's a small helper driver that programs on the computer can send requests to."
+        }
+        "filter" | "minifilter" => {
+            "It's a driver that sits between a device and Windows and passes messages along."
+        }
+        "bus" => "It's a driver that finds and manages other devices.",
+        "function" => "It's a driver for a piece of hardware.",
+        _ => "It's a Windows driver.",
+    }))
+}
+
+/// Drivers for physical devices are expected to talk to hardware directly.
+fn is_hardware_driver(a: &Analysis) -> bool {
+    a.canonical.classification.as_ref().is_some_and(|c| {
+        matches!(
             c.architectural_role.value.as_str(),
-        ) {
-            ("kernel", "control_device") => {
-                "It's a small helper driver that programs on the computer can send requests to."
-            }
-            ("kernel", "filter") | ("kernel", "minifilter") => {
-                "It's a driver that sits between a device and Windows and passes messages along."
-            }
-            ("kernel", "bus") => "It's a driver that finds and manages other devices.",
-            ("kernel", "function") => "It's a driver for a piece of hardware.",
-            ("kernel", _) => "It's a Windows driver.",
-            _ => return None,
-        },
-    )
+            "function" | "bus" | "filter"
+        ) || matches!(
+            c.functional_category.value.as_str(),
+            "audio" | "networking" | "storage" | "usb" | "graphics" | "hid_peripheral"
+        )
+    })
 }
 
 #[allow(clippy::too_many_arguments)] // private constructor: one argument per output field
@@ -291,9 +319,16 @@ pub fn describe(a: &Analysis, name: String) -> PlainResult {
     let mut caps: Vec<_> = a.canonical.capabilities.iter().collect();
     caps.sort_by_key(|c| std::cmp::Reverse(c.sensitivity));
     for cap in caps {
-        if let Some((text, tone)) = ability(&cap.id)
+        if let Some((text, mut tone)) = ability(&cap.id)
             && seen.insert(text)
         {
+            let hardware_access = matches!(
+                cap.id.as_str(),
+                "cap:hardware_port_io" | "cap:port_io" | "cap:bus_configuration_access"
+            );
+            if hardware_access && is_hardware_driver(a) {
+                tone = Tone::Good;
+            }
             if tone == Tone::Caution {
                 warnings.push(point(text, Tone::Caution));
             } else if unexpected_for_kind.contains(cap.id.as_str()) {
@@ -736,6 +771,20 @@ mod tests {
             cmp("dg_sample_x64_O2.sys", "dg_filter_x64_O2.sys").tone,
             Tone::Unknown
         );
+    }
+
+    /// Runs only where a genuine Microsoft HdAudio.sys was downloaded (see real-drivers/README.md).
+    #[test]
+    fn real_microsoft_sound_driver_if_present() {
+        let p = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("real-drivers/microsoft-hdaudio/HdAudio.sys");
+        if !p.exists() {
+            return;
+        }
+        let r = check_file(&p, &AnalysisConfig::default());
+        assert_eq!(r.tone, Tone::Good, "{r:?}");
+        assert!(r.points[0].text.starts_with("It's a sound driver"));
+        assert!(contains_jargon(&r).is_none());
     }
 
     #[test]

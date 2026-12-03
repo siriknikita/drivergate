@@ -38,8 +38,10 @@ pub struct DisasmInput<'a> {
     /// String start RVA -> string.
     pub strings: HashMap<u32, StringRef>,
     pub seeds: Vec<(u32, &'static str)>,
-    /// pdata begin -> end.
+    /// pdata begin -> end, for root entries only.
     pub pdata: BTreeMap<u32, u32>,
+    /// root begin -> further (begin, end) pieces of the same function (chained unwind info).
+    pub chunks: BTreeMap<u32, Vec<(u32, u32)>>,
     /// Import ids that never return (e.g. KeBugCheckEx).
     pub noreturn_imports: BTreeSet<String>,
 }
@@ -423,7 +425,7 @@ impl<'a> Ctx<'a> {
         &self,
         t: u32,
         start: u32,
-        pdata_end: Option<u32>,
+        ranges: Option<&[(u32, u32)]>,
         known: &BTreeSet<u32>,
     ) -> bool {
         if t == start {
@@ -432,15 +434,20 @@ impl<'a> Ctx<'a> {
         if known.contains(&t) || !self.is_exec(t) {
             return false;
         }
-        if let Some(end) = pdata_end {
-            return t > start && t < end;
+        if let Some(r) = ranges {
+            return r.iter().any(|&(s, e)| t >= s && t < e);
         }
         let next_known = known.range(start + 1..).next().copied().unwrap_or(u32::MAX);
         t > start && t < next_known && t - start < 0x10_0000
     }
 
     fn recover(&mut self, start: u32, known: &BTreeSet<u32>) -> Recovered {
-        let pdata_end = self.inp.pdata.get(&start).copied();
+        // Address ranges known to belong to this function (all chained pieces).
+        let ranges: Option<Vec<(u32, u32)>> = self.inp.pdata.get(&start).map(|&end| {
+            let mut v = vec![(start, end)];
+            v.extend(self.inp.chunks.get(&start).into_iter().flatten().copied());
+            v
+        });
         let mut rec = Recovered {
             insns: BTreeMap::new(),
             leaders: BTreeSet::from([start]),
@@ -508,7 +515,7 @@ impl<'a> Ctx<'a> {
                 match ins.flow_control() {
                     FlowControl::ConditionalBranch => {
                         if let Some(t) = self.branch_target(&ins) {
-                            if self.in_function(t, start, pdata_end, known) {
+                            if self.in_function(t, start, ranges.as_deref(), known) {
                                 rec.leaders.insert(t);
                                 work.push(t);
                             } else {
@@ -521,7 +528,7 @@ impl<'a> Ctx<'a> {
                     }
                     FlowControl::UnconditionalBranch => {
                         if let Some(t) = self.branch_target(&ins) {
-                            if self.in_function(t, start, pdata_end, known) {
+                            if self.in_function(t, start, ranges.as_deref(), known) {
                                 rec.leaders.insert(t);
                                 work.push(t);
                             } else {
@@ -541,7 +548,11 @@ impl<'a> Ctx<'a> {
                     }
                     _ => {}
                 }
-                if pdata_end.is_some_and(|end| next >= end) || !self.is_exec(next) {
+                if ranges
+                    .as_ref()
+                    .is_some_and(|r| !r.iter().any(|&(s, e)| next >= s && next < e))
+                    || !self.is_exec(next)
+                {
                     rec.run_end.insert(cur, "end_of_code");
                     break;
                 }
@@ -1224,6 +1235,10 @@ pub fn recover_functions(inp: &DisasmInput<'_>, cfg: &AnalysisConfig) -> DisasmO
             queue.push_back(rva);
         }
     }
+    let mut known_ranges: BTreeMap<u32, u32> = inp.pdata.clone();
+    for pieces in inp.chunks.values() {
+        known_ranges.extend(pieces.iter().copied());
+    }
     let mut done: BTreeSet<u32> = BTreeSet::new();
     let mut built: Vec<(FunctionEvidence, FunctionAux)> = Vec::new();
     while let Some(start) = queue.pop_front() {
@@ -1247,6 +1262,21 @@ pub fn recover_functions(inp: &DisasmInput<'_>, cfg: &AnalysisConfig) -> DisasmO
         let (ev, aux, seeds) = ctx.build(start, rec);
         for (t, why) in seeds {
             if !ctx.is_exec(t) {
+                continue;
+            }
+            // A jump that lands in the middle of a known function (or one of its
+            // chained pieces) is not the start of a new function.
+            if why == "tail_call_target"
+                && let Some((&begin, &end)) = known_ranges.range(..=t).next_back()
+                && t > begin
+                && t < end
+            {
+                ctx.unresolved(
+                    t,
+                    0,
+                    "jump_into_function",
+                    format!("jump target inside the function piece at {begin:#x}"),
+                );
                 continue;
             }
             discovery.entry(t).or_default().insert(why);

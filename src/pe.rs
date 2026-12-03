@@ -442,10 +442,46 @@ pub struct GoblinData {
     pub imports: Vec<(String, Option<String>, Option<u16>, u32)>,
     /// (name, rva, forwarder)
     pub exports: Vec<(Option<String>, u32, Option<String>)>,
-    /// x64 RUNTIME_FUNCTION entries (begin, end)
-    pub pdata: Vec<(u32, u32)>,
+    /// x64 RUNTIME_FUNCTION entries (begin, end, root begin). Compilers split one
+    /// function into several entries linked by "chained" unwind info; root is the
+    /// begin address of the entry the chain leads back to (itself if not chained).
+    pub pdata: Vec<(u32, u32, u32)>,
     pub pdb_path: Option<String>,
     pub warnings: Vec<String>,
+}
+
+/// For x64 unwind info flagged UNW_FLAG_CHAININFO, the begin address of the
+/// parent RUNTIME_FUNCTION stored after the unwind codes. Bounds-checked.
+fn chained_parent(bytes: &[u8], hdr: &PeHeaders, unwind_rva: u32) -> Option<u32> {
+    let off = hdr.rva_to_offset(unwind_rva)?;
+    let flags = bytes.get(off)? >> 3;
+    if flags & 0x4 == 0 {
+        return None;
+    }
+    let codes = *bytes.get(off + 2)? as usize;
+    let parent = off + 4 + 2 * ((codes + 1) & !1);
+    rd_u32(bytes, parent).ok()
+}
+
+/// Resolves chained entries to their root, following at most 32 links.
+pub fn resolve_chains(entries: &mut [(u32, u32, u32)]) {
+    let parent: std::collections::BTreeMap<u32, u32> =
+        entries.iter().map(|&(b, _, p)| (b, p)).collect();
+    for e in entries.iter_mut() {
+        let mut root = e.2;
+        for _ in 0..32 {
+            match parent.get(&root) {
+                Some(&p) if p != root => root = p,
+                _ => break,
+            }
+        }
+        // A chain that points at a missing entry is treated as its own root.
+        e.2 = if parent.contains_key(&root) {
+            root
+        } else {
+            e.0
+        };
+    }
 }
 
 pub fn goblin_extract(bytes: &[u8], hdr: &PeHeaders, cfg: &AnalysisConfig) -> Result<GoblinData> {
@@ -504,9 +540,12 @@ pub fn goblin_extract(bytes: &[u8], hdr: &PeHeaders, cfg: &AnalysisConfig) -> Re
                     break;
                 }
                 match f {
-                    Ok(rf) if rf.end_address > rf.begin_address => {
-                        out.pdata.push((rf.begin_address, rf.end_address))
-                    }
+                    Ok(rf) if rf.end_address > rf.begin_address => out.pdata.push((
+                        rf.begin_address,
+                        rf.end_address,
+                        chained_parent(bytes, hdr, rf.unwind_info_address)
+                            .unwrap_or(rf.begin_address),
+                    )),
                     Ok(_) => out
                         .warnings
                         .push("exception directory entry with empty range ignored".into()),

@@ -110,6 +110,7 @@ pub const TEMPLATES: &[Template] = &[
             "cap:registry_read",
             "cap:object_manager",
             "cap:security_descriptor",
+            "cap:diagnostics_tracing",
         ],
         unexpected_capabilities: SENSITIVE_FOR_SOFTWARE_DEVICES,
     },

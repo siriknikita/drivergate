@@ -1071,4 +1071,4 @@ Tool version 0.1.0. Reference fixture `dg_sample_x64_O2.sys`. **7 / 7 experiment
 - malformed truncated_64: 0
 - malformed truncated_half: 0
 - malformed zero_sections: 0
-- total: 18
+- total: 17
