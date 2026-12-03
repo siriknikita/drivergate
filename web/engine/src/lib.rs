@@ -10,7 +10,7 @@
 #![deny(unsafe_code)]
 
 use drivergate::config::{AnalysisConfig, ScoringConfig};
-use drivergate::plain::{self, PlainResult};
+use drivergate::plain::{self, Lang, PlainResult};
 use std::cell::RefCell;
 
 /// Slots: 0 = file to check, 1 = its name, 2 = original file, 3 = original name.
@@ -49,13 +49,23 @@ fn store(r: &PlainResult) -> u32 {
     })
 }
 
-/// Checks the file in slots 0/1. Returns the length of the JSON result.
+fn lang(code: u32) -> Lang {
+    if code == 1 { Lang::Uk } else { Lang::En }
+}
+
+/// Checks the file in slots 0/1 (language: 0 = English, 1 = Ukrainian).
+/// Returns the length of the JSON result.
 #[allow(unsafe_code)]
 #[unsafe(no_mangle)]
-pub extern "C" fn dg_check() -> u32 {
+pub extern "C" fn dg_check(language: u32) -> u32 {
     let r = INPUT.with(|i| {
         let i = i.borrow();
-        plain::check_bytes(&i[0], &text(&i[1]), &AnalysisConfig::default())
+        plain::check_bytes(
+            &i[0],
+            &text(&i[1]),
+            &AnalysisConfig::default(),
+            lang(language),
+        )
     });
     store(&r)
 }
@@ -63,7 +73,7 @@ pub extern "C" fn dg_check() -> u32 {
 /// Compares the file in slots 0/1 against the original in slots 2/3.
 #[allow(unsafe_code)]
 #[unsafe(no_mangle)]
-pub extern "C" fn dg_compare() -> u32 {
+pub extern "C" fn dg_compare(language: u32) -> u32 {
     let r = INPUT.with(|i| {
         let i = i.borrow();
         plain::compare_bytes(
@@ -73,6 +83,7 @@ pub extern "C" fn dg_compare() -> u32 {
             &text(&i[1]),
             &AnalysisConfig::default(),
             &ScoringConfig::default(),
+            lang(language),
         )
     });
     store(&r)

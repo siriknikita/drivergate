@@ -28,6 +28,7 @@ USAGE:
   drivergate intel import-loldrivers <FILE> --output F
   drivergate check <FILE> [--original FILE]
         Plain-language result for non-experts (JSON). With --original, compares FILE against the trusted original.
+        --lang en|uk selects English (default) or Ukrainian wording.
   drivergate templates
   drivergate benchmark [--fixtures DIR] [--output-dir DIR]
   drivergate --version | --help
@@ -55,6 +56,7 @@ const VALUE_FLAGS: &[&str] = &[
     "--fixtures",
     "--output-dir",
     "--original",
+    "--lang",
 ];
 const BOOL_FLAGS: &[&str] = &["--force", "--mock-annotations", "--help"];
 
@@ -422,14 +424,21 @@ fn run() -> Result<i32> {
         "check" => {
             let cfg = analysis_config(&args)?;
             let found = Path::new(args.pos(1, "<FILE>")?);
+            let lang = match args.get("--lang") {
+                None => drivergate::plain::Lang::En,
+                Some(l) => drivergate::plain::Lang::parse(l).ok_or_else(|| {
+                    DgError::InvalidArgument(format!("unknown language '{l}' (en|uk)"))
+                })?,
+            };
             let r = match args.get("--original") {
                 Some(o) => drivergate::plain::compare_files(
                     Path::new(o),
                     found,
                     &cfg,
                     &ScoringConfig::default(),
+                    lang,
                 ),
-                None => drivergate::plain::check_file(found, &cfg),
+                None => drivergate::plain::check_file(found, &cfg, lang),
             };
             emit(&args, &to_json_pretty(&r)?)?;
             Ok(0)

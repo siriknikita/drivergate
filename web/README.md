@@ -17,6 +17,16 @@ no extension). The page reads only the first bytes to decide. The file picker sh
 `.sys` and `.bin` files; anything else that is dropped is checked by content, and if it
 isn't a Windows program the user gets a short explanation instead of a check.
 
+## Languages
+
+English and Ukrainian. The page follows the browser's (or the Mac's) language and has an
+"English / Українська" switch in the header; switching redraws the current result in the
+new language without re-choosing files. Interface wording lives in `web/site/i18n.js`;
+result wording comes from the engine (`src/plain.rs` with Ukrainian in `src/plain_uk.rs`),
+so the website, the Mac app and `drivergate check --lang uk` say exactly the same thing.
+Tests fail if any result sentence lacks a Ukrainian version, or if a Ukrainian result
+contains technical terms or leftover English words.
+
 ## Privacy and safety
 
 The checking engine is the same Rust code as the command line, compiled to
@@ -47,8 +57,8 @@ DRIVERGATE_SELFTEST_OUT=/tmp/result.png app/build/DriverGate.app/Contents/MacOS/
 
 ## Hosting (not deployed yet)
 
-Deploying means copying the four files in `web/site/` (`index.html`, `styles.css`,
-`app.js`, `engine.js`) to any static host. Recommended web-server settings:
+Deploying means copying the five files in `web/site/` (`index.html`, `styles.css`,
+`i18n.js`, `app.js`, `engine.js`) to any static host. Recommended web-server settings:
 
 - serve over HTTPS, with `.js` as `text/javascript`
 - headers: `Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,

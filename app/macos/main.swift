@@ -4,6 +4,10 @@ import AppKit
 import UniformTypeIdentifiers
 import WebKit
 
+/// The Mac's preferred language decides the app's own few words (menus, file picker).
+let prefersUkrainian = Locale.preferredLanguages.first?.lowercased().hasPrefix("uk") ?? false
+func L(_ english: String, _ ukrainian: String) -> String { prefersUkrainian ? ukrainian : english }
+
 final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate {
     private var window: NSWindow!
     private var webView: WKWebView!
@@ -47,7 +51,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
         // Only driver files can be picked (.sys, and .bin for downloaded copies); everything else is greyed out.
         panel.allowedContentTypes = ["sys", "bin"].compactMap { UTType(filenameExtension: $0) }
         panel.allowsOtherFileTypes = false
-        panel.prompt = "Check This File"
+        panel.prompt = L("Check This File", "Перевірити цей файл")
         panel.beginSheetModal(for: window) { response in
             completionHandler(response == .OK ? panel.urls : nil)
         }
@@ -74,11 +78,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
             guard let data = FileManager.default.contents(atPath: p) else { return nil }
             return ((p as NSString).lastPathComponent, data.base64EncodedString())
         }
-        guard let file = encoded(path) else { NSApp.terminate(nil); return }
+        guard let file = encoded(path) else {
+            print("self-test error: cannot read \(path)")
+            NSApp.terminate(nil)
+            return
+        }
         let original = env["DRIVERGATE_SELFTEST_ORIGINAL"].flatMap(encoded)
         webView.callAsyncJavaScript(
-            "return await window.DriverGateSelfTest(n, b, on, ob);",
-            arguments: ["n": file.0, "b": file.1, "on": original?.0 ?? NSNull(), "ob": original?.1 ?? NSNull()],
+            "return await window.DriverGateSelfTest(n, b, on, ob, lang);",
+            arguments: [
+                "n": file.0, "b": file.1, "on": original?.0 ?? NSNull(), "ob": original?.1 ?? NSNull(),
+                "lang": env["DRIVERGATE_SELFTEST_LANG"] ?? NSNull(),
+            ],
             in: nil, in: .page
         ) { result in
             if case .success(let headline) = result { print("result: \(headline)") }
@@ -99,22 +110,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
         let main = NSMenu()
         let appItem = NSMenuItem()
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "About DriverGate", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        appMenu.addItem(withTitle: L("About DriverGate", "Про DriverGate"), action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "Hide DriverGate", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
-        appMenu.addItem(withTitle: "Quit DriverGate", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: L("Hide DriverGate", "Сховати DriverGate"), action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+        appMenu.addItem(withTitle: L("Quit DriverGate", "Закрити DriverGate"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appItem.submenu = appMenu
         main.addItem(appItem)
         let editItem = NSMenuItem()
-        let edit = NSMenu(title: "Edit")
-        edit.addItem(withTitle: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
-        edit.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        let edit = NSMenu(title: L("Edit", "Редагування"))
+        edit.addItem(withTitle: L("Copy", "Копіювати"), action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        edit.addItem(withTitle: L("Select All", "Виділити все"), action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
         editItem.submenu = edit
         main.addItem(editItem)
         let windowItem = NSMenuItem()
-        let windowMenu = NSMenu(title: "Window")
-        windowMenu.addItem(withTitle: "Close", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
-        windowMenu.addItem(withTitle: "Minimize", action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
+        let windowMenu = NSMenu(title: L("Window", "Вікно"))
+        windowMenu.addItem(withTitle: L("Close", "Закрити вікно"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+        windowMenu.addItem(withTitle: L("Minimize", "Згорнути"), action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
         windowItem.submenu = windowMenu
         main.addItem(windowItem)
         NSApp.mainMenu = main

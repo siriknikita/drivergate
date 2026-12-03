@@ -35,7 +35,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 .page { max-width: 600px; margin: 0 auto; padding: 32px 24px 64px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; letter-spacing: .01em; margin-bottom: 44px; }
+.brand { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 44px; }
+.brand-name { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; letter-spacing: .01em; }
+.lang { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--line); }
+.lang button { border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; font-weight: 500; padding: 5px 10px; border-radius: 8px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--card); color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.lang button:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 1px; }
 .brand-mark { width: 26px; height: 26px; fill: var(--accent); }
 .brand-mark .tick { fill: none; stroke: var(--accent-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -49,10 +54,10 @@ p { margin: 0; }
 
 .steps { display: flex; gap: 22px; list-style: none; padding: 0; margin: 0 0 22px; font-size: 14px; color: var(--muted); }
 .steps li { display: flex; align-items: center; gap: 8px; }
-.steps span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); font-size: 12px; font-weight: 600; }
+.steps .num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); font-size: 12px; font-weight: 600; }
 .steps .on { color: var(--text); font-weight: 600; }
-.steps .on span { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
-.steps .done span { background: var(--line); border-color: var(--line); color: var(--text); }
+.steps .on .num { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.steps .done .num { background: var(--line); border-color: var(--line); color: var(--text); }
 
 .drop {
   display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;

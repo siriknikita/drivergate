@@ -5,8 +5,11 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const views = ["start", "checking", "result", "original", "unsupported"];
+  const TEXT = window.DG_TEXT;
+  let lang = "en";
   let engine = null;
   let found = null;          // { name, bytes } of the file being checked
+  let last = null;           // { mode, original } of the result on screen, to redo it in another language
   let busy = false;
 
   const ICONS = {
@@ -16,6 +19,46 @@
     stop: '<svg viewBox="0 0 24 24"><path d="M15 9l-6 6M9 9l6 6"/></svg>',
   };
 
+  // ---- language
+  const t = (key, vars) => {
+    let s = (TEXT[lang] && TEXT[lang][key]) || TEXT.en[key] || key;
+    for (const [k, v] of Object.entries(vars || {})) s = s.split("{" + k + "}").join(v);
+    return s;
+  };
+  const quote = (name) => t("quote", { x: name });
+
+  function initialLanguage() {
+    try {
+      const saved = localStorage.getItem("drivergate-lang");
+      if (saved === "en" || saved === "uk") return saved;
+    } catch (e) { /* storage unavailable */ }
+    const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+    return prefs.some((l) => /^(uk|ru-ua)\b/i.test(l)) ? "uk" : "en";
+  }
+
+  function applyLanguage() {
+    document.documentElement.lang = lang;
+    document.title = t("page.title");
+    for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
+    for (const el of document.querySelectorAll("[data-i18n-aria]")) el.setAttribute("aria-label", t(el.dataset.i18nAria));
+    for (const b of document.querySelectorAll(".lang button")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+    if (found) renderOriginalLead();
+    for (const id of ["error-start", "error-original"]) {
+      const el = $(id);
+      if (!el.hidden && el.dataset.key) el.textContent = t(el.dataset.key, { name: quote(el.dataset.name) });
+    }
+  }
+
+  function setLanguage(next) {
+    if (next === lang) return;
+    lang = next;
+    try { localStorage.setItem("drivergate-lang", lang); } catch (e) { /* ignore */ }
+    applyLanguage();
+    if (!$("view-result").hidden && last && engine) {
+      renderResult(run(last.mode, found, last.original), last.mode);   // same files, new language
+    }
+  }
+
   function show(name) {
     for (const v of views) $("view-" + v).hidden = v !== name;
     const heading = $("view-" + name).querySelector("h1, h2");
@@ -23,6 +66,7 @@
     window.scrollTo(0, 0);
   }
 
+  // ---- engine
   async function startEngine() {
     try {
       engine = await window.dgLoadEngine();
@@ -46,35 +90,27 @@
   }
 
   const enc = new TextEncoder();
-  const tooBig = (name) => ({
-    tone: "unknown", headline: "This file is too big to check", summary: "Drivers are normally much smaller than this.",
-    points: [], next_step: "Make sure you picked the right file.", limits: "", file_name: name, original_file_name: null,
-  });
-  const failed = (name) => ({
-    tone: "unknown", headline: "We couldn't check this file", summary: "Something went wrong while reading it.",
-    points: [], next_step: "Try choosing the file again.", limits: "", file_name: name, original_file_name: null,
+  const fallback = (kind, name) => ({
+    tone: "unknown",
+    headline: t("fallback." + kind + ".headline"),
+    summary: t("fallback." + kind + ".summary"),
+    points: [],
+    next_step: t("fallback." + kind + ".next"),
+    limits: "",
+    file_name: name,
+    original_file_name: null,
   });
 
-  function runCheck(file) {
-    if (!put(0, file.bytes)) return tooBig(file.name);
+  function run(mode, file, original) {
+    const code = lang === "uk" ? 1 : 0;
+    if (!put(0, file.bytes) || (original && !put(2, original.bytes))) return fallback("tooBig", file.name);
     put(1, enc.encode(file.name));
-    return output(engine.dg_check());
-  }
-
-  function runCompare(file, original) {
-    if (!put(0, file.bytes) || !put(2, original.bytes)) return tooBig(file.name);
-    put(1, enc.encode(file.name));
+    if (mode === "check") return output(engine.dg_check(code));
     put(3, enc.encode(original.name));
-    return output(engine.dg_compare());
+    return output(engine.dg_compare(code));
   }
 
-  async function readFile(f) {
-    return { name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) };
-  }
-
-  // Keep the "checking" screen up briefly so the change of screens feels calm.
-  const pause = (ms) => new Promise((r) => setTimeout(r, ms));
-
+  // ---- files
   const isDriverFile = (name) => /\.sys$/i.test(name || "");
   const MAX_BYTES = 64 * 1024 * 1024;
 
@@ -90,43 +126,43 @@
     return sig[0] === 0x50 && sig[1] === 0x45 && sig[2] === 0 && sig[3] === 0;
   }
 
-  function showError(mode, message) {
+  function showError(mode, key, name) {
     const el = $(mode === "check" ? "error-start" : "error-original");
-    el.textContent = message;
-    el.hidden = !message;
+    el.dataset.key = key || "";
+    el.dataset.name = name || "";
+    el.textContent = key ? t(key, { name: quote(name) }) : "";
+    el.hidden = !key;
   }
+
+  const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
   async function handle(fileObj, mode) {
     if (busy || !fileObj) return;
     busy = true;
-    if (fileObj.size > MAX_BYTES) {
-      showError(mode, "“" + fileObj.name + "” is too big to be a driver file.");
-      busy = false;
-      return;
-    }
-    if (!isDriverFile(fileObj.name) && !(await looksLikeWindowsProgram(fileObj))) {
-      showError(mode, "“" + fileObj.name + "” isn't a driver file. Please choose a driver (usually a file ending in “.sys”).");
-      busy = false;
-      return;
-    }
-    showError(mode, "");
     try {
-      const file = await readFile(fileObj);
-      $("checking-title").textContent = "Checking “" + file.name + "”…";
+      if (fileObj.size > MAX_BYTES) return showError(mode, "error.tooBig", fileObj.name);
+      if (!isDriverFile(fileObj.name) && !(await looksLikeWindowsProgram(fileObj))) {
+        return showError(mode, "error.notDriver", fileObj.name);
+      }
+      showError(mode, "");
+      const file = { name: fileObj.name, bytes: new Uint8Array(await fileObj.arrayBuffer()) };
+      $("checking-title").textContent = t("checking.title", { name: quote(file.name) });
       show("checking");
-      await pause(650);
+      await pause(650);   // keep the "checking" screen up briefly so the change feels calm
       if (!engine) await startEngine();
       if (!engine) return;
       let result;
       try {
         if (mode === "check") {
           found = file;
-          result = runCheck(file);
+          last = { mode, original: null };
+          result = run("check", file, null);
         } else {
-          result = runCompare(found, file);
+          last = { mode, original: file };
+          result = run("compare", found, file);
         }
       } catch (e) {
-        result = failed(mode === "check" ? file.name : found.name);
+        result = fallback("failed", mode === "check" ? file.name : found.name);
         engine = null;            // start a fresh engine next time
       }
       renderResult(result, mode);
@@ -136,14 +172,15 @@
     }
   }
 
+  // ---- rendering
   function renderResult(r, mode) {
     const tone = ["good", "caution", "unknown", "stop"].includes(r.tone) ? r.tone : "unknown";
     $("result").className = "result tone-" + tone;
-    $("result-badge").innerHTML = ICONS[tone];
+    $("result-badge").innerHTML = ICONS[tone];   // one of four fixed icons, never file data
     $("result-headline").textContent = r.headline;
     $("result-files").textContent = r.original_file_name
-      ? "“" + r.file_name + "” compared with the original “" + r.original_file_name + "”"
-      : "“" + r.file_name + "”";
+      ? t("result.compared", { file: quote(r.file_name), original: quote(r.original_file_name) })
+      : quote(r.file_name);
     $("result-summary").textContent = r.summary;
     const list = $("result-points");
     list.replaceChildren();
@@ -161,8 +198,16 @@
   }
   window.DriverGateRender = renderResult;   // used by the local preview page only
 
+  function renderOriginalLead() {
+    const [before, after] = t("original.lead").split("{name}");
+    const strong = document.createElement("strong");
+    strong.textContent = quote(found.name);
+    $("original-lead").replaceChildren(before, strong, after || "");
+  }
+
   // Used by the Mac app's automatic self-test: runs the normal flow on given bytes.
-  window.DriverGateSelfTest = async function (name, b64, originalName, originalB64) {
+  window.DriverGateSelfTest = async function (name, b64, originalName, originalB64, language) {
+    if (language) setLanguage(language);
     const toFile = (n, b) => new File([Uint8Array.from(atob(b), (c) => c.charCodeAt(0))], n);
     await handle(toFile(name, b64), "check");
     if (originalName) await handle(toFile(originalName, originalB64), "compare");
@@ -182,6 +227,7 @@
     zone.addEventListener("dragleave", () => zone.classList.remove("over"));
     zone.addEventListener("drop", (e) => {
       e.preventDefault();
+      e.stopPropagation();
       zone.classList.remove("over");
       handle(e.dataTransfer.files && e.dataTransfer.files[0], mode);
     });
@@ -189,6 +235,9 @@
 
   function init() {
     if (!$("view-start")) return;
+    lang = initialLanguage();
+    applyLanguage();
+    for (const b of document.querySelectorAll(".lang button")) b.addEventListener("click", () => setLanguage(b.dataset.lang));
     wireDrop("drop-start", "file-start", "check");
     wireDrop("drop-original", "file-original", "compare");
     // A file dropped anywhere on the page counts, so nobody has to aim.
@@ -199,10 +248,10 @@
       if (!$("view-start").hidden) handle(f, "check");
       else if (!$("view-original").hidden) handle(f, "compare");
     });
-    $("btn-again").addEventListener("click", () => { found = null; showError("check", ""); show("start"); });
+    $("btn-again").addEventListener("click", () => { found = null; last = null; showError("check", ""); show("start"); });
     $("btn-compare").addEventListener("click", () => {
       showError("compare", "");
-      $("found-name").textContent = "“" + found.name + "”";
+      renderOriginalLead();
       show("original");
     });
     $("btn-back").addEventListener("click", () => show("result"));

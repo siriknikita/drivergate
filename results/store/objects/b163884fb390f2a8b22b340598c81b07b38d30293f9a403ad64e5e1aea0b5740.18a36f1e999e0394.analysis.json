@@ -1751,6 +1751,6 @@
   ],
   "volatile": {
     "source_path": "fixtures/bin/dg_sample_x64_O2.sys",
-    "generated_unix_time": 1796328913
+    "generated_unix_time": 1796329902
   }
 }

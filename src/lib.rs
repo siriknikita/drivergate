@@ -20,6 +20,7 @@ pub mod evidence;
 pub mod intel;
 pub mod pe;
 pub mod plain;
+pub mod plain_uk;
 pub mod report;
 pub mod score;
 pub mod store;
