@@ -17,6 +17,20 @@ no extension). The page reads only the first bytes to decide. The file picker sh
 `.sys` and `.bin` files; anything else that is dropped is checked by content, and if it
 isn't a Windows program the user gets a short explanation instead of a check.
 
+## Examples for demos
+
+Below the drop area, "No driver file? Try an example" offers four one-click demos:
+a normal driver (green), a driver that does more than it should (orange), a changed
+copy compared with the original (orange, full comparison flow), and the same driver
+built again (green). Each example also has a "Download" button so a presenter can save
+the file and drag it in by hand; downloads are hidden inside the Mac app, where the
+examples still run.
+
+The examples are the harmless test drivers compiled from `fixtures/src` (see
+`fixtures/PROVENANCE.md`), embedded in `examples.js` by `web/build.sh`. They are
+unsigned and cannot be loaded on a normal Windows installation. No real-world driver
+samples are bundled.
+
 ## Languages
 
 English and Ukrainian. The page follows the browser's (or the Mac's) language and has an
@@ -57,8 +71,8 @@ DRIVERGATE_SELFTEST_OUT=/tmp/result.png app/build/DriverGate.app/Contents/MacOS/
 
 ## Hosting (not deployed yet)
 
-Deploying means copying the five files in `web/site/` (`index.html`, `styles.css`,
-`i18n.js`, `app.js`, `engine.js`) to any static host. Recommended web-server settings:
+Deploying means copying the six files in `web/site/` (`index.html`, `styles.css`,
+`i18n.js`, `app.js`, `engine.js`, `examples.js`) to any static host. Recommended web-server settings:
 
 - serve over HTTPS, with `.js` as `text/javascript`
 - headers: `Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,

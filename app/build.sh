@@ -8,7 +8,7 @@ OUT=app/build/DriverGate.app
 WORK=app/build/work
 mkdir -p "$OUT/Contents/MacOS" "$OUT/Contents/Resources/site" "$WORK/AppIcon.iconset"
 cp app/macos/Info.plist "$OUT/Contents/Info.plist"
-cp web/site/index.html web/site/styles.css web/site/i18n.js web/site/app.js web/site/engine.js "$OUT/Contents/Resources/site/"
+cp web/site/index.html web/site/styles.css web/site/i18n.js web/site/app.js web/site/engine.js web/site/examples.js "$OUT/Contents/Resources/site/"
 swiftc -O -target arm64-apple-macos13.0 -framework AppKit -framework WebKit \
     app/macos/main.swift -o "$OUT/Contents/MacOS/DriverGate"
 swift app/macos/make-icon.swift "$WORK/icon-1024.png"

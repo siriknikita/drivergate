@@ -17,6 +17,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
         buildMenu()
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .nonPersistent()
+        // Lets the page hide "Download" buttons, which a plain app window cannot save.
+        config.userContentController.addUserScript(WKUserScript(
+            source: "window.DriverGateApp = true;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         webView = WKWebView(frame: .zero, configuration: config)
         webView.uiDelegate = self
         webView.navigationDelegate = self
@@ -73,7 +76,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
     // runs the normal flow inside this window, saves a picture of the result and quits.
     private func runSelfTestIfRequested() {
         let env = ProcessInfo.processInfo.environment
-        guard let path = env["DRIVERGATE_SELFTEST_FILE"], let out = env["DRIVERGATE_SELFTEST_OUT"] else { return }
+        guard let out = env["DRIVERGATE_SELFTEST_OUT"] else { return }
+        if let example = env["DRIVERGATE_SELFTEST_EXAMPLE"] {
+            webView.callAsyncJavaScript(
+                "return await window.DriverGateRunExample(key, lang);",
+                arguments: ["key": example, "lang": env["DRIVERGATE_SELFTEST_LANG"] ?? NSNull()],
+                in: nil, in: .page
+            ) { result in self.finishSelfTest(result, out: out) }
+            return
+        }
+        guard let path = env["DRIVERGATE_SELFTEST_FILE"] else { return }
         func encoded(_ p: String) -> (String, String)? {
             guard let data = FileManager.default.contents(atPath: p) else { return nil }
             return ((p as NSString).lastPathComponent, data.base64EncodedString())
@@ -91,17 +103,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
                 "lang": env["DRIVERGATE_SELFTEST_LANG"] ?? NSNull(),
             ],
             in: nil, in: .page
-        ) { result in
-            if case .success(let headline) = result { print("result: \(headline)") }
-            if case .failure(let error) = result { print("self-test error: \(error)") }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
-                self.webView.takeSnapshot(with: nil) { image, _ in
-                    if let tiff = image?.tiffRepresentation, let rep = NSBitmapImageRep(data: tiff),
-                       let png = rep.representation(using: .png, properties: [:]) {
-                        try? png.write(to: URL(fileURLWithPath: out))
-                    }
-                    NSApp.terminate(nil)
+        ) { result in self.finishSelfTest(result, out: out) }
+    }
+
+    private func finishSelfTest(_ result: Result<Any, Error>, out: String) {
+        if case .success(let headline) = result { print("result: \(headline)") }
+        if case .failure(let error) = result { print("self-test error: \(error)") }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+            self.webView.takeSnapshot(with: nil) { image, _ in
+                if let tiff = image?.tiffRepresentation, let rep = NSBitmapImageRep(data: tiff),
+                   let png = rep.representation(using: .png, properties: [:]) {
+                    try? png.write(to: URL(fileURLWithPath: out))
                 }
+                NSApp.terminate(nil)
             }
         }
     }

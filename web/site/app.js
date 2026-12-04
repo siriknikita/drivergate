@@ -42,6 +42,10 @@
     for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
     for (const el of document.querySelectorAll("[data-i18n-aria]")) el.setAttribute("aria-label", t(el.dataset.i18nAria));
     for (const b of document.querySelectorAll(".lang button")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+    for (const b of document.querySelectorAll(".ex-dl")) {
+      const ex = window.DG_EXAMPLES && window.DG_EXAMPLES[b.dataset.download];
+      if (ex) b.setAttribute("aria-label", t("examples.downloadLabel", { name: ex.name }));
+    }
     if (found) renderOriginalLead();
     for (const id of ["error-start", "error-original"]) {
       const el = $(id);
@@ -136,6 +140,33 @@
 
   const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
+  // Shows the "checking" screen, runs the engine and shows the result.
+  // mode "check": file is the driver; mode "compare": file is the trusted original
+  // and the driver being checked is in found.
+  async function present(mode, file) {
+    $("checking-title").textContent = t("checking.title", { name: quote(mode === "check" ? file.name : found.name) });
+    show("checking");
+    await pause(650);   // keep the "checking" screen up briefly so the change feels calm
+    if (!engine) await startEngine();
+    if (!engine) return;
+    let result;
+    try {
+      if (mode === "check") {
+        found = file;
+        last = { mode, original: null };
+        result = run("check", file, null);
+      } else {
+        last = { mode, original: file };
+        result = run("compare", found, file);
+      }
+    } catch (e) {
+      result = fallback("failed", mode === "check" ? file.name : found.name);
+      engine = null;            // start a fresh engine next time
+    }
+    renderResult(result, mode);
+    show("result");
+  }
+
   async function handle(fileObj, mode) {
     if (busy || !fileObj) return;
     busy = true;
@@ -145,31 +176,54 @@
         return showError(mode, "error.notDriver", fileObj.name);
       }
       showError(mode, "");
-      const file = { name: fileObj.name, bytes: new Uint8Array(await fileObj.arrayBuffer()) };
-      $("checking-title").textContent = t("checking.title", { name: quote(file.name) });
-      show("checking");
-      await pause(650);   // keep the "checking" screen up briefly so the change feels calm
-      if (!engine) await startEngine();
-      if (!engine) return;
-      let result;
-      try {
-        if (mode === "check") {
-          found = file;
-          last = { mode, original: null };
-          result = run("check", file, null);
-        } else {
-          last = { mode, original: file };
-          result = run("compare", found, file);
-        }
-      } catch (e) {
-        result = fallback("failed", mode === "check" ? file.name : found.name);
-        engine = null;            // start a fresh engine next time
-      }
-      renderResult(result, mode);
-      show("result");
+      await present(mode, { name: fileObj.name, bytes: new Uint8Array(await fileObj.arrayBuffer()) });
     } finally {
       busy = false;
     }
+  }
+
+  // ---- built-in examples (harmless test drivers, embedded by web/build.sh)
+  const EXAMPLE_FLOWS = {
+    normal: { check: "original" },
+    changed: { check: "changed" },
+    compare: { check: "changed", original: "original" },
+    rebuilt: { check: "rebuilt", original: "original" },
+  };
+
+  function exampleFile(key) {
+    const ex = window.DG_EXAMPLES && window.DG_EXAMPLES[key];
+    return ex ? { name: ex.name, bytes: Uint8Array.from(atob(ex.b64), (c) => c.charCodeAt(0)) } : null;
+  }
+
+  async function runExample(key) {
+    const flow = EXAMPLE_FLOWS[key];
+    const file = flow && exampleFile(flow.check);
+    if (busy || !file) return;
+    busy = true;
+    try {
+      showError("check", "");
+      if (flow.original) {
+        found = file;              // the copy being checked
+        await present("compare", exampleFile(flow.original));
+      } else {
+        await present("check", file);
+      }
+    } finally {
+      busy = false;
+    }
+  }
+
+  function downloadExample(key) {
+    const file = exampleFile(key);
+    if (!file) return;
+    const url = URL.createObjectURL(new Blob([file.bytes], { type: "application/octet-stream" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = file.name;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
 
   // ---- rendering
@@ -214,6 +268,11 @@
     const error = [$("error-start"), $("error-original")].find((el) => !el.hidden);
     return error ? "message: " + error.textContent : $("result-headline").textContent;
   };
+  window.DriverGateRunExample = async function (key, language) {
+    if (language) setLanguage(language);
+    await runExample(key);
+    return $("result-headline").textContent;
+  };
 
   function wireDrop(zoneId, inputId, mode) {
     const zone = $(zoneId);
@@ -255,6 +314,11 @@
       show("original");
     });
     $("btn-back").addEventListener("click", () => show("result"));
+    for (const b of document.querySelectorAll(".example")) b.addEventListener("click", () => runExample(b.dataset.example));
+    for (const b of document.querySelectorAll(".ex-dl")) b.addEventListener("click", () => downloadExample(b.dataset.download));
+    // Inside the Mac app downloads are not offered (the window cannot save files); the examples still run.
+    if (window.DriverGateApp) document.documentElement.classList.add("in-app");
+    if (!window.DG_EXAMPLES) for (const el of document.querySelectorAll(".examples")) el.hidden = true;
     if (typeof window.dgLoadEngine === "function") startEngine();
   }
 

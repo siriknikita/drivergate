@@ -85,6 +85,35 @@ p { margin: 0; }
 .privacy { display: flex; align-items: center; gap: 8px; justify-content: center; margin-top: 20px; color: var(--muted); font-size: 14px; }
 .privacy svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; flex: none; }
 
+.examples { margin-top: 44px; }
+.examples h2 { font-size: 17px; margin-bottom: 4px; }
+.examples .muted { font-size: 15px; margin-bottom: 14px; }
+.example-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.example-list li { display: flex; gap: 8px; align-items: stretch; }
+.example {
+  flex: 1; display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px 16px;
+  border: 1.5px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text);
+  font: inherit; cursor: pointer; transition: border-color .15s, transform .15s;
+}
+.example:hover { border-color: var(--accent); }
+.example:active { transform: scale(.995); }
+.ex-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--unknown); }
+.ex-dot.good { background: var(--good); }
+.ex-dot.caution { background: var(--caution); }
+.ex-text { flex: 1; display: grid; gap: 2px; }
+.ex-title { font-weight: 600; font-size: 16px; }
+.ex-desc { color: var(--muted); font-size: 14px; }
+.ex-go { color: var(--accent); font-size: 18px; }
+.ex-dl, .ex-dl-spacer { flex: none; width: 112px; }
+.ex-dl {
+  border: 1.5px solid var(--line); border-radius: 14px; background: none; color: var(--muted);
+  font: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
+}
+.ex-dl:hover { color: var(--text); border-color: var(--muted); }
+.in-app .ex-dl, .in-app .ex-dl-spacer { display: none; }
+.example:focus-visible, .ex-dl:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; }
+@media (max-width: 520px) { .ex-dl, .ex-dl-spacer { width: 84px; } }
+
 .checking { text-align: center; padding: 90px 0; }
 .spinner { width: 40px; height: 40px; margin: 0 auto 22px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent); animation: spin .9s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }

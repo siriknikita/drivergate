@@ -62,6 +62,13 @@ The authoritative list is `fixtures/SHA256SUMS` (written by `build.sh`).
 | `dg_sample_x64_Os.sys` | `efc62099840b7143f175c057086e1435049e6909a9a4338674b74a22b6063706` | 4608 |
 | `dg_sample_x86_O2.sys` | `c6ccdb94f6c47e92732812187315f69f7a1187be192bd1e96262b0a0e4c6d7c5` | 4096 |
 
+## Use as website examples
+
+`dg_sample_x64_O2.sys`, `dg_sample_procnotify_x64_O2.sys` and `dg_sample_x64_Os.sys` are
+also offered as the website's one-click examples, under the names
+`example-original-driver.sys`, `example-changed-driver.sys` and `example-rebuilt-driver.sys`
+(embedded by `web/build.sh`).
+
 ## Synthetic fixtures
 
 - **Malformed PE inputs (Experiment E)** are generated in memory by

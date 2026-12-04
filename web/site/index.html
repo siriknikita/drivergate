@@ -44,6 +44,45 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
         <span data-i18n="privacy">Your file stays on your computer. Nothing is uploaded, opened or installed.</span>
       </p>
+
+      <section class="examples" aria-labelledby="examples-title">
+        <h2 id="examples-title" data-i18n="examples.title">No driver file? Try an example</h2>
+        <p class="muted" data-i18n="examples.lead">Harmless test drivers made for this demo. Click one to see the result.</p>
+        <ul class="example-list">
+          <li>
+            <button type="button" class="example" data-example="normal">
+              <span class="ex-dot good" aria-hidden="true"></span>
+              <span class="ex-text"><span class="ex-title" data-i18n="ex.normal.title">A normal driver</span><span class="ex-desc" data-i18n="ex.normal.desc">What a clean result looks like.</span></span>
+              <span class="ex-go" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="ex-dl" data-download="original" data-i18n="examples.download">Download</button>
+          </li>
+          <li>
+            <button type="button" class="example" data-example="changed">
+              <span class="ex-dot caution" aria-hidden="true"></span>
+              <span class="ex-text"><span class="ex-title" data-i18n="ex.changed.title">A driver that does more than it should</span><span class="ex-desc" data-i18n="ex.changed.desc">It quietly watches every program that starts.</span></span>
+              <span class="ex-go" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="ex-dl" data-download="changed" data-i18n="examples.download">Download</button>
+          </li>
+          <li>
+            <button type="button" class="example" data-example="compare">
+              <span class="ex-dot caution" aria-hidden="true"></span>
+              <span class="ex-text"><span class="ex-title" data-i18n="ex.compare.title">A changed copy, compared with the original</span><span class="ex-desc" data-i18n="ex.compare.desc">Shows how a tampered file is caught.</span></span>
+              <span class="ex-go" aria-hidden="true">→</span>
+            </button>
+            <span class="ex-dl-spacer" aria-hidden="true"></span>
+          </li>
+          <li>
+            <button type="button" class="example" data-example="rebuilt">
+              <span class="ex-dot good" aria-hidden="true"></span>
+              <span class="ex-text"><span class="ex-title" data-i18n="ex.rebuilt.title">The same driver, built again</span><span class="ex-desc" data-i18n="ex.rebuilt.desc">Different on the inside, but does the same things.</span></span>
+              <span class="ex-go" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="ex-dl" data-download="rebuilt" data-i18n="examples.download">Download</button>
+          </li>
+        </ul>
+      </section>
     </section>
 
     <!-- Working -->
@@ -118,6 +157,7 @@
   </main>
 </div>
 <script src="engine.js"></script>
+<script src="examples.js"></script>
 <script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>
