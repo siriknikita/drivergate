@@ -69,16 +69,25 @@ DRIVERGATE_SELFTEST_FILE=found.sys DRIVERGATE_SELFTEST_ORIGINAL=original.sys \
 DRIVERGATE_SELFTEST_OUT=/tmp/result.png app/build/DriverGate.app/Contents/MacOS/DriverGate
 ```
 
-## Hosting (not deployed yet)
+## Hosting
 
-Deploying means copying the six files in `web/site/` (`index.html`, `styles.css`,
-`i18n.js`, `app.js`, `engine.js`, `examples.js`) to any static host. Recommended web-server settings:
+Live at **http://drivergate.palebrick.tech:8080** (needs the `drivergate` A/AAAA records in
+Hostinger's DNS for `palebrick.tech`, pointing at the VPS like `studio`).
 
-- serve over HTTPS, with `.js` as `text/javascript`
-- headers: `Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
-  `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`
-- enable gzip/brotli for `engine.js` (base64 WebAssembly compresses to about 0.5 MB)
-- no server-side code, upload endpoint or database is needed
+- **Where:** the shared Hostinger VPS (ssh alias `hostinger`), in `~/drivergate` of the
+  `deploy` user: `site/` (the six files), `Caddyfile`, `docker-compose.yml`.
+  Compose project `drivergate`, container `drivergate-web-1` (`caddy:2-alpine`, host
+  network, read-only, all capabilities dropped except `NET_BIND_SERVICE`,
+  `no-new-privileges`, 0.25 CPU, 64 MB). No access log is kept.
+- **Why port 8080 and plain HTTP:** ports 80/443 belong to PixelMosaic's Caddy, whose
+  configuration is deliberately left untouched. Without 80/443 Let's Encrypt cannot issue
+  a certificate, so there is no HTTPS. Consequence: a network attacker between visitor and
+  server could alter the page; acceptable for a demo, not for production use.
+- **Firewall:** one ufw rule, `8080/tcp ALLOW`, commented "DriverGate website".
+- **Deploy / update:** `sh deploy/deploy.sh` builds the site, uploads only the six files,
+  validates the Caddyfile, recreates the container and checks that the page and engine answer.
+- **Remove:** `ssh hostinger 'cd ~/drivergate && docker compose down'`, then
+  `sudo ufw delete allow 8080/tcp` on the server.
 
 ## Known limits
 

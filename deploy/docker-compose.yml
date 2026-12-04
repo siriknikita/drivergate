@@ -1,0 +1,33 @@
+# DriverGate website on the VPS (see web/README.md, "Hosting").
+# Runs from ~/drivergate on the server; deploy/deploy.sh uploads this file there.
+name: drivergate
+
+services:
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    # Host networking like the other services on this VPS: ufw governs port 8080
+    # (Docker-published ports would bypass the firewall).
+    network_mode: host
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site:/srv:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /data
+      - /config
+    # Same profile as the PixelMosaic container: everything dropped except the one
+    # capability the caddy binary is marked with (it refuses to start without it).
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt:
+      - no-new-privileges:true
+    # Shared machine: keep this static site small.
+    cpus: 0.25
+    mem_limit: 64m
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"
