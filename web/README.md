@@ -23,7 +23,8 @@ Below the drop area, "No driver file? Try an example" offers four one-click demo
 a normal driver (green), a driver that does more than it should (orange), a changed
 copy compared with the original (orange, full comparison flow), and the same driver
 built again (green). Each example also has a "Download" button so a presenter can save
-the file and drag it in by hand; downloads are hidden inside the Mac app, where the
+the file and drag it in by hand (the comparison example downloads a .zip holding both
+the original and the changed copy); downloads are hidden inside the Mac app, where the
 examples still run.
 
 The examples are the harmless test drivers compiled from `fixtures/src` (see
