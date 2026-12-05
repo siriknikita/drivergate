@@ -43,8 +43,8 @@
     for (const el of document.querySelectorAll("[data-i18n-aria]")) el.setAttribute("aria-label", t(el.dataset.i18nAria));
     for (const b of document.querySelectorAll(".lang button")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
     for (const b of document.querySelectorAll(".ex-dl")) {
-      const ex = window.DG_EXAMPLES && window.DG_EXAMPLES[b.dataset.download];
-      if (ex) b.setAttribute("aria-label", t("examples.downloadLabel", { name: ex.name }));
+      const name = downloadName(b.dataset.download);
+      if (name) b.setAttribute("aria-label", t("examples.downloadLabel", { name }));
     }
     if (found) renderOriginalLead();
     for (const id of ["error-start", "error-original"]) {
@@ -213,10 +213,22 @@
     }
   }
 
+  // Examples that need two files download as one .zip holding both.
+  const EXAMPLE_BUNDLES = {
+    compare: { name: "example-compare-drivers.zip", files: ["original", "changed"] },
+  };
+
+  function downloadName(key) {
+    if (EXAMPLE_BUNDLES[key]) return EXAMPLE_BUNDLES[key].name;
+    const ex = window.DG_EXAMPLES && window.DG_EXAMPLES[key];
+    return ex ? ex.name : null;
+  }
+
   function downloadExample(key) {
-    const file = exampleFile(key);
-    if (!file) return;
-    const url = URL.createObjectURL(new Blob([file.bytes], { type: "application/octet-stream" }));
+    const bundle = EXAMPLE_BUNDLES[key];
+    const file = bundle ? { name: bundle.name, bytes: zipStored(bundle.files.map(exampleFile)) } : exampleFile(key);
+    if (!file || !file.bytes) return;
+    const url = URL.createObjectURL(new Blob([file.bytes], { type: bundle ? "application/zip" : "application/octet-stream" }));
     const a = document.createElement("a");
     a.href = url;
     a.download = file.name;
@@ -224,6 +236,48 @@
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+
+  // A minimal .zip writer (no compression) for a few small files with ASCII names.
+  const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    return c >>> 0;
+  });
+  function crc32(bytes) {
+    let c = 0xffffffff;
+    for (const b of bytes) c = CRC_TABLE[(c ^ b) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  }
+  // Little-endian record of the given byte size; fields are [offset, value, 2 | 4 bytes].
+  function packLE(size, fields) {
+    const v = new DataView(new ArrayBuffer(size));
+    for (const [at, value, bytes] of fields) bytes === 4 ? v.setUint32(at, value, true) : v.setUint16(at, value, true);
+    return new Uint8Array(v.buffer);
+  }
+  function zipStored(files) {
+    if (files.some((f) => !f)) return null;
+    const now = new Date();
+    const time = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
+    const date = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+    const enc = new TextEncoder();
+    const locals = [], centrals = [];
+    let offset = 0;
+    for (const f of files) {
+      const name = enc.encode(f.name), crc = crc32(f.bytes), size = f.bytes.length;
+      const local = packLE(30, [[0, 0x04034b50, 4], [4, 20, 2], [10, time, 2], [12, date, 2], [14, crc, 4], [18, size, 4], [22, size, 4], [26, name.length, 2]]);
+      const central = packLE(46, [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [12, time, 2], [14, date, 2], [16, crc, 4], [20, size, 4], [24, size, 4], [28, name.length, 2], [42, offset, 4]]);
+      locals.push(local, name, f.bytes);
+      centrals.push(central, name);
+      offset += local.length + name.length + size;
+    }
+    const cdSize = centrals.reduce((s, p) => s + p.length, 0);
+    const end = packLE(22, [[0, 0x06054b50, 4], [8, files.length, 2], [10, files.length, 2], [12, cdSize, 4], [16, offset, 4]]);
+    const parts = [...locals, ...centrals, end];
+    const out = new Uint8Array(parts.reduce((s, p) => s + p.length, 0));
+    let at = 0;
+    for (const p of parts) { out.set(p, at); at += p.length; }
+    return out;
   }
 
   // ---- rendering
