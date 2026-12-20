@@ -8,6 +8,12 @@ A one-screen-at-a-time interface for people who know nothing about drivers:
 3. *(Optional)* **Compare with the original.** If they have the copy from the
    device maker's website, we tell them whether the file they found was changed.
 
+**Several files at once.** Choose or drop more than one file and they are checked one
+after another (with a progress bar and "Cancel"), then listed with the most worrying
+first. Clicking a file opens its full result, with a way back to the list; comparing it
+with an original updates its row. Anything that isn't a driver, or can't be read, stays
+in the list with a short explanation instead of stopping the check.
+
 The wording comes from `src/plain.rs` (tested to contain no technical terms) and
 is identical in the website, the Mac app and `drivergate check`.
 
@@ -19,12 +25,12 @@ isn't a Windows program the user gets a short explanation instead of a check.
 
 ## Examples for demos
 
-Below the drop area, "No driver file? Try an example" offers four one-click demos:
+Below the drop area, "No driver file? Try an example" offers five one-click demos:
 a normal driver (green), a driver that does more than it should (orange), a changed
-copy compared with the original (orange, full comparison flow), and the same driver
-built again (green). Each example also has a "Download" button so a presenter can save
-the file and drag it in by hand (the comparison example downloads a .zip holding both
-the original and the changed copy); downloads are hidden inside the Mac app, where the
+copy compared with the original (orange, full comparison flow), the same driver
+built again (green), and three drivers checked together. Each example also has a "Download" button so a presenter can save
+the file and drag it in by hand (the comparison and several-files examples download
+a .zip holding their files); downloads are hidden inside the Mac app, where the
 examples still run.
 
 The examples are the harmless test drivers compiled from `fixtures/src` (see
@@ -63,7 +69,8 @@ The site works opened straight from disk (double-click `web/site/index.html`) as
 as from a web server. `web/test/preview.html` is a development-only page that renders
 stored results for visual checks. It is not part of the site.
 
-Mac app self-test (opens the window for a few seconds, saves a picture, quits):
+Mac app self-test (opens the window for a few seconds, saves a picture, quits; set
+`DRIVERGATE_SELFTEST_EXAMPLE=several` instead of the files to see the list of results):
 
 ```sh
 DRIVERGATE_SELFTEST_FILE=found.sys DRIVERGATE_SELFTEST_ORIGINAL=original.sys \

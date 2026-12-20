@@ -50,11 +50,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
         let panel = NSOpenPanel()
         panel.canChooseFiles = true
         panel.canChooseDirectories = false
-        panel.allowsMultipleSelection = false
+        panel.allowsMultipleSelection = parameters.allowsMultipleSelection
         // Only driver files can be picked (.sys, and .bin for downloaded copies); everything else is greyed out.
         panel.allowedContentTypes = ["sys", "bin"].compactMap { UTType(filenameExtension: $0) }
         panel.allowsOtherFileTypes = false
-        panel.prompt = L("Check This File", "Перевірити цей файл")
+        panel.prompt = parameters.allowsMultipleSelection
+            ? L("Check", "Перевірити") : L("Check This File", "Перевірити цей файл")
         panel.beginSheetModal(for: window) { response in
             completionHandler(response == .OK ? panel.urls : nil)
         }

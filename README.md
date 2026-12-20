@@ -19,8 +19,8 @@ are qualified review guidance.
 - **Mac app:** `sh app/build.sh`, then open `app/build/DriverGate.app`.
 - **Website:** `sh web/build.sh`, then open `web/site/index.html` (or host those files).
 
-Both show one step at a time: choose the file, then read a plain-language result,
-with an optional "compare with the original" step. Files never leave the computer.
+Both show one step at a time: choose one or more files, then read a plain-language result
+for each, with an optional "compare with the original" step. Files never leave the computer.
 See [web/README.md](web/README.md). `drivergate check FILE [--original FILE]` prints
 the same plain result as JSON.
 

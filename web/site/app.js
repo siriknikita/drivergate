@@ -4,12 +4,14 @@
 
 (function () {
   const $ = (id) => document.getElementById(id);
-  const views = ["start", "checking", "result", "original", "unsupported"];
+  const views = ["start", "checking", "batch", "result", "original", "unsupported"];
   const TEXT = window.DG_TEXT;
   let lang = "en";
   let engine = null;
-  let found = null;          // { name, bytes } of the file being checked
-  let last = null;           // { mode, original } of the result on screen, to redo it in another language
+  // A file is { name, bytes } or, when its contents are read only once needed, { name, file }.
+  let found = null;          // the file being checked
+  let last = null;           // { mode, results } of the result on screen; results has one entry per language
+  let batch = null;          // { items, open } when several files were chosen together; an item is a file plus { mode, results }
   let busy = false;
 
   const ICONS = {
@@ -20,8 +22,8 @@
   };
 
   // ---- language
-  const t = (key, vars) => {
-    let s = (TEXT[lang] && TEXT[lang][key]) || TEXT.en[key] || key;
+  const t = (key, vars, language = lang) => {
+    let s = (TEXT[language] && TEXT[language][key]) || TEXT.en[key] || key;
     for (const [k, v] of Object.entries(vars || {})) s = s.split("{" + k + "}").join(v);
     return s;
   };
@@ -58,9 +60,8 @@
     lang = next;
     try { localStorage.setItem("drivergate-lang", lang); } catch (e) { /* ignore */ }
     applyLanguage();
-    if (!$("view-result").hidden && last && engine) {
-      renderResult(run(last.mode, found, last.original), last.mode);   // same files, new language
-    }
+    if (last) renderResult(last.results[lang], last.mode);
+    if (batch && !$("view-batch").hidden) renderBatch();
   }
 
   function show(name) {
@@ -94,24 +95,45 @@
   }
 
   const enc = new TextEncoder();
-  const fallback = (kind, name) => ({
+  const fallback = (kind, name, language) => ({
     tone: "unknown",
-    headline: t("fallback." + kind + ".headline"),
-    summary: t("fallback." + kind + ".summary"),
+    headline: t("fallback." + kind + ".headline", {}, language),
+    summary: t("fallback." + kind + ".summary", {}, language),
     points: [],
-    next_step: t("fallback." + kind + ".next"),
+    next_step: t("fallback." + kind + ".next", {}, language),
     limits: "",
     file_name: name,
     original_file_name: null,
   });
 
-  function run(mode, file, original) {
-    const code = lang === "uk" ? 1 : 0;
-    if (!put(0, file.bytes) || (original && !put(2, original.bytes))) return fallback("tooBig", file.name);
+  function run(mode, file, original, language) {
+    const code = language === "uk" ? 1 : 0;
+    if (!put(0, file.bytes) || (original && !put(2, original.bytes))) return fallback("tooBig", file.name, language);
     put(1, enc.encode(file.name));
     if (mode === "check") return output(engine.dg_check(code));
     put(3, enc.encode(original.name));
     return output(engine.dg_compare(code));
+  }
+
+  const inEveryLanguage = (make) => Object.fromEntries(Object.keys(TEXT).map((l) => [l, make(l)]));
+
+  // Checks (or compares) a file and returns the result in every language, so
+  // switching language never needs the file again. Never throws.
+  async function evaluate(mode, file, original) {
+    const giveUp = (kind) => inEveryLanguage((l) => fallback(kind, file.name, l));
+    if (file.file && file.file.size > MAX_BYTES) return giveUp("tooBig");
+    let bytes;
+    try {
+      bytes = file.bytes || new Uint8Array(await file.file.arrayBuffer());
+    } catch (e) {
+      return giveUp("failed");    // moved or changed since it was chosen, or a folder
+    }
+    try {
+      return inEveryLanguage((l) => run(mode, { name: file.name, bytes }, original, l));
+    } catch (e) {
+      engine = null;              // start a fresh engine next time
+      return giveUp("failed");
+    }
   }
 
   // ---- files
@@ -139,32 +161,66 @@
   }
 
   const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+  const CALM_PAUSE_MS = 650;   // keep the "checking" screen up briefly so the change feels calm
 
   // Shows the "checking" screen, runs the engine and shows the result.
   // mode "check": file is the driver; mode "compare": file is the trusted original
   // and the driver being checked is in found.
   async function present(mode, file) {
-    $("checking-title").textContent = t("checking.title", { name: quote(mode === "check" ? file.name : found.name) });
+    if (mode === "check") found = file;
+    $("checking-title").textContent = t("checking.title", { name: quote(found.name) });
+    $("checking-progress").hidden = true;
     show("checking");
-    await pause(650);   // keep the "checking" screen up briefly so the change feels calm
+    await pause(CALM_PAUSE_MS);
     if (!engine) await startEngine();
     if (!engine) return;
-    let result;
-    try {
-      if (mode === "check") {
-        found = file;
-        last = { mode, original: null };
-        result = run("check", file, null);
-      } else {
-        last = { mode, original: file };
-        result = run("compare", found, file);
-      }
-    } catch (e) {
-      result = fallback("failed", mode === "check" ? file.name : found.name);
-      engine = null;            // start a fresh engine next time
-    }
-    renderResult(result, mode);
+    last = { mode, results: await evaluate(mode, found, mode === "check" ? null : file) };
+    // In a list of files, a comparison that gave an answer replaces the row's earlier result.
+    if (batch && toneOf(last.results[lang]) !== "unknown") Object.assign(batch.open, last);
+    renderResult(last.results[lang], mode);
     show("result");
+  }
+
+  // Checks several files one after another, then lists the results. Files are read
+  // one at a time, so a long list does not fill the memory.
+  async function checkMany(files) {
+    if (busy) return;
+    busy = true;
+    const mine = { items: [], open: null };   // "Cancel" clears batch, which ends the loop
+    batch = mine;
+    try {
+      showError("check", "");
+      $("checking-title").textContent = t("batch.checking", { n: files.length });
+      $("progress-bar").max = files.length;
+      renderProgress(0, files);
+      $("checking-progress").hidden = false;
+      show("checking");
+      await pause(CALM_PAUSE_MS);
+      for (const file of files) {
+        renderProgress(mine.items.length, files);
+        await pause(0);   // let the page draw and react to "Cancel"
+        if (batch !== mine) return;
+        if (!engine) await startEngine();
+        if (!engine) { batch = null; return; }
+        mine.items.push({ ...file, mode: "check", results: await evaluate("check", file, null) });
+      }
+      if (batch !== mine) return;
+      renderBatch();
+      show("batch");
+    } finally {
+      busy = false;
+    }
+  }
+
+  function handleFiles(files) {
+    if (files.length > 1) checkMany(files.map((f) => ({ name: f.name, file: f })));
+    else handle(files[0], "check");
+  }
+
+  function startOver() {
+    found = last = batch = null;
+    showError("check", "");
+    show("start");
   }
 
   async function handle(fileObj, mode) {
@@ -183,11 +239,13 @@
   }
 
   // ---- built-in examples (harmless test drivers, embedded by web/build.sh)
+  const SEVERAL_EXAMPLES = ["original", "changed", "rebuilt"];
   const EXAMPLE_FLOWS = {
     normal: { check: "original" },
     changed: { check: "changed" },
     compare: { check: "changed", original: "original" },
     rebuilt: { check: "rebuilt", original: "original" },
+    several: { many: SEVERAL_EXAMPLES },
   };
 
   function exampleFile(key) {
@@ -197,6 +255,7 @@
 
   async function runExample(key) {
     const flow = EXAMPLE_FLOWS[key];
+    if (flow && flow.many) return checkMany(flow.many.map(exampleFile));
     const file = flow && exampleFile(flow.check);
     if (busy || !file) return;
     busy = true;
@@ -213,9 +272,10 @@
     }
   }
 
-  // Examples that need two files download as one .zip holding both.
+  // Examples that need more than one file download as one .zip holding them all.
   const EXAMPLE_BUNDLES = {
     compare: { name: "example-compare-drivers.zip", files: ["original", "changed"] },
+    several: { name: "example-several-drivers.zip", files: SEVERAL_EXAMPLES },
   };
 
   function downloadName(key) {
@@ -281,8 +341,61 @@
   }
 
   // ---- rendering
+  const TONES = ["stop", "caution", "unknown", "good"];   // most worrying first
+  const toneOf = (r) => (TONES.includes(r.tone) ? r.tone : "unknown");
+
+  function element(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  function renderProgress(done, files) {
+    $("progress-bar").value = done;
+    $("progress-text").textContent = t("batch.progress", { i: done + 1, n: files.length, name: quote(files[done].name) });
+  }
+
+  function renderBatch() {
+    const rank = (item) => TONES.indexOf(toneOf(item.results[lang]));
+    const items = [...batch.items].sort((a, b) => rank(a) - rank(b));
+    $("batch-title").textContent = t("batch.title", { n: items.length });
+    const count = (...tones) => items.filter((item) => tones.includes(toneOf(item.results[lang]))).length;
+    const counts = [["caution", count("stop", "caution")], ["unknown", count("unknown")], ["good", count("good")]];
+    $("batch-counts").replaceChildren(...counts.filter(([, n]) => n > 0).map(([tone, n]) => element("li", tone, t("batch.count." + tone, { n }))));
+    $("batch-list").replaceChildren(...items.map((item) => {
+      const r = item.results[lang];
+      const text = element("span", "ex-text");
+      text.append(element("span", "ex-title", item.name), element("span", "ex-desc", r.headline));
+      const dot = element("span", "ex-dot " + toneOf(r));
+      const arrow = element("span", "ex-go", "→");
+      for (const el of [dot, arrow]) el.setAttribute("aria-hidden", "true");
+      item.row = element("button", "example");
+      item.row.type = "button";
+      item.row.append(dot, text, arrow);
+      item.row.addEventListener("click", () => openItem(item));
+      const li = element("li");
+      li.append(item.row);
+      return li;
+    }));
+  }
+
+  function openItem(item) {
+    batch.open = item;
+    found = item;
+    last = { mode: item.mode, results: item.results };
+    renderResult(last.results[lang], last.mode);
+    show("result");
+  }
+
+  function backToBatch() {
+    renderBatch();
+    show("batch");
+    batch.open.row.focus();   // back where the person was in the list
+  }
+
   function renderResult(r, mode) {
-    const tone = ["good", "caution", "unknown", "stop"].includes(r.tone) ? r.tone : "unknown";
+    const tone = toneOf(r);
     $("result").className = "result tone-" + tone;
     $("result-badge").innerHTML = ICONS[tone];   // one of four fixed icons, never file data
     $("result-headline").textContent = r.headline;
@@ -303,6 +416,7 @@
     $("result-limits").textContent = r.limits || "";
     const isDriver = ["no_warning_signs", "unexpected_abilities", "powerful_abilities"].includes(r.technical_verdict);
     $("offer").hidden = !(mode === "check" && isDriver);
+    $("btn-batch").hidden = !batch;
   }
   window.DriverGateRender = renderResult;   // used by the local preview page only
 
@@ -325,16 +439,20 @@
   window.DriverGateRunExample = async function (key, language) {
     if (language) setLanguage(language);
     await runExample(key);
-    return $("result-headline").textContent;
+    return $($("view-batch").hidden ? "result-headline" : "batch-title").textContent;
   };
 
-  function wireDrop(zoneId, inputId, mode) {
+  // take receives the chosen files as an array (copied, because the browser empties its own list).
+  const droppedFiles = (e) => Array.from(e.dataTransfer.files || []);
+  const handleOriginal = (files) => handle(files[0], "compare");
+
+  function wireDrop(zoneId, inputId, take) {
     const zone = $(zoneId);
     const input = $(inputId);
     input.addEventListener("change", () => {
-      const f = input.files && input.files[0];
+      const files = Array.from(input.files || []);
       input.value = "";
-      handle(f, mode);
+      take(files);
     });
     zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("over"); });
     zone.addEventListener("dragleave", () => zone.classList.remove("over"));
@@ -342,7 +460,7 @@
       e.preventDefault();
       e.stopPropagation();
       zone.classList.remove("over");
-      handle(e.dataTransfer.files && e.dataTransfer.files[0], mode);
+      take(droppedFiles(e));
     });
   }
 
@@ -351,17 +469,17 @@
     lang = initialLanguage();
     applyLanguage();
     for (const b of document.querySelectorAll(".lang button")) b.addEventListener("click", () => setLanguage(b.dataset.lang));
-    wireDrop("drop-start", "file-start", "check");
-    wireDrop("drop-original", "file-original", "compare");
+    wireDrop("drop-start", "file-start", handleFiles);
+    wireDrop("drop-original", "file-original", handleOriginal);
     // A file dropped anywhere on the page counts, so nobody has to aim.
     document.addEventListener("dragover", (e) => e.preventDefault());
     document.addEventListener("drop", (e) => {
       e.preventDefault();
-      const f = e.dataTransfer.files && e.dataTransfer.files[0];
-      if (!$("view-start").hidden) handle(f, "check");
-      else if (!$("view-original").hidden) handle(f, "compare");
+      if (!$("view-start").hidden) handleFiles(droppedFiles(e));
+      else if (!$("view-original").hidden) handleOriginal(droppedFiles(e));
     });
-    $("btn-again").addEventListener("click", () => { found = null; last = null; showError("check", ""); show("start"); });
+    for (const id of ["btn-again", "btn-batch-again", "btn-cancel"]) $(id).addEventListener("click", startOver);
+    $("btn-batch").addEventListener("click", backToBatch);
     $("btn-compare").addEventListener("click", () => {
       showError("compare", "");
       renderOriginalLead();

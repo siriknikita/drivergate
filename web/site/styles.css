@@ -100,8 +100,9 @@ p { margin: 0; }
 .ex-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--unknown); }
 .ex-dot.good { background: var(--good); }
 .ex-dot.caution { background: var(--caution); }
+.ex-dot.stop { background: var(--stop); }
 .ex-text { flex: 1; display: grid; gap: 2px; }
-.ex-title { font-weight: 600; font-size: 16px; }
+.ex-title { font-weight: 600; font-size: 16px; overflow-wrap: anywhere; }
 .ex-desc { color: var(--muted); font-size: 14px; }
 .ex-go { color: var(--accent); font-size: 18px; }
 .ex-dl {
@@ -116,6 +117,9 @@ p { margin: 0; }
 
 .checking { text-align: center; padding: 90px 0; }
 .spinner { width: 40px; height: 40px; margin: 0 auto 22px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent); animation: spin .9s linear infinite; }
+.progress { display: grid; justify-items: center; gap: 12px; margin-top: 28px; }
+.progress progress { width: min(320px, 100%); height: 8px; accent-color: var(--accent); }
+.progress .button { margin-top: 12px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .result { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; }
@@ -135,6 +139,8 @@ p { margin: 0; }
 .points li.good::before { background: var(--good); }
 .points li.caution::before { background: var(--caution); }
 .points li.stop::before { background: var(--stop); }
+.counts { display: flex; flex-wrap: wrap; gap: 6px 22px; font-weight: 600; }
+#view-batch .limits { margin-top: 22px; }
 .todo { border-radius: 14px; padding: 16px 18px; background: var(--bg); margin-bottom: 18px; }
 .todo p { font-weight: 500; }
 .limits { color: var(--muted); font-size: 13px; }
