@@ -33,11 +33,11 @@
       </ol>
       <label class="drop" id="drop-start" for="file-start">
         <svg class="drop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M12 17v-6M9.5 13.5 12 11l2.5 2.5"/></svg>
-        <strong data-i18n="drop.title">Drop the driver file here</strong>
+        <strong data-i18n="drop.title">Drop one or more driver files here</strong>
         <span class="or" data-i18n="drop.or">or</span>
-        <span class="button primary" data-i18n="drop.button">Choose a file</span>
+        <span class="button primary" data-i18n="drop.buttonMany">Choose files</span>
         <span class="hint" data-i18n="drop.hint">Driver files usually end in “.sys” or “.bin”</span>
-        <input type="file" id="file-start" class="visually-hidden" accept=".sys,.bin">
+        <input type="file" id="file-start" class="visually-hidden" accept=".sys,.bin" multiple>
       </label>
       <p class="drop-error" id="error-start" role="alert" hidden></p>
       <p class="privacy">
@@ -81,6 +81,14 @@
             </button>
             <button type="button" class="ex-dl" data-download="rebuilt" data-i18n="examples.download">Download</button>
           </li>
+          <li>
+            <button type="button" class="example" data-example="several">
+              <span class="ex-dot caution" aria-hidden="true"></span>
+              <span class="ex-text"><span class="ex-title" data-i18n="ex.several.title">Several drivers at once</span><span class="ex-desc" data-i18n="ex.several.desc">Checks three files and shows which one needs a closer look.</span></span>
+              <span class="ex-go" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="ex-dl" data-download="several" data-i18n="examples.download">Download</button>
+          </li>
         </ul>
       </section>
     </section>
@@ -91,11 +99,33 @@
         <div class="spinner" aria-hidden="true"></div>
         <h2 tabindex="-1" id="checking-title">Checking your file…</h2>
         <p class="muted" data-i18n="checking.wait">This only takes a moment.</p>
+        <div class="progress" id="checking-progress" aria-live="off" hidden>
+          <progress id="progress-bar" value="0" max="1" aria-labelledby="checking-title"></progress>
+          <p class="files" id="progress-text"></p>
+          <button class="button" id="btn-cancel" type="button" data-i18n="batch.cancel">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2 for several files: the list of results -->
+    <section class="view" id="view-batch" hidden>
+      <ol class="steps" data-i18n-aria="steps.label" aria-label="Steps">
+        <li class="done"><span class="num">1</span><span data-i18n="steps.choose">Choose the file</span></li>
+        <li class="on"><span class="num">2</span><span data-i18n="steps.result">See what we found</span></li>
+      </ol>
+      <h1 tabindex="-1" id="batch-title"></h1>
+      <p class="lead" data-i18n="batch.lead">Click a file to see the details. Files that need a closer look come first.</p>
+      <ul class="points counts" id="batch-counts"></ul>
+      <ul class="example-list" id="batch-list"></ul>
+      <p class="limits" data-i18n="batch.limits">We looked at the files without opening or installing them. A check like this can't promise that a file is safe.</p>
+      <div class="actions">
+        <button class="button primary" id="btn-batch-again" type="button" data-i18n="batch.again">Check other files</button>
       </div>
     </section>
 
     <!-- Step 2: the result -->
     <section class="view" id="view-result" hidden>
+      <button class="back" id="btn-batch" type="button" data-i18n="batch.back" hidden>← Back to all files</button>
       <ol class="steps" data-i18n-aria="steps.label" aria-label="Steps">
         <li class="done"><span class="num">1</span><span data-i18n="steps.choose">Choose the file</span></li>
         <li class="on"><span class="num">2</span><span data-i18n="steps.result">See what we found</span></li>
